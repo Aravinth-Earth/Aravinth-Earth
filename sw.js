@@ -31,7 +31,7 @@
  *   answer with an old copy.
  */
 
-const CACHE_NAME = 'site-cache-v10';
+const CACHE_NAME = 'site-cache-v11';
 
 /**
  * The prefix every cache this worker owns shares.
@@ -165,6 +165,11 @@ const ASSET_PRECACHE_URLS = [
     // Timestamp generator.
     '/w/timestamp/styles.css',
     '/w/timestamp/timestamp.js',
+
+    // Clock — its page is precached above, but without these two files a
+    // first offline visit would render an unstyled, inert clock.
+    '/w/clock/styles.css',
+    '/w/clock/script.js',
 
     // Password generator.
     '/w/password-generator/styles.css',

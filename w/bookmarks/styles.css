@@ -5,11 +5,13 @@
 
    Layout is mobile-first: one column, one heading, no card grid. */
 
+/* The portfolio page is a short pointer to the product, not the product page itself. The container uses the width of a
+   large monitor instead of a narrow reading column, while the text keeps its own comfortable measure. */
 .landing {
     width: 100%;
-    max-width: 38rem;
+    max-width: 76rem;
     margin: 0 auto;
-    padding: clamp(2rem, 8vw, 4.5rem) var(--space-5) var(--space-8);
+    padding: clamp(2rem, 6vw, 5rem) clamp(1.25rem, 5vw, 4rem) var(--space-8);
     flex: 1 0 auto;
 }
 
@@ -43,7 +45,7 @@
 
 .hero-tagline {
     margin: var(--space-3) 0 0;
-    max-width: 26em;
+    max-width: 32em;
     font-size: clamp(1.05rem, 3.4vw, 1.35rem);
     line-height: 1.45;
     color: var(--text-primary);
@@ -51,8 +53,8 @@
 
 .hero-lede {
     margin: var(--space-4) 0 0;
-    max-width: 34em;
-    font-size: 1rem;
+    max-width: 44em;
+    font-size: 1.05rem;
     line-height: 1.7;
     color: var(--text-secondary);
 }
@@ -191,7 +193,7 @@
 
 .landing-footer {
     width: 100%;
-    max-width: 38rem;
+    max-width: 76rem;
     margin: 0 auto;
     padding: var(--space-4) var(--space-5) var(--space-6);
     border-top: 1px solid var(--border-strong);

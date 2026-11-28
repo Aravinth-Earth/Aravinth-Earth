@@ -4,24 +4,20 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="theme-color" content="#0d1117">
-    
+    <title>Password Generator — Passwords &amp; Passphrases — Aravinth</title>
+
     <!-- Essential meta -->
-    
-    <meta property="og:title" content="Password Generator — Aravinth" />
-    <meta property="og:description" content="A secure password generator tool with customizable options for creating strong passwords" />
+    <meta property="og:title" content="Password Generator — Passwords &amp; Passphrases — Aravinth" />
+    <meta property="og:description" content="Generate strong passwords and memorable passphrases in your browser. Live entropy, crack-time estimates and a local password checker. Nothing leaves your device." />
     <meta property="og:image" content="https://www.332321.xyz/og-image.png" />
     <meta property="og:type" content="website" />
     <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:title" content="Password Generator — Aravinth" />
-    <meta name="twitter:description" content="A secure password generator tool with customizable options for creating strong passwords" />
+    <meta name="twitter:title" content="Password Generator — Passwords &amp; Passphrases — Aravinth" />
+    <meta name="twitter:description" content="Generate strong passwords and memorable passphrases in your browser. Live entropy, crack-time estimates and a local password checker. Nothing leaves your device." />
     <meta name="twitter:image" content="https://www.332321.xyz/og-image.png" />
-    <meta name="description" content="A secure password generator tool with customizable options for creating strong passwords">
+    <meta name="description" content="Generate strong passwords and memorable passphrases in your browser. Live entropy, crack-time estimates and a local password checker. Nothing leaves your device.">
     <meta name="author" content="Aravinth">
-    <meta http-equiv="X-Content-Type-Options" content="nosniff">
-    <!-- Remove X-Frame-Options meta tag -->
 
-    <title>Password Generator — Aravinth</title>
-    
     <!-- Schema.org metadata -->
     <script type="application/ld+json">
     {
@@ -33,16 +29,16 @@
             "@type": "Person",
             "name": "Aravinth"
         },
-        "description": "A secure password generator tool with customizable options",
+        "description": "A secure password and passphrase generator with live entropy, crack-time estimates and a local password checker",
         "applicationCategory": "Security Tool"
     }
     </script>
 
     <link rel="stylesheet" href="/css/tokens.css" />
     <link rel="stylesheet" href="/css/base.css" />
-    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="styles.css" />
     <link rel="stylesheet" href="/css/about-privacy.css" />
-    <link rel="stylesheet" href="/css/a11y.css">
+    <link rel="stylesheet" href="/css/a11y.css" />
     <link rel="stylesheet" href="/css/themes.css" />
     <link rel="icon" type="image/png" href="/favicon.png" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
@@ -51,246 +47,398 @@
     <meta property="og:url" content="https://www.332321.xyz/w/password-generator/pwd.html" />
     <meta property="og:site_name" content="Aravinth" />
 
-<style>
-        /* The fixed footer bar must not sit on top of the last control. */
-        .container {
-            padding-bottom: 3.5rem;
-        }
-
-        /* The shared .about-btn rule sets a large font; the .btn primitive
-           should win so the trigger matches the rest of the site shell. */
-        .about-btn {
-            font-size: var(--font-size-base, 0.9rem);
-        }
-
-        /* The radio groups are wrapped in <fieldset> so the group has an
-           accessible name. A fieldset draws a border and reserves space by
-           default; the groups here are styled by .options-group, so the
-           UA decoration is switched off to keep the layout as it was. */
-        fieldset {
-            border: 0;
-            min-inline-size: 0;
-        }
     <script>
-            /* site-theme:applies-before-paint */
-            (function () {
-                try {
-                    var THEMES = [
-                        'current', 'light', 'amber', 'teal', 'charcoal',
-                        'greenish', 'colorful', 'sunset', 'nord', 'cyberpunk'
-                    ];
-                    var saved = localStorage.getItem('site-theme');
-                    // Validate before applying. An unknown value would fall
-                    // through to the default tokens -- an unpainted page --
-                    // and, because the switcher only reads valid keys, it
-                    // would never be repaired. The switcher writes the
-                    // resolved value back, so an invalid one self-heals.
-                    if (saved && THEMES.indexOf(saved) !== -1) {
-                        document.documentElement.setAttribute('data-theme', saved);
-                    } else if (
-                        window.matchMedia &&
-                        window.matchMedia('(prefers-color-scheme: light)').matches
-                    ) {
-                        document.documentElement.setAttribute('data-theme', 'light');
-                    } else {
-                        document.documentElement.setAttribute('data-theme', 'current');
-                    }
-                } catch (e) {
-                    /* storage unavailable -- the default theme is fine */
+        /* site-theme:applies-before-paint */
+        (function () {
+            try {
+                var THEMES = [
+                    'current', 'light', 'amber', 'teal', 'charcoal',
+                    'greenish', 'colorful', 'sunset', 'nord', 'cyberpunk'
+                ];
+                var saved = localStorage.getItem('site-theme');
+                // Validate before applying. An unknown value would fall
+                // through to the default tokens -- an unpainted page --
+                // and, because the switcher only reads valid keys, it
+                // would never be repaired. The switcher writes the
+                // resolved value back, so an invalid one self-heals.
+                if (saved && THEMES.indexOf(saved) !== -1) {
+                    document.documentElement.setAttribute('data-theme', saved);
+                } else if (
+                    window.matchMedia &&
+                    window.matchMedia('(prefers-color-scheme: light)').matches
+                ) {
+                    document.documentElement.setAttribute('data-theme', 'light');
+                } else {
+                    document.documentElement.setAttribute('data-theme', 'current');
                 }
-            })();
-        </script>
-    </style></head>
-<body>
+            } catch (e) {
+                /* storage unavailable -- the default theme is fine */
+            }
+        })();
+    </script>
+</head>
+<body class="app-shell">
     <a class="skip-link" href="#main-content">Skip to main content</a>
+
     <header class="app-header">
-        <div class="header-content">
-            <h1 class="app-title">Password Generator</h1>
-            <button class="theme-switch" onclick="toggleTheme()" title="Toggle theme">
-                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
-            </button>
+        <div class="pg-header-row">
+            <div>
+                <h1 class="app-title">Password Generator</h1>
+                <p class="app-subtitle">Strong passwords and memorable passphrases, generated and measured on your device.</p>
+            </div>
+            <span class="badge pg-local">
+                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                    <rect x="3" y="11" width="18" height="11" rx="2"></rect>
+                    <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
+                </svg>
+                100% local
+            </span>
         </div>
-        <p class="app-subtitle">Generate secure passwords with customizable options</p>
     </header>
 
-    <div class="container" role="main" id="main-content" tabindex="-1">
-        <section class="section combined-section">
-            <div class="password-container">
-                <div class="password-header">
-                    <h2 class="section-title">Generated Password</h2>
-                    <div class="password-actions">
-                        <button onclick="generatePassword()" class="generate-btn">
-                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5" fill="currentColor"/><circle cx="15.5" cy="15.5" r="1.5" fill="currentColor"/><circle cx="15.5" cy="8.5" r="1.5" fill="currentColor"/><circle cx="8.5" cy="15.5" r="1.5" fill="currentColor"/></svg>
-                            Generate
+    <main class="app-main" id="main-content" tabindex="-1">
+        <div class="pg-studio">
+            <!-- ============================ RESULT ============================ -->
+            <section class="pg-result" aria-labelledby="result-heading">
+                <div class="pg-result-top">
+                    <h2 id="result-heading" class="pg-eyebrow">Your password</h2>
+                    <span id="modeBadge" class="pg-mode-badge">Passphrase</span>
+                </div>
+
+                <output id="pwdOutput" class="pg-output" aria-live="off" tabindex="0" title="Click, or press Enter, to copy"></output>
+                <p id="pwdWarnings" class="pg-warning" role="status" aria-live="polite"></p>
+
+                <div class="pg-meter">
+                    <div class="pg-meter-head">
+                        <span id="strengthText" class="pg-strength">Strong</span>
+                        <span id="bitsText" class="pg-bits">0 bits</span>
+                    </div>
+                    <div class="pg-meter-track">
+                        <span id="strengthFill" class="pg-meter-fill" data-tier="2"></span>
+                    </div>
+                    <p id="verdictText" class="pg-verdict"></p>
+                    <p id="poolText" class="pg-pool"></p>
+                    <ul id="composition" class="pg-composition" aria-hidden="true"></ul>
+                </div>
+
+                <dl class="pg-crack">
+                    <div>
+                        <dt>Online, throttled</dt>
+                        <dd id="crackOnline">—</dd>
+                    </div>
+                    <div>
+                        <dt>Offline GPU</dt>
+                        <dd id="crackGpu">—</dd>
+                    </div>
+                    <div>
+                        <dt>Nation-state cluster</dt>
+                        <dd id="crackFarm">—</dd>
+                    </div>
+                </dl>
+
+                <div class="pg-actions">
+                    <button type="button" id="regenBtn" class="btn btn-primary pg-regen">
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                            <path d="M21 2v6h-6"></path>
+                            <path d="M3 12a9 9 0 0 1 15-6.7L21 8"></path>
+                            <path d="M3 22v-6h6"></path>
+                            <path d="M21 12a9 9 0 0 1-15 6.7L3 16"></path>
+                        </svg>
+                        Generate new
+                    </button>
+                    <button type="button" id="copyBtn" class="btn pg-copy">
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                            <rect x="9" y="9" width="13" height="13" rx="2"></rect>
+                            <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+                        </svg>
+                        Copy
+                    </button>
+                </div>
+
+                <p id="copyStatus" class="pg-status" role="status" aria-live="polite"></p>
+
+                <noscript>
+                    <p class="pg-warning">JavaScript is required to generate a password. Nothing on this page runs on a server, so there is no fallback.</p>
+                </noscript>
+
+                <p class="pg-hint">
+                    Tip: press <kbd>G</kbd> to regenerate and <kbd>C</kbd> to copy.
+                </p>
+            </section>
+
+            <!-- =========================== CONTROLS =========================== -->
+            <section class="pg-controls" aria-labelledby="settings-heading">
+                <h2 id="settings-heading" class="visually-hidden">Generator settings</h2>
+
+                <div class="pg-seg" role="group" aria-label="Choose a view">
+                    <button type="button" class="pg-seg-btn is-active" data-view="generate" aria-pressed="true">Generate</button>
+                    <button type="button" class="pg-seg-btn" data-view="check" aria-pressed="false">Check a password</button>
+                </div>
+
+                <!-- ------------------------ GENERATE ------------------------ -->
+                <div id="generatePanel">
+                    <div class="pg-seg pg-seg--sm" role="group" aria-label="Generation mode">
+                        <button type="button" class="pg-seg-btn" data-mode="chars" aria-pressed="false">
+                            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                                <path d="M4 7V4h16v3"></path>
+                                <path d="M9 20h6"></path>
+                                <path d="M12 4v16"></path>
+                            </svg>
+                            Characters
                         </button>
-                        <button type="button" id="copyBtn" onclick="copyPassword()" class="copy-btn">
-                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
-                            Copy
+                        <button type="button" class="pg-seg-btn is-active" data-mode="words" aria-pressed="true">
+                            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                                <path d="M4 6h16"></path>
+                                <path d="M4 12h16"></path>
+                                <path d="M4 18h10"></path>
+                            </svg>
+                            Passphrase
                         </button>
                     </div>
-                </div>
-                <p id="copyStatus" class="copy-status" role="status" aria-live="polite"></p>
-                <div class="strength-bar-container">
-                    <div class="strength-text">
-                        <span id="strengthText">Strength: Weak</span>
-                        <div class="strength-details">
-                            <span id="entropyText">0 bits</span>
-                            <span class="separator">•</span>
-                            <span id="uniqueCharsText">0 unique</span>
-                            <span class="separator">•</span>
-                            <span id="shannonEntropyText">0.00 entropy</span>
-                        </div>
-                    </div>
-                    <div class="strength-bar">
-                        <div id="strengthProgress"></div>
-                    </div>
-                </div>
-                <div id="password" role="textbox" aria-label="Generated password" tabindex="0"></div>
-            </div>
-            
-            <div class="mode-buttons">
-                <button onclick="switchMode('chars')" class="mode-button active" data-mode="chars">
-                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 7V4h16v3"/><path d="M9 20h6"/><path d="M12 4v16"/></svg>
-                    Characters
-                </button>
-                <button onclick="switchMode('words')" class="mode-button" data-mode="words">
-                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
-                    Words
-                </button>
-            </div>
-        </section>
 
-        <section class="section config-section">
-            <div id="charControls">
-                <h2 class="section-title">String-based Password Configuration</h2>
-                <div class="controls-grid">
-                    <div class="options-group full-width">
-                        <h3>Length</h3>
-                        <div class="length-controls">
-                            <input type="range" id="lengthSlider" min="10" max="512" value="12" aria-label="Password length slider">
-                            <input type="number" id="length" value="12" min="1" max="512" aria-label="Password length">
-                        </div>
-                    </div>
+                    <!-- Characters -->
+                    <div id="charPanel" hidden>
+                        <fieldset class="pg-group">
+                            <legend>
+                                Length
+                                <output id="lengthOut" class="pg-legend-value" for="lengthSlider lengthNum">20</output>
+                            </legend>
 
-                    <div class="options-group">
-                        <h3>Character Sets</h3>
-                        <div class="char-sets">
-                            <label><input type="checkbox" id="uppercase" checked> Uppercase Letters</label>
-                            <label><input type="checkbox" id="lowercase" checked> Lowercase Letters</label>
-                            <label><input type="checkbox" id="numbers" checked> Numbers</label>
-                            <label><input type="checkbox" id="symbols" checked> Symbols</label>
-                        </div>
-                    </div>
+                            <div class="pg-length-row">
+                                <input type="range" id="lengthSlider" min="4" max="128" step="1" value="20" aria-label="Password length">
+                                <input type="number" id="lengthNum" class="input pg-number" min="4" max="256" step="1" value="20" aria-label="Password length, exact">
+                            </div>
 
-                    <fieldset class="options-group" id="symbolLevels" style="display: none;">
-                        <legend class="visually-hidden">Symbol types</legend>
-                        <h3>Symbol Types</h3>
-                        <div><input type="radio" name="symbolLevel" id="symbolLevelBasic" value="basic" checked> <label for="symbolLevelBasic">Basic (!@#$%^&*)</label></div>
-                        <div><input type="radio" name="symbolLevel" id="symbolLevelExtended" value="extended"> <label for="symbolLevelExtended">Extended (includes Basic + {}[]()\/'"~,;:.<>)</label></div>
-                        <div><input type="radio" name="symbolLevel" id="symbolLevelAdvanced" value="advanced"> <label for="symbolLevelAdvanced">Advanced (includes Extended + ±§`¡¢£¤¥¦¨©ª«¬®¯°±²³´¶·¸¹º»¼½¾¿)</label></div>
-                        <div><input type="radio" name="symbolLevel" id="symbolLevelAscii" value="ascii"> <label for="symbolLevelAscii">Full ASCII (includes all ASCII chars from 32-255)</label></div>
-                        <div><input type="radio" name="symbolLevel" id="symbolLevelCustom" value="custom"> <label for="symbolLevelCustom">Custom Symbols</label>
-                            <div id="customSymbolsSection" style="display: none;">
-                                <div class="custom-symbols-input">
-                                    <label for="includeSymbols">Custom symbols:</label>
-                                    <input type="text" id="includeSymbols" placeholder="Enter your custom symbols (e.g., #@$%)" style="width: 100%;">
-                                </div>
+                            <div class="pg-chips" id="lengthChips">
+                                <button type="button" class="pg-chip" data-len="8">8</button>
+                                <button type="button" class="pg-chip" data-len="12">12</button>
+                                <button type="button" class="pg-chip" data-len="16">16</button>
+                                <button type="button" class="pg-chip is-active" data-len="20">20</button>
+                                <button type="button" class="pg-chip" data-len="24">24</button>
+                                <button type="button" class="pg-chip" data-len="32">32</button>
+                                <button type="button" class="pg-chip" data-len="64">64</button>
                             </div>
-                        </div>
-                    </fieldset>
-                </div>
-            </div>
-            <div id="wordControls" style="display: none;">
-                <h2 class="section-title">Word-based Password Configuration</h2>
-                <div class="controls-grid">
-                    <div class="options-group full-width">
-                        <div class="word-settings">
-                            <div class="length-controls">
-                                <label for="wordCount">Word Count:</label>
-                                <input type="range" id="wordCountSlider" min="2" max="8" value="4" aria-label="Word count slider">
-                                <input type="number" id="wordCount" value="4" min="2" max="8">
+                        </fieldset>
+
+                        <fieldset class="pg-group">
+                            <legend>Character sets</legend>
+                            <div class="pg-toggles">
+                                <label class="pg-toggle">
+                                    <input type="checkbox" id="clsUpper" checked>
+                                    <span class="pg-toggle-text">Uppercase<small>A–Z</small></span>
+                                </label>
+                                <label class="pg-toggle">
+                                    <input type="checkbox" id="clsLower" checked>
+                                    <span class="pg-toggle-text">Lowercase<small>a–z</small></span>
+                                </label>
+                                <label class="pg-toggle">
+                                    <input type="checkbox" id="clsNumber" checked>
+                                    <span class="pg-toggle-text">Numbers<small>0–9</small></span>
+                                </label>
+                                <label class="pg-toggle">
+                                    <input type="checkbox" id="clsSymbol" checked>
+                                    <span class="pg-toggle-text">Symbols<small>!@#$</small></span>
+                                </label>
                             </div>
-                            <div class="length-controls">
-                                <label for="wordLength">Word Length:</label>
-                                <input type="range" id="wordLengthSlider" min="3" max="12" value="5" aria-label="Word length slider">
-                                <input type="number" id="wordLength" value="5" min="3" max="12">
+                        </fieldset>
+
+                        <fieldset class="pg-group" id="symbolGroup">
+                            <legend>Symbols</legend>
+                            <div class="pg-field">
+                                <label for="symbolSet">Character set</label>
+                                <select id="symbolSet" class="select">
+                                    <option value="basic">Basic — !@#$%^&amp;*</option>
+                                    <option value="extended">Extended — adds brackets and punctuation</option>
+                                    <option value="ascii">Full printable ASCII</option>
+                                    <option value="custom">Custom…</option>
+                                </select>
                             </div>
-                            <fieldset class="pattern-options">
-                                <legend class="visually-hidden">Pattern type</legend>
-                                <h3>Pattern Type:</h3>
-                                <label><input type="radio" name="patternType" value="simple" checked> Simple (CVCV)</label>
-                                <label><input type="radio" name="patternType" value="complex"> Complex (CCVC/CVCC)</label>
-                                <label><input type="radio" name="patternType" value="random"> Random Mix</label>
-                            </fieldset>
-                        </div>
-                    </div>
-                    <div class="options-group">
-                        <h3>Word Case</h3>
-                        <fieldset class="word-case-options">
-                            <legend class="visually-hidden">Word case</legend>
-                            <label><input type="radio" name="wordCase" value="Capitalize" checked> Capitalize</label>
-                            <label><input type="radio" name="wordCase" value="lowercase"> lowercase</label>
-                            <label><input type="radio" name="wordCase" value="UPPERCASE"> UPPERCASE</label>
-                            <label><input type="radio" name="wordCase" value="aLtErNaTe"> aLtErNaTe</label>
-                            <label><input type="radio" name="wordCase" value="random"> rAndOm</label>
+                            <div class="pg-field" id="customSymbolsWrap" hidden>
+                                <label for="customSymbols">Your symbols</label>
+                                <input type="text" id="customSymbols" class="input" placeholder="e.g. !@#$" autocomplete="off" spellcheck="false">
+                            </div>
+                        </fieldset>
+
+                        <fieldset class="pg-group">
+                            <legend>Exclusions</legend>
+                            <label class="pg-check">
+                                <input type="checkbox" id="excludeAmbiguous" checked>
+                                Avoid look-alike characters (I l 1 O 0 o)
+                            </label>
+                            <div class="pg-field">
+                                <label for="excludeChars">Never use these characters</label>
+                                <input type="text" id="excludeChars" class="input" placeholder="e.g. $ &amp; /" autocomplete="off" spellcheck="false">
+                            </div>
                         </fieldset>
                     </div>
-                    <div class="options-group">
-                        <h3>Word Separator</h3>
-                        <div class="separator-controls">
-                            <fieldset class="preset-separators">
-                                <legend class="visually-hidden">Word separator</legend>
-                                <label><input type="radio" name="separator" value="-" checked> Hyphen (-)</label>
-                                <label><input type="radio" name="separator" value="."> Dot (.)</label>
-                                <label><input type="radio" name="separator" value="_"> Underscore (_)</label>
-                                <label><input type="radio" name="separator" value=" "> Space</label>
-                                <label><input type="radio" name="separator" value="custom"> Custom</label>
-                            </fieldset>
-                            <input type="text" id="customSeparator" placeholder="Custom separator" style="display: none;" aria-label="Custom separator">
+
+                    <!-- Passphrase -->
+                    <div id="wordPanel">
+                        <fieldset class="pg-group">
+                            <legend>
+                                Words
+                                <output id="wordCountOut" class="pg-legend-value" for="wordCountSlider wordCountNum">7</output>
+                            </legend>
+                            <div class="pg-length-row">
+                                <input type="range" id="wordCountSlider" min="4" max="12" step="1" value="7" aria-label="Number of words">
+                                <input type="number" id="wordCountNum" class="input pg-number" min="4" max="12" step="1" value="7" aria-label="Number of words, exact">
+                            </div>
+                            <div class="pg-chips" id="wordChips">
+                                <button type="button" class="pg-chip" data-words="4">4</button>
+                                <button type="button" class="pg-chip" data-words="5">5</button>
+                                <button type="button" class="pg-chip" data-words="6">6</button>
+                                <button type="button" class="pg-chip is-active" data-words="7">7</button>
+                                <button type="button" class="pg-chip" data-words="8">8</button>
+                                <button type="button" class="pg-chip" data-words="9">9</button>
+                                <button type="button" class="pg-chip" data-words="10">10</button>
+                                <button type="button" class="pg-chip" data-words="11">11</button>
+                                <button type="button" class="pg-chip" data-words="12">12</button>
+                            </div>
+                            <p class="pg-muted">Words come from the EFF large wordlist — 7,772 short, spellable words.</p>
+                        </fieldset>
+
+                        <fieldset class="pg-group">
+                            <legend>Separator</legend>
+                            <div class="pg-field">
+                                <label for="wordSeparator">Between words</label>
+                                <select id="wordSeparator" class="select">
+                                    <option value="hyphen">Hyphen — word-word</option>
+                                    <option value="dot">Dot — word.word</option>
+                                    <option value="underscore">Underscore — word_word</option>
+                                    <option value="space">Space — word word</option>
+                                    <option value="comma">Comma — word,word</option>
+                                    <option value="custom">Custom…</option>
+                                </select>
+                            </div>
+                            <div class="pg-field" id="customSeparatorWrap" hidden>
+                                <label for="customSeparator">Your separator</label>
+                                <input type="text" id="customSeparator" class="input" maxlength="4" placeholder="e.g. +" autocomplete="off">
+                            </div>
+                        </fieldset>
+
+                        <fieldset class="pg-group">
+                            <legend>Capitalisation</legend>
+                            <div class="pg-field">
+                                <label for="wordCase">Style</label>
+                                <select id="wordCase" class="select">
+                                    <option value="capitalize">Capitalise each word</option>
+                                    <option value="lower">all lowercase</option>
+                                    <option value="upper">ALL UPPERCASE</option>
+                                    <option value="alternate">aLtErNaTe</option>
+                                    <option value="random">rAnDoM</option>
+                                </select>
+                            </div>
+                        </fieldset>
+
+                        <fieldset class="pg-group">
+                            <legend>Append digits</legend>
+                            <div class="pg-field">
+                                <label for="appendDigits">Digits on the end</label>
+                                <select id="appendDigits" class="select">
+                                    <option value="0">None</option>
+                                    <option value="1">1 digit</option>
+                                    <option value="2" selected>2 digits</option>
+                                    <option value="3">3 digits</option>
+                                    <option value="4">4 digits</option>
+                                </select>
+                            </div>
+                        </fieldset>
+                    </div>
+
+                    <!-- Presets -->
+                    <div class="pg-presets">
+                        <span class="pg-eyebrow">Presets</span>
+                        <div class="pg-chips" id="presetRow">
+                            <button type="button" class="pg-chip" data-preset="balanced">Balanced</button>
+                            <button type="button" class="pg-chip" data-preset="maximum">Maximum</button>
+                            <button type="button" class="pg-chip" data-preset="windows">Windows / AD</button>
+                            <button type="button" class="pg-chip" data-preset="pci">PCI DSS</button>
+                            <button type="button" class="pg-chip" data-preset="wifi">Wi-Fi</button>
+                            <button type="button" class="pg-chip" data-preset="typeable">Easy to type</button>
+                            <button type="button" class="pg-chip" data-preset="memorable">Memorable</button>
                         </div>
                     </div>
-                    <div class="options-group">
-                        <h3>Append Options</h3>
-                        <div class="append-options">
-                            <div class="number-options">
-                                <label><input type="checkbox" id="appendNumber" checked> Append Number</label>
-                                <input type="number" id="numberLength" value="2" min="1" max="4" style="width: 60px;" aria-label="Number of digits to append">
-                            </div>
-                            <div class="char-options">
-                                <h4>Append Characters</h4>
-                                <fieldset class="char-set-option">
-                                    <legend class="visually-hidden">Append character set</legend>
-                                    <label><input type="radio" name="charSetType" value="default" checked> Default Set (!@#$%^&*)</label>
-                                    <label><input type="radio" name="charSetType" value="custom"> Custom Set</label>
-                                    <input type="text" id="customCharSet" placeholder="e.g., !@#$" style="display: none;" aria-label="Custom character set">
-                                </fieldset>
-                                <div class="char-count">
-                                    <label for="appendCharCount">Number of characters:</label>
-                                    <input type="number" id="appendCharCount" value="1" min="1" max="4" style="width: 60px;">
-                                </div>
-                            </div>
-                        </div>
+
+                    <div class="pg-share">
+                        <button type="button" id="shareBtn" class="btn btn-ghost btn-sm">Copy settings link</button>
+                        <p id="shareStatus" class="pg-status" role="status" aria-live="polite"></p>
                     </div>
                 </div>
-            </div>
-        </section>
-    </div>
 
-    <footer style="display: flex; justify-content: center; width: 100%;">
-        <button type="button" class="about-btn" aria-haspopup="dialog" style="color: var(--text-secondary); font-size: 1rem;">About &amp; Privacy</button>
+                <!-- -------------------------- CHECK -------------------------- -->
+                <div id="checkPanel" hidden>
+                    <h2 class="pg-panel-title">Check an existing password</h2>
+                    <p class="pg-muted">
+                        Paste anything here for a local, heuristic assessment. It is never stored,
+                        logged or sent anywhere. Switch back to Generate and the field is cleared.
+                    </p>
+
+                    <div class="pg-check-row">
+                        <input type="password" id="checkInput" class="input" autocomplete="off"
+                               spellcheck="false" placeholder="Type or paste a password"
+                               aria-label="Password to check">
+                        <button type="button" id="revealCheck" class="btn btn-ghost btn-sm" aria-pressed="false">Show</button>
+                    </div>
+
+                    <div id="checkResult" class="pg-check-result" aria-live="off">
+                        <p class="pg-muted">Type a password to see a local, heuristic assessment. Nothing is stored, logged or sent.</p>
+                    </div>
+
+                    <button type="button" id="clearCheck" class="btn btn-ghost btn-sm">Clear the field</button>
+                </div>
+            </section>
+        </div>
+
+        <details class="pg-help">
+            <summary>How strength is calculated</summary>
+            <div class="pg-help-body">
+                <p>
+                    The number of <strong>bits</strong> is the size of the search space, in log form.
+                    For a character password it is <code>length × log₂(pool)</code>: a 20-character
+                    password drawn from 94 printable characters is about 131 bits. For a passphrase
+                    it is the entropy of choosing that many distinct words from the 7,772-word list,
+                    plus any appended digits.
+                </p>
+                <p>
+                    Bits tell you how hard the password is to <em>guess</em>, not how hard it looks.
+                    The crack-time rows divide the search space by an attacker's guess rate:
+                    a throttled login (10 guesses/second), an offline GPU rig (10¹⁰/second), and a
+                    nation-state cluster (10¹⁴/second). They are ballpark figures, not a promise —
+                    a password reused on a breached site is compromised regardless of its entropy.
+                </p>
+                <p>
+                    The checker on the other tab is a heuristic. It looks for common passwords,
+                    dictionary words, repeats, sequences, keyboard walks and dates, and it is honest
+                    about being a rough guide rather than a breach database.
+                </p>
+                <p>
+                    Everything runs in this page, including the wordlist and all randomness. The only
+                    thing saved is your generator settings (in <code>localStorage</code>); the
+                    password itself is never stored or transmitted.
+                </p>
+            </div>
+        </details>
+    </main>
+
+    <footer class="app-footer">
+        <a href="/" class="back-link">&larr; Back to Home</a>
+        <button type="button" class="btn btn-ghost about-btn">About &amp; Privacy</button>
     </footer>
 
-    <script src="password-generator.js"></script>
-    <script>document.addEventListener('DOMContentLoaded',()=>{document.documentElement.setAttribute('data-tool-theme',localStorage.getItem('pwdgen.theme')||'dark');generatePassword();document.querySelectorAll('input[type="checkbox"],input[type="radio"],input[type="range"],input[type="number"]').forEach(i=>i.addEventListener('change',generatePassword));['includeSymbols','excludeSymbols','customSeparator','customCharSet'].forEach(id=>document.getElementById(id)?.addEventListener('input',generatePassword))});</script>
-    <script src="/js/about-privacy.js" defer></script>
-<script data-goatcounter="https://priv-ana.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+    <p id="srStatus" class="visually-hidden" role="status" aria-live="polite"></p>
+
+    <script src="wordlist.js" defer></script>
+    <script src="password-generator.js" defer></script>
     <script src="/js/pwa.js" defer></script>
     <script src="/js/theme-switcher.js" defer></script>
     <script src="/js/privacy-manifest.js" defer></script>
-        <!-- Theme picker. The theme itself is a site-wide preference; see js/theme-switcher.js. -->
-        <div class="theme-switcher" id="theme-switcher">
-            <div class="theme-gear" role="button" aria-label="Change theme" aria-expanded="false" tabindex="0">⚙</div>
-            <div class="theme-dropdown" role="menu"></div>
-        </div>
-    </body>
+    <script src="/js/about-privacy.js" defer></script>
+    <script data-goatcounter="https://priv-ana.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+
+    <!-- Theme picker. The theme itself is a site-wide preference; see js/theme-switcher.js. -->
+    <div class="theme-switcher" id="theme-switcher">
+        <div class="theme-gear" role="button" aria-label="Change theme" aria-expanded="false" tabindex="0">⚙</div>
+        <div class="theme-dropdown" role="menu"></div>
+    </div>
+</body>
 </html>

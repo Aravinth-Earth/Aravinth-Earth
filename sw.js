@@ -31,7 +31,7 @@
  *   answer with an old copy.
  */
 
-const CACHE_NAME = 'site-cache-v9';
+const CACHE_NAME = 'site-cache-v10';
 
 /**
  * The prefix every cache this worker owns shares.
@@ -164,7 +164,12 @@ const ASSET_PRECACHE_URLS = [
 
     // Timestamp generator.
     '/w/timestamp/styles.css',
-    '/w/timestamp/timestamp.js'
+    '/w/timestamp/timestamp.js',
+
+    // Password generator.
+    '/w/password-generator/styles.css',
+    '/w/password-generator/password-generator.js',
+    '/w/password-generator/wordlist.js'
 ];
 
 /** Flat view of everything that is precached (used by tooling / tests). */

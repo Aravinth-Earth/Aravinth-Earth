@@ -205,7 +205,7 @@
                             </legend>
 
                             <div class="pg-length-row">
-                                <input type="range" id="lengthSlider" min="4" max="128" step="1" value="20" aria-label="Password length">
+                                <input type="range" id="lengthSlider" min="4" max="256" step="1" value="20" aria-label="Password length">
                                 <input type="number" id="lengthNum" class="input pg-number" min="4" max="256" step="1" value="20" aria-label="Password length, exact">
                             </div>
 
@@ -214,7 +214,6 @@
                                 <button type="button" class="pg-chip" data-len="12">12</button>
                                 <button type="button" class="pg-chip" data-len="16">16</button>
                                 <button type="button" class="pg-chip is-active" data-len="20">20</button>
-                                <button type="button" class="pg-chip" data-len="24">24</button>
                                 <button type="button" class="pg-chip" data-len="32">32</button>
                                 <button type="button" class="pg-chip" data-len="64">64</button>
                             </div>
@@ -280,19 +279,16 @@
                                 <output id="wordCountOut" class="pg-legend-value" for="wordCountSlider wordCountNum">7</output>
                             </legend>
                             <div class="pg-length-row">
-                                <input type="range" id="wordCountSlider" min="4" max="12" step="1" value="7" aria-label="Number of words">
-                                <input type="number" id="wordCountNum" class="input pg-number" min="4" max="12" step="1" value="7" aria-label="Number of words, exact">
+                                <input type="range" id="wordCountSlider" min="4" max="24" step="1" value="7" aria-label="Number of words">
+                                <input type="number" id="wordCountNum" class="input pg-number" min="4" max="24" step="1" value="7" aria-label="Number of words, exact">
                             </div>
                             <div class="pg-chips" id="wordChips">
                                 <button type="button" class="pg-chip" data-words="4">4</button>
-                                <button type="button" class="pg-chip" data-words="5">5</button>
                                 <button type="button" class="pg-chip" data-words="6">6</button>
-                                <button type="button" class="pg-chip is-active" data-words="7">7</button>
                                 <button type="button" class="pg-chip" data-words="8">8</button>
-                                <button type="button" class="pg-chip" data-words="9">9</button>
-                                <button type="button" class="pg-chip" data-words="10">10</button>
-                                <button type="button" class="pg-chip" data-words="11">11</button>
                                 <button type="button" class="pg-chip" data-words="12">12</button>
+                                <button type="button" class="pg-chip" data-words="16">16</button>
+                                <button type="button" class="pg-chip" data-words="24">24</button>
                             </div>
                             <p class="pg-muted">Words come from the EFF large wordlist — 7,772 short, spellable words.</p>
                         </fieldset>

@@ -277,7 +277,7 @@
             return { error: 'The wordlist could not be loaded. Reload the page and try again.' };
         }
 
-        var count = clamp(Math.round(config.wordCount), 4, 12);
+        var count = clamp(Math.round(config.wordCount), 4, 24);
         var digits = clamp(Math.round(config.appendDigits), 0, 4);
         var separator = config.separatorPreset === 'custom'
             ? (config.customSeparator || '-')
@@ -456,7 +456,7 @@
         config.customSymbols = els.customSymbols.value;
         config.excludeAmbiguous = els.excludeAmbiguous.checked;
         config.excludeChars = els.excludeChars.value;
-        config.wordCount = clamp(parseInt(els.wordCountNum.value, 10) || config.wordCount, 4, 12);
+        config.wordCount = clamp(parseInt(els.wordCountNum.value, 10) || config.wordCount, 4, 24);
         config.separatorPreset = els.wordSeparator.value;
         config.customSeparator = els.customSeparator.value;
         config.wordCase = els.wordCase.value;
@@ -587,7 +587,7 @@
         if (params.has('x')) out.excludeChars = params.get('x');
 
         var wordCount = parseInt(params.get('w'), 10);
-        if (wordCount >= 4 && wordCount <= 12) out.wordCount = wordCount;
+        if (wordCount >= 4 && wordCount <= 24) out.wordCount = wordCount;
 
         var sep = params.get('sep');
         if (sep && (SEPARATORS[sep] || sep === 'custom')) out.separatorPreset = sep;
@@ -1179,7 +1179,7 @@
             var value = parseInt(els.lengthNum.value, 10);
             if (!isFinite(value)) return;
             config.length = clamp(value, 4, 256);
-            els.lengthSlider.value = Math.min(128, config.length);
+            els.lengthSlider.value = Math.min(256, config.length);
             els.lengthOut.textContent = config.length;
             update({ animate: false, quiet: true });
         });
@@ -1187,7 +1187,7 @@
         els.lengthNum.addEventListener('blur', function () {
             config.length = clamp(parseInt(els.lengthNum.value, 10) || 20, 4, 256);
             els.lengthNum.value = config.length;
-            els.lengthSlider.value = Math.min(128, config.length);
+            els.lengthSlider.value = Math.min(256, config.length);
             els.lengthOut.textContent = config.length;
             update({ animate: false });
         });
@@ -1242,10 +1242,18 @@
         els.wordCountNum.addEventListener('input', function () {
             var value = parseInt(els.wordCountNum.value, 10);
             if (!isFinite(value)) return;
-            config.wordCount = clamp(value, 4, 12);
+            config.wordCount = clamp(value, 4, 24);
             els.wordCountSlider.value = config.wordCount;
             els.wordCountOut.textContent = config.wordCount;
             update({ animate: false, quiet: true });
+        });
+
+        els.wordCountNum.addEventListener('blur', function () {
+            config.wordCount = clamp(parseInt(els.wordCountNum.value, 10) || 7, 4, 24);
+            els.wordCountNum.value = config.wordCount;
+            els.wordCountSlider.value = config.wordCount;
+            els.wordCountOut.textContent = config.wordCount;
+            update({ animate: false });
         });
 
         document.querySelectorAll('[data-mode]').forEach(function (btn) {

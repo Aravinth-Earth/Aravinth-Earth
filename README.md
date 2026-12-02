@@ -1,22 +1,14 @@
-# Aravinth — I build local-first, privacy-first software
+# local-first, privacy-first software
 
-Small tools and apps that don't need an account, a cloud, or your data.
+**Payanam** — a life tracker: tasks, habits, time, journal and insights across the life dimensions you define. Everything stays on the device in an encrypted SQLCipher database. No account, no cloud, no telemetry.
 
-### Live now
+- Android app is live — Kotlin + Compose, `app` / `core` / `desktop` modules in one codebase
+- Desktop foundation built (Windows); optional end-to-end encrypted sync is planned, never required
+- On F-Droid since v1.1.0 · 14 releases so far, moving dev → beta → stable · signed APK and Linux `.deb`
+- Source: [Aravinth-Earth/Payanam](https://github.com/Aravinth-Earth/Payanam)
 
-**Payanam** — a life tracker for habits, tasks, time and journal, with an encrypted on-device database. Android and desktop.
-Install: [F-Droid](https://f-droid.org/packages/io.payanam/) · Source: [Aravinth-Earth/Payanam](https://github.com/Aravinth-Earth/Payanam)
+**How it gets built**
 
-**332321.xyz** — 30+ small tools: an encrypted bookmark vault, a group expense splitter, QR and password utilities, a few small games.
-→ [332321.xyz](https://332321.xyz)
-
-### How I build
-
-- Local-first and offline-first by default — your data stays on your device
-- Encrypted, no telemetry, no dark patterns, no subscriptions
-- FOSS, AGPL-3.0 unless a project needs otherwise
-- I'd rather ship something small that works than a roadmap
-
-### Elsewhere
-
-[332321.xyz](https://332321.xyz) · [X](https://x.com/aravinth_earth) · [LinkedIn](https://www.linkedin.com/in/aravinth-shanmugam/)
+- CI on every push: quality checks (detekt, spotless), CodeQL, dependency review
+- Triage, code review and release notes run through a set of always-on agents
+- Every issue report gets a state label before it gets a fix

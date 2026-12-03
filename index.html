@@ -47,21 +47,22 @@
 
     <script>
         /* site-theme:applies-before-paint */
-        /* Two palettes, chosen by the system: "current" (ink) and
-           "light" (paper). No storage, no toggle. */
+        /* Two palettes: "current" (ink) and "light" (paper). A saved
+           choice wins; otherwise the system preference decides. */
         (function () {
             try {
-                var mq = window.matchMedia('(prefers-color-scheme: light)');
-                function apply() {
-                    document.documentElement.setAttribute(
-                        'data-theme',
-                        mq.matches ? 'light' : 'current',
-                    );
-                }
-                apply();
-                if (mq.addEventListener) mq.addEventListener('change', apply);
+                var saved = localStorage.getItem('site-theme');
+                var prefersLight =
+                    window.matchMedia &&
+                    window.matchMedia('(prefers-color-scheme: light)').matches;
+                var light =
+                    saved === 'light' || (saved !== 'current' && prefersLight);
+                document.documentElement.setAttribute(
+                    'data-theme',
+                    light ? 'light' : 'current',
+                );
             } catch (e) {
-                /* no matchMedia -- the ink palette is the default */
+                /* storage unavailable -- the ink palette is the default */
             }
         })();
     </script>
@@ -76,6 +77,38 @@
                 <a href="#work">Works</a>
                 <a href="#collection">Collection</a>
                 <a href="#about">About</a>
+                <button
+                    class="theme-toggle"
+                    type="button"
+                    id="theme"
+                    aria-label="Switch to the paper theme"
+                >
+                    <svg
+                        class="icon-sun"
+                        viewBox="0 0 24 24"
+                        fill="none"
+                        stroke="currentColor"
+                        stroke-width="1.6"
+                        stroke-linecap="round"
+                        aria-hidden="true"
+                    >
+                        <circle cx="12" cy="12" r="4"></circle>
+                        <path
+                            d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"
+                        ></path>
+                    </svg>
+                    <svg
+                        class="icon-moon"
+                        viewBox="0 0 24 24"
+                        fill="none"
+                        stroke="currentColor"
+                        stroke-width="1.6"
+                        stroke-linejoin="round"
+                        aria-hidden="true"
+                    >
+                        <path d="M21 12.8A9 9 0 1 1 11.2 3 7 7 0 0 0 21 12.8Z"></path>
+                    </svg>
+                </button>
             </nav>
         </div>
     </header>
@@ -116,40 +149,19 @@
                 </p>
             </div>
 
-            <div class="work">
-                <article class="plate">
-                    <div class="art" aria-hidden="true">
-                        <div class="phone">
-                            <div class="device device-shot">
-                                <img
-                                    src="/assets/payanam-1.jpg"
-                                    alt="Payanam's habits screen: a week of completions with scores, streaks and daily progress."
-                                    width="1080"
-                                    height="1920"
-                                    loading="lazy"
-                                />
-                            </div>
-                        </div>
-                        <p
-                            class="art-cap mono"
-                            style="
-                                display: flex;
-                                justify-content: space-between;
-                                margin: 0.7rem 0 0;
-                                font-family: var(--mono);
-                                font-size: 0.72rem;
-                                letter-spacing: 0.1em;
-                                text-transform: uppercase;
-                                color: var(--ink-3);
-                            "
-                        >
-                            <span>Android</span><span>Fig. 01</span>
-                        </p>
-                    </div>
-                    <div class="text">
+            <article class="feature-solo">
+                <div class="fs-main">
+                    <img
+                        class="app-mark"
+                        src="/assets/payanam-icon.png"
+                        alt=""
+                        width="56"
+                        height="56"
+                    />
+                    <div>
                         <p class="cat">Android · F-Droid</p>
                         <h3>Payanam</h3>
-                        <p>
+                        <p class="fs-lede">
                             A privacy-first life-dimension manager for Android.
                             Habits, tasks, time and journaling, kept on the
                             phone. On F-Droid.
@@ -158,21 +170,24 @@
                             Because improving your life should not mean handing
                             over your email.
                         </p>
-                        <dl>
-                            <div><dt>Platform</dt><dd>Android</dd></div>
-                            <div><dt>Status</dt><dd>On F-Droid</dd></div>
-                            <div><dt>Data</dt><dd>On device</dd></div>
-                        </dl>
-                        <a
-                            class="go"
-                            href="https://f-droid.org/packages/io.payanam/"
-                            target="_blank"
-                            rel="noopener"
-                            >View on F-Droid <span aria-hidden="true">↗</span></a
-                        >
                     </div>
-                </article>
-            </div>
+                </div>
+                <div class="fs-side">
+                    <dl>
+                        <div><dt>Platform</dt><dd>Android</dd></div>
+                        <div><dt>Status</dt><dd>On F-Droid</dd></div>
+                        <div><dt>Data</dt><dd>On device</dd></div>
+                        <div><dt>Source</dt><dd>AGPL-3.0</dd></div>
+                    </dl>
+                    <a
+                        class="go"
+                        href="https://f-droid.org/packages/io.payanam/"
+                        target="_blank"
+                        rel="noopener"
+                        >View on F-Droid <span aria-hidden="true">↗</span></a
+                    >
+                </div>
+            </article>
         </section>
 
         <!-- Collection -->
@@ -426,6 +441,35 @@
     <script src="/js/about-privacy.js" defer></script>
     <script src="/js/pwa.js" defer></script>
     <script>
+        (function () {
+            var root = document.documentElement;
+            var btn = document.getElementById('theme');
+
+            function applyLabel() {
+                btn.setAttribute(
+                    'aria-label',
+                    root.getAttribute('data-theme') === 'light'
+                        ? 'Switch to the ink theme'
+                        : 'Switch to the paper theme',
+                );
+            }
+            applyLabel();
+
+            btn.addEventListener('click', function () {
+                var next =
+                    root.getAttribute('data-theme') === 'light'
+                        ? 'current'
+                        : 'light';
+                root.setAttribute('data-theme', next);
+                try {
+                    localStorage.setItem('site-theme', next);
+                } catch (e) {
+                    /* storage unavailable -- the choice lasts this page */
+                }
+                applyLabel();
+            });
+        })();
+
         if ('serviceWorker' in navigator) {
             navigator.serviceWorker.register('/sw.js').catch(function (error) {
                 console.log('ServiceWorker registration failed:', error);

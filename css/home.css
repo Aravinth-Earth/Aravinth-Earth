@@ -214,13 +214,6 @@
   .statement .sig { margin-top: 1.6rem; font-family: var(--serif); font-style: italic; font-size: 1.1rem; color: var(--ink); }
   @media (max-width: 800px) { .statement .inner { grid-template-columns: 1fr; } }
 
-  /* reading room */
-  .room { border-top: 1px solid var(--line); }
-  .room ul { list-style: none; margin: 0; padding: 0; }
-  .room li { padding: 1.2rem 0 1.3rem; border-bottom: 1px solid var(--line); }
-  .room h3 { margin: 0; font-family: var(--serif); font-weight: 400; font-size: 1.3rem; line-height: 1.25; }
-  .room p { margin: .4rem 0 0; max-width: 44rem; color: var(--ink-2); font-size: .92rem; line-height: 1.6; }
-
   /* close */
   .close { border-top: 1px solid var(--line); text-align: center; padding: clamp(4rem, 9vw, 8rem) 0; }
   .close .eyebrow { margin-bottom: 1.2rem; }

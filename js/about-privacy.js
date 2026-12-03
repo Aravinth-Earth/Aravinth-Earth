@@ -155,18 +155,21 @@
 
         // The site-wide preferences. These belong to the site chrome rather
         // than to any one tool, so they are stated once here instead of
-        // being repeated on every page's list.
-        sections.push(
-            '<section class="about-section">' +
-            '<h3>🌐 Across the whole site</h3>' +
-            '<ul class="privacy-list">' +
-            '<li><span class="privacy-label">Your theme choice</span> ' +
-            '<span class="privacy-detail">The name of the theme you picked, stored in ' +
-            'localStorage under "site-theme". It follows you between tools so the site ' +
-            'looks the same everywhere. Clearing your site data removes it.</span></li>' +
-            '</ul>' +
-            '</section>'
-        );
+        // being repeated on every page's list. Only pages that actually show
+        // a theme control make this claim.
+        if (document.querySelector('.theme-switcher, #theme, .theme-toggle')) {
+            sections.push(
+                '<section class="about-section">' +
+                '<h3>🌐 Across the whole site</h3>' +
+                '<ul class="privacy-list">' +
+                '<li><span class="privacy-label">Your theme choice</span> ' +
+                '<span class="privacy-detail">The name of the theme you picked, stored in ' +
+                'localStorage under "site-theme". It follows you between tools so the site ' +
+                'looks the same everywhere. Clearing your site data removes it.</span></li>' +
+                '</ul>' +
+                '</section>'
+            );
+        }
 
         sections.push(
             '<section class="about-section">' +

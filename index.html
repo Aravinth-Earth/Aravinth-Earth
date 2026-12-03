@@ -47,28 +47,21 @@
 
     <script>
         /* site-theme:applies-before-paint */
-        /* The homepage keeps the two-palette contract the tools understand:
-           "current" (ink) and "light" (paper). A saved theme from any tool is
-           honoured; anything that is not light renders as ink. */
+        /* Two palettes, chosen by the system: "current" (ink) and
+           "light" (paper). No storage, no toggle. */
         (function () {
             try {
-                var saved = localStorage.getItem('site-theme');
-                var prefersLight =
-                    window.matchMedia &&
-                    window.matchMedia('(prefers-color-scheme: light)').matches;
-                var light = saved === 'light' || (!saved && prefersLight);
-                document.documentElement.setAttribute(
-                    'data-theme',
-                    light ? 'light' : 'current',
-                );
-                if (!saved) {
-                    localStorage.setItem(
-                        'site-theme',
-                        light ? 'light' : 'current',
+                var mq = window.matchMedia('(prefers-color-scheme: light)');
+                function apply() {
+                    document.documentElement.setAttribute(
+                        'data-theme',
+                        mq.matches ? 'light' : 'current',
                     );
                 }
+                apply();
+                if (mq.addEventListener) mq.addEventListener('change', apply);
             } catch (e) {
-                /* storage unavailable -- the ink palette is the default */
+                /* no matchMedia -- the ink palette is the default */
             }
         })();
     </script>
@@ -83,21 +76,13 @@
                 <a href="#work">Works</a>
                 <a href="#collection">Collection</a>
                 <a href="#about">About</a>
-                <button
-                    class="toggle"
-                    type="button"
-                    id="theme"
-                    aria-label="Switch theme"
-                >
-                    ◐
-                </button>
             </nav>
         </div>
     </header>
 
     <main id="main">
         <!-- Hero -->
-        <section class="hero" id="top" style="padding-top: 6.5rem">
+        <section class="hero" id="top">
             <div class="wrap">
                 <p class="eyebrow" style="margin: 0 0 1.4rem">
                     Portfolio · Selected 2023—2026
@@ -135,19 +120,14 @@
                 <article class="plate">
                     <div class="art" aria-hidden="true">
                         <div class="phone">
-                            <div class="device">
-                                <div class="d-top">
-                                    <span>Payanam</span><span>09:41</span>
-                                </div>
-                                <div class="d-mark">Payanam<span>.</span></div>
-                                <div class="d-ring" aria-hidden="true"></div>
-                                <div class="d-week" aria-hidden="true">
-                                    <i></i><i></i><i></i><i></i><i></i><i></i
-                                    ><i></i>
-                                </div>
-                                <div class="d-foot">
-                                    Kept on this phone · F-Droid
-                                </div>
+                            <div class="device device-shot">
+                                <img
+                                    src="/assets/payanam-1.jpg"
+                                    alt="Payanam's habits screen: a week of completions with scores, streaks and daily progress."
+                                    width="1080"
+                                    height="1920"
+                                    loading="lazy"
+                                />
                             </div>
                         </div>
                         <p
@@ -170,9 +150,9 @@
                         <p class="cat">Android · F-Droid</p>
                         <h3>Payanam</h3>
                         <p>
-                            A privacy-first personal development app. Daily
-                            practice, kept on the phone, published on F-Droid
-                            since July 2025.
+                            A privacy-first life-dimension manager for Android.
+                            Habits, tasks, time and journaling, kept on the
+                            phone. On F-Droid.
                         </p>
                         <p class="why">
                             Because improving your life should not mean handing
@@ -446,48 +426,12 @@
     <script src="/js/about-privacy.js" defer></script>
     <script src="/js/pwa.js" defer></script>
     <script>
-        (function () {
-            var root = document.documentElement;
-            var btn = document.getElementById('theme');
-
-            function label() {
-                btn.setAttribute(
-                    'aria-label',
-                    root.getAttribute('data-theme') === 'light'
-                        ? 'Switch to the ink theme'
-                        : 'Switch to the paper theme',
-                );
-            }
-            label();
-
-            btn.addEventListener('click', function () {
-                var next =
-                    root.getAttribute('data-theme') === 'light'
-                        ? 'current'
-                        : 'light';
-                root.setAttribute('data-theme', next);
-                try {
-                    localStorage.setItem('site-theme', next);
-                } catch (e) {
-                    /* storage unavailable -- the choice lasts this page */
-                }
-                label();
-            });
-        })();
-
         if ('serviceWorker' in navigator) {
             navigator.serviceWorker.register('/sw.js').catch(function (error) {
                 console.log('ServiceWorker registration failed:', error);
             });
         }
     </script>
-    <!-- GoatCounter: the site-wide anonymous page-view counter. No cookies. -->
-    <script
-        data-goatcounter="https://priv-ana.goatcounter.com/count"
-        async
-        src="//gc.zgo.at/count.js"
-    ></script>
-
     <!-- Schema.org -->
     <script type="application/ld+json">
         {

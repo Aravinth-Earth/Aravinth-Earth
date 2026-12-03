@@ -64,16 +64,11 @@
         '/': {
             name: 'Home',
             summary: 'The home page: one Android app and the collection of browser tools.',
-            stores: [
-                {
-                    label: 'Your theme choice',
-                    detail: 'The name of the theme you picked, in ' + STORAGE_LOCAL + ' (key "site-theme").',
-                },
-            ],
-            sends: [PAGEVIEWS],
-            loads: [GC],
+            stores: [],
+            sends: [],
+            loads: [],
             notes: [
-                'The theme choice follows you between the home page and the tools. Clearing the key in your browser\'s site data returns the site to your system preference.',
+                'This page stores nothing and sends nothing. The tools it links to publish their own disclosures.',
             ],
         },
 

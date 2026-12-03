@@ -70,10 +70,10 @@
                     detail: 'The name of the theme you picked, in ' + STORAGE_LOCAL + ' (key "site-theme").',
                 },
             ],
-            sends: [PAGEVIEWS],
-            loads: [GC],
+            sends: [],
+            loads: [],
             notes: [
-                'The theme choice follows you between the home page and the tools. Clearing the key in your browser\'s site data returns the site to your system preference.',
+                'The theme choice follows you between the home page and the tools. Clearing the key in your browser\'s site data returns the page to your system preference.',
             ],
         },
 

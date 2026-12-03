@@ -72,6 +72,7 @@ const SHELL_PRECACHE_URLS = [
     '/css/tokens.css',
     '/css/base.css',
     '/css/style.css',
+    '/css/home.css',
     '/css/themes.css',
     '/css/about-privacy.css',
 

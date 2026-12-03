@@ -1,561 +1,507 @@
 <!doctype html>
-<html lang="en">
-    <head>
-        <meta charset="UTF-8" />
-        <!-- Only affect dynamic content -->
-        <meta http-equiv="Cache-Control" content="no-cache" />
-        <meta http-equiv="Pragma" content="no-cache" />
-        <meta http-equiv="Expires" content="0" />
-        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-        <meta name="theme-color" content="#0d1117" />
-        <title>Aravinth — Builder of Tools, Games &amp; Privacy-First Software</title>
+<html lang="en" data-theme="current">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Aravinth — privacy-first apps &amp; small tools</title>
+    <meta
+        name="description"
+        content="Payanam, a privacy-first Android app on F-Droid, and a collection of browser tools that keep your data on your device. No accounts. No trackers."
+    />
 
-        <!-- Simplified PWA support -->
-    <link rel="manifest" href="/manifest.json" />
+    <meta name="theme-color" content="#0b0a08" />
+    <meta name="color-scheme" content="dark light" />
+    <link rel="canonical" href="https://www.332321.xyz/" />
     <link rel="icon" type="image/png" href="/favicon.png" />
-        <meta name="apple-mobile-web-app-capable" content="yes" />
-        <meta name="apple-mobile-web-app-status-bar-style" content="black" />
-        <meta name="apple-mobile-web-app-title" content="Aravinth" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
-        <meta
-            name="description"
-            content="I'm Aravinth — a builder creating tools, games, and privacy-first software. Explore my projects spanning Android, web, CLI, and E2EE."
-        />
-        <link rel="canonical" href="https://www.332321.xyz/" />
+    <link rel="manifest" href="/manifest.json" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black" />
+    <meta name="apple-mobile-web-app-title" content="Aravinth" />
 
-        <!-- Social Media Tags -->
-        <meta property="og:title" content="Aravinth — Builder of Tools, Games &amp; Privacy-First Software" />
-        <meta property="og:description" content="I'm Aravinth — a builder creating tools, games, and privacy-first software. Explore my projects spanning Android, web, CLI, and E2EE." />
-        <meta property="og:image" content="https://www.332321.xyz/og-image.png" />
-        <meta property="og:type" content="website" />
-        <meta name="twitter:card" content="summary_large_image" />
-        <meta name="twitter:title" content="Aravinth — Builder of Tools, Games &amp; Privacy-First Software" />
-        <meta name="twitter:description" content="I'm Aravinth — a builder creating tools, games, and privacy-first software. Explore my projects spanning Android, web, CLI, and E2EE." />
-        <meta name="twitter:image" content="https://www.332321.xyz/og-image.png" />
-
-        <!-- Stylesheet with media queries -->
-    <link rel="stylesheet" href="/css/tokens.css" />
-    <link rel="stylesheet" href="/css/base.css" />
-        <link rel="stylesheet" href="css/style.css" />
-
-        <!-- About/Privacy Modal Styles -->
-    <link rel="stylesheet" href="/css/about-privacy.css" />
-
-        <!-- Theme Switcher -->
-
-        <!-- Optional: Uncomment below to auto-populate build info (requires running generate-build-info script) -->
-        <!-- <script src="js/build-info.js" defer></script> -->
-    <link rel="stylesheet" href="/css/a11y.css">
-    <link rel="stylesheet" href="/css/themes.css" />
+    <!-- Social preview: scrapers read these tags, not the page. -->
+    <meta property="og:title" content="Aravinth — privacy-first apps &amp; small tools" />
+    <meta
+        property="og:description"
+        content="Payanam, a privacy-first Android app on F-Droid, and a collection of browser tools that keep your data on your device. No accounts. No trackers."
+    />
+    <meta property="og:image" content="https://www.332321.xyz/og-image.png" />
+    <meta property="og:type" content="website" />
     <meta property="og:url" content="https://www.332321.xyz/" />
     <meta property="og:site_name" content="Aravinth" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Aravinth — privacy-first apps &amp; small tools" />
+    <meta
+        name="twitter:description"
+        content="Payanam, a privacy-first Android app on F-Droid, and a collection of browser tools that keep your data on your device. No accounts. No trackers."
+    />
+    <meta name="twitter:image" content="https://www.332321.xyz/og-image.png" />
+
+    <!-- Styles. tokens + base + about-privacy + a11y are shared with the
+         tools; home.css is this page only and must come last. -->
+    <link rel="stylesheet" href="/css/tokens.css" />
+    <link rel="stylesheet" href="/css/base.css" />
+    <link rel="stylesheet" href="/css/about-privacy.css" />
+    <link rel="stylesheet" href="/css/a11y.css" />
+    <link rel="stylesheet" href="/css/home.css" />
+
     <script>
-            /* site-theme:applies-before-paint */
-            (function () {
-                try {
-                    var THEMES = [
-                        'current', 'light', 'amber', 'teal', 'charcoal',
-                        'greenish', 'colorful', 'sunset', 'nord', 'cyberpunk'
-                    ];
-                    var saved = localStorage.getItem('site-theme');
-                    // Validate before applying. An unknown value would fall
-                    // through to the default tokens -- an unpainted page --
-                    // and, because the switcher only reads valid keys, it
-                    // would never be repaired. The switcher writes the
-                    // resolved value back, so an invalid one self-heals.
-                    if (saved && THEMES.indexOf(saved) !== -1) {
-                        document.documentElement.setAttribute('data-theme', saved);
-                    } else if (
-                        window.matchMedia &&
-                        window.matchMedia('(prefers-color-scheme: light)').matches
-                    ) {
-                        document.documentElement.setAttribute('data-theme', 'light');
-                    } else {
-                        document.documentElement.setAttribute('data-theme', 'current');
-                    }
-                } catch (e) {
-                    /* storage unavailable -- the default theme is fine */
+        /* site-theme:applies-before-paint */
+        /* The homepage keeps the two-palette contract the tools understand:
+           "current" (ink) and "light" (paper). A saved theme from any tool is
+           honoured; anything that is not light renders as ink. */
+        (function () {
+            try {
+                var saved = localStorage.getItem('site-theme');
+                var prefersLight =
+                    window.matchMedia &&
+                    window.matchMedia('(prefers-color-scheme: light)').matches;
+                var light = saved === 'light' || (!saved && prefersLight);
+                document.documentElement.setAttribute(
+                    'data-theme',
+                    light ? 'light' : 'current',
+                );
+                if (!saved) {
+                    localStorage.setItem(
+                        'site-theme',
+                        light ? 'light' : 'current',
+                    );
                 }
-            })();
-        </script>
-    </head>
-    <body>
-    <a class="skip-link" href="#main-content">Skip to main content</a>
-        <!-- Schema.org metadata -->
-        <script type="application/ld+json">
-            {
-                "@context": "https://schema.org",
-                "@type": "Person",
-                "name": "Aravinth",
-                "url": "https://www.332321.xyz/",
-                "sameAs": [
-                    "https://github.com/Aravinth-Earth",
-                    "https://linkedin.com/in/aravinth-shanmugam",
-                    "https://x.com/aravinth_earth",
-                    "https://www.332321.xyz/"
-                ],
-                "jobTitle": "Builder"
+            } catch (e) {
+                /* storage unavailable -- the ink palette is the default */
             }
-        </script>
+        })();
+    </script>
+</head>
+<body class="home">
+    <a class="skip" href="#main">Skip to content</a>
 
-        <div class="container">
-            <header role="banner">
-                <h1 class="site-title">Hi, I'm Aravinth 👋</h1>
-                <div class="header-description">
-                    <p class="sub-description">
-                        Builder crafting tools, games &amp; experiments in
-                        privacy-first software
+    <header class="top">
+        <div class="wrap">
+            <a class="brand" href="#top">Aravinth<span>.</span></a>
+            <nav aria-label="Primary">
+                <a href="#work">Works</a>
+                <a href="#collection">Collection</a>
+                <a href="#about">About</a>
+                <button
+                    class="toggle"
+                    type="button"
+                    id="theme"
+                    aria-label="Switch theme"
+                >
+                    ◐
+                </button>
+            </nav>
+        </div>
+    </header>
+
+    <main id="main">
+        <!-- Hero -->
+        <section class="hero" id="top" style="padding-top: 6.5rem">
+            <div class="wrap">
+                <p class="eyebrow" style="margin: 0 0 1.4rem">
+                    Portfolio · Selected 2023—2026
+                </p>
+                <h1>
+                    Tools that keep<br />their distance,<br /><em
+                        >beautifully.</em
+                    >
+                </h1>
+                <div class="hero-foot">
+                    <p>
+                        Payanam, a privacy-first Android app on F-Droid — and a
+                        collection of small browser instruments that keep their
+                        data where it belongs.
                     </p>
-                    <p class="bio-line">
-                        Building tools, games, and apps — web, CLI, and
-                        Android. Privacy-first by default. Learning by
-                        building.
-                    </p>
-                    <div class="skill-badges">
-                        <span class="badge">Web</span>
-                        <span class="badge">CLI</span>
-                        <span class="badge">Android</span>
-                        <span class="badge">Privacy-First</span>
-                        <span class="badge">FOSS</span>
-                        <span class="badge">E2EE</span>
-                        <span class="badge">Builder</span>
-                        <span class="badge">SDET</span>
-                    </div>
+                    <a class="scroll" href="#work"
+                        ><i></i> Selected works</a
+                    >
                 </div>
-            </header>
+            </div>
+        </section>
 
-            <main role="main" id="main-content" tabindex="-1">
-                <section class="works" aria-labelledby="works-heading">
-                    <h2 id="works-heading">What I've Built</h2>
-                    <p class="works-note">A selection of projects — more on
-                        <a href="https://github.com/Aravinth-Earth">GitHub</a>.</p>
+        <!-- Selected work -->
+        <section id="work" class="wrap" aria-labelledby="works-h">
+            <div class="head">
+                <span class="no">01 / Selected</span>
+                <h2 id="works-h">One app, in the open.</h2>
+                <p>
+                    Payanam is the one thing I would hand a stranger today. The
+                    rest of the workshop is below, and it is already usable.
+                </p>
+            </div>
 
-                    <h3 class="category-heading">Play &amp; Learn</h3>
-                    <ul class="works-grid">
-                        <li>
-                            <a
-                                href="w/neithal/index.html"
-                                class="work-card"
-                            >
-                                <span class="work-icon" aria-hidden="true">🌊</span>
-                                <span class="work-title">Low Tide</span>
-                                <span class="visually-hidden"> — Neithal - a quiet place for loud days</span>
-                            </a>
-                        </li>
-                        <li>
-                            <a
-                                href="w/calm-sweep/index.html"
-                                class="work-card"
-                            >
-                                <span class="work-icon" aria-hidden="true">✨</span>
-                                <span class="work-title">Sweep</span>
-                                <span class="visually-hidden"> — Calm Sweep - calm attention game</span>
-                            </a>
-                        </li>
-                        <li>
-                            <a
-                                href="w/math-game/index.html"
-                                class="work-card"
-                            >
-                                <span class="work-icon" aria-hidden="true">🔢</span>
-                                <span class="work-title">Math</span>
-                                <span class="visually-hidden"> — Math - Fun math practice</span>
-                            </a>
-                        </li>
-                        <li>
-                            <a
-                                href="w/life-on-earth/Life_On_Earth.html"
-                                class="work-card"
-                            >
-                                <span class="work-icon" aria-hidden="true">🌍</span>
-                                <span class="work-title">Life</span>
-                                <span class="visually-hidden"> — Life - Interactive art</span>
-                            </a>
-                        </li>
-                        <li>
-                            <a
-                                href="w/qa-playground/index.html"
-                                class="work-card"
-                            >
-                                <span class="work-icon" aria-hidden="true">🧪</span>
-                                <span class="work-title">QA Playground</span>
-                                <span class="visually-hidden"> — QA Playground - Test automation practice site</span>
-                            </a>
-                        </li>
-                        <li>
-                            <a
-                                href="https://www.332321.xyz/w/qa-shop/"
-                                class="work-card"
-                            >
-                                <span class="work-icon" aria-hidden="true">🪙</span>
-                                <span class="work-title">Aether Store</span>
-                                <span class="visually-hidden"> — Aether Store - buy a practice slice of real companies with a fictional currency</span>
-                            </a>
-                        </li>
-                        <li>
-                            <a
-                                href="https://www.332321.xyz/w/estimate/"
-                                class="work-card"
-                            >
-                                <span class="work-icon" aria-hidden="true">🃏</span>
-                                <span class="work-title">Estimation</span>
-                                <span class="visually-hidden"> — Estimation - planning poker that collects a dev estimate and a QA estimate for the same story, encrypted and gone in two hours</span>
-                            </a>
-                        </li>
-                        <li>
-                            <a
-                                href="w/random-number/random-number.html"
-                                class="work-card"
-                            >
-                                <span class="work-icon" aria-hidden="true">🎲</span>
-                                <span class="work-title">Random</span>
-                                <span class="visually-hidden"> — Random Number Generator</span>
-                            </a>
-                        </li>
-                        <li>
-                            <a
-                                href="w/decision-helper/index.html"
-                                class="work-card"
-                            >
-                                <span class="work-icon" aria-hidden="true">🧭</span>
-                                <span class="work-title">Decision</span>
-                                <span class="visually-hidden"> — Decision Helper - Don't get stuck on small things</span>
-                            </a>
-                        </li>
-                        <li>
-                            <a
-                                href="w/secret-share/index.html"
-                                class="work-card"
-                            >
-                                <span class="work-icon" aria-hidden="true">🔐</span>
-                                <span class="work-title">Secret Share</span>
-                                <span class="visually-hidden"> — Secret Share - Encrypt messages in-browser</span>
-                            </a>
-                        </li>
-                        <li>
-                            <a
-                                href="w/simon-game/index.html"
-                                class="work-card"
-                            >
-                                <span class="work-icon" aria-hidden="true">🔴</span>
-                                <span class="work-title">Simon</span>
-                                <span class="visually-hidden"> — Simon - Memory sequence game</span>
-                            </a>
-                        </li>
-                        <li>
-                            <a
-                                href="https://github.com/Aravinth-Earth/mouse-scroll-by-hand-gesture"
-                                class="work-card"
-                                target="_blank"
-                                rel="noopener noreferrer"
-                            >
-                                <span class="work-icon" aria-hidden="true">✋</span>
-                                <span class="work-title">Gesture Scroll</span>
-                                <span class="card-tag card-tag-repo">Repo</span>
-                                <span class="visually-hidden"> — Mouse scroll by hand gesture</span>
-                            </a>
-                        </li>
-                        <li>
-                            <a
-                                href="w/teach-me/index.html"
-                                class="work-card"
-                            >
-                                <span class="work-icon" aria-hidden="true">🎓</span>
-                                <span class="work-title">Teach Me</span>
-                                <span class="visually-hidden"> — Teach Me - learn something new from free AI chats, no account needed</span>
-                            </a>
-                        </li>
-                    </ul>
+            <div class="work">
+                <article class="plate">
+                    <div class="art" aria-hidden="true">
+                        <div class="phone">
+                            <div class="device">
+                                <div class="d-top">
+                                    <span>Payanam</span><span>09:41</span>
+                                </div>
+                                <div class="d-mark">Payanam<span>.</span></div>
+                                <div class="d-ring" aria-hidden="true"></div>
+                                <div class="d-week" aria-hidden="true">
+                                    <i></i><i></i><i></i><i></i><i></i><i></i
+                                    ><i></i>
+                                </div>
+                                <div class="d-foot">
+                                    Kept on this phone · F-Droid
+                                </div>
+                            </div>
+                        </div>
+                        <p
+                            class="art-cap mono"
+                            style="
+                                display: flex;
+                                justify-content: space-between;
+                                margin: 0.7rem 0 0;
+                                font-family: var(--mono);
+                                font-size: 0.72rem;
+                                letter-spacing: 0.1em;
+                                text-transform: uppercase;
+                                color: var(--ink-3);
+                            "
+                        >
+                            <span>Android</span><span>Fig. 01</span>
+                        </p>
+                    </div>
+                    <div class="text">
+                        <p class="cat">Android · F-Droid</p>
+                        <h3>Payanam</h3>
+                        <p>
+                            A privacy-first personal development app. Daily
+                            practice, kept on the phone, published on F-Droid
+                            since July 2025.
+                        </p>
+                        <p class="why">
+                            Because improving your life should not mean handing
+                            over your email.
+                        </p>
+                        <dl>
+                            <div><dt>Platform</dt><dd>Android</dd></div>
+                            <div><dt>Status</dt><dd>On F-Droid</dd></div>
+                            <div><dt>Data</dt><dd>On device</dd></div>
+                        </dl>
+                        <a
+                            class="go"
+                            href="https://f-droid.org/packages/io.payanam/"
+                            target="_blank"
+                            rel="noopener"
+                            >View on F-Droid <span aria-hidden="true">↗</span></a
+                        >
+                    </div>
+                </article>
+            </div>
+        </section>
 
-                    <h3 class="category-heading">Everyday Tools</h3>
-                    <ul class="works-grid">
-                        <li>
-                            <a
-                                href="w/daily-planner/index.html"
-                                class="work-card"
-                            >
-                                <span class="work-icon" aria-hidden="true">📝</span>
-                                <span class="work-title">Task Planner</span>
-                                <span class="visually-hidden"> — Task Planner</span>
-                            </a>
-                        </li>
-                        <li>
-                            <a
-                                href="w/reverse-planning/index.html"
-                                class="work-card"
-                            >
-                                <span class="work-icon" aria-hidden="true">🔄</span>
-                                <span class="work-title">Reverse Plan</span>
-                                <span class="visually-hidden"> — Reverse - Reverse event planning tool</span>
-                            </a>
-                        </li>
-                        <li>
-                            <a
-                                href="https://poc-todo-app-olive.vercel.app"
-                                class="work-card"
-                                target="_blank"
-                                rel="noopener noreferrer"
-                            >
-                                <span class="work-icon" aria-hidden="true">📋</span>
-                                <span class="work-title">Todo App</span>
-                                <span class="card-tag card-tag-live">Live</span>
-                                <span class="visually-hidden"> — Todo App - E2EE task management</span>
-                            </a>
-                        </li>
-                        <li>
-                            <a
-                                href="https://github.com/Aravinth-Earth/gh-project-offline"
-                                class="work-card"
-                                target="_blank"
-                                rel="noopener noreferrer"
-                            >
-                                <span class="work-icon" aria-hidden="true">📦</span>
-                                <span class="work-title">gh-project-offline</span>
-                                <span class="card-tag card-tag-repo">Repo</span>
-                                <span class="visually-hidden"> — gh-project-offline - CLI tool for GitHub Projects</span>
-                            </a>
-                        </li>
-                        <li>
-                            <a
-                                href="https://github.com/Aravinth-Earth/Payanam"
-                                class="work-card"
-                                target="_blank"
-                                rel="noopener noreferrer"
-                            >
-                                <span class="work-icon" aria-hidden="true">🚀</span>
-                                <span class="work-title">⭐ Payanam</span>
-                                <span class="card-tag card-tag-repo">Repo</span>
-                                <span class="visually-hidden"> — Payanam - Privacy-first personal development app</span>
-                            </a>
-                        </li>
-                        <li>
-                            <a href="/w/expense-splitter/" class="work-card">
-                                <span class="work-icon" aria-hidden="true">💰</span>
-                                <span class="work-title">Splitter</span>
-                                <span class="visually-hidden"> — Splitter - shared group expenses, sealed in the browser</span>
-                            </a>
-                        </li>
-                        <li>
-                            <a href="/w/bookmarks/" class="work-card">
-                                <span class="work-icon" aria-hidden="true">🔖</span>
-                                <span class="work-title">Bookmarks</span>
-                                <span class="visually-hidden"> — Bookmarks - an encrypted bookmark vault sealed in the browser</span>
-                            </a>
-                        </li>
-                        <li>
-                            <a href="w/splitter-local/index.html" class="work-card">
-                                <span class="work-icon" aria-hidden="true">🗂️</span>
-                                <span class="work-title">Splitter (local)</span>
-                                <span class="visually-hidden"> — Splitter local - the original offline expense splitter</span>
-                            </a>
-                        </li>
-                        <li>
-                            <a
-                                href="w/countdown/count-down.html"
-                                class="work-card"
-                            >
-                                <span class="work-icon" aria-hidden="true">⏳</span>
-                                <span class="work-title">Timer</span>
-                                <span class="visually-hidden"> — Timer - Countdown timer</span>
-                            </a>
-                        </li>
-                        <li>
-                            <a
-                                href="w/clock/clock.html"
-                                class="work-card"
-                            >
-                                <span class="work-icon" aria-hidden="true">⏰</span>
-                                <span class="work-title">Clock</span>
-                                <span class="visually-hidden"> — Clock - Digital clock</span>
-                            </a>
-                        </li>
-                        <li>
-                            <a
-                                href="w/calculator/calc.html"
-                                class="work-card"
-                            >
-                                <span class="work-icon" aria-hidden="true">🧮</span>
-                                <span class="work-title">Calc</span>
-                                <span class="visually-hidden"> — Calc - Simple calculator</span>
-                            </a>
-                        </li>
-                        <li>
-                            <a
-                                href="w/timestamp/index.html"
-                                class="work-card"
-                            >
-                                <span class="work-icon" aria-hidden="true">⏱️</span>
-                                <span class="work-title">Timestamp</span>
-                                <span class="card-tag card-tag-live">Live</span>
-                                <span class="visually-hidden"> — Timestamp - Live 14- and 17-digit timestamp generator with one-click copy</span>
-                            </a>
-                        </li>
-                        <li>
-                            <a
-                                href="https://github.com/Aravinth-Earth/Scoop-Random-App-Explorer"
-                                class="work-card"
-                                target="_blank"
-                                rel="noopener noreferrer"
-                            >
-                                <span class="work-icon" aria-hidden="true">🎲</span>
-                                <span class="work-title">Scoop Explorer</span>
-                                <span class="card-tag card-tag-repo">Repo</span>
-                                <span class="visually-hidden"> — Scoop Random App Explorer</span>
-                            </a>
-                        </li>
-                    </ul>
-
-                    <h3 class="category-heading">Privacy &amp; Security</h3>
-                    <ul class="works-grid">
-                        <li>
-                            <a
-                                href="w/password-generator/pwd.html"
-                                class="work-card"
-                            >
-                                <span class="work-icon" aria-hidden="true">🔒</span>
-                                <span class="work-title">Password</span>
-                                <span class="visually-hidden"> — Password - Strong passwords and passphrases with live strength estimates</span>
-                            </a>
-                        </li>
-                        <li>
-                            <a
-                                href="w/qr-generator/generator.html"
-                                class="work-card"
-                            >
-                                <span class="work-icon" aria-hidden="true">📱</span>
-                                <span class="work-title">QR Code</span>
-                                <span class="visually-hidden"> — QR Code - Generate QR codes offline</span>
-                            </a>
-                        </li>
-                        <li>
-                            <a
-                                href="w/stock-portfolio-split/index.html"
-                                class="work-card"
-                            >
-                                <span class="work-icon" aria-hidden="true">📊</span>
-                                <span class="work-title">Portfolio</span>
-                                <span class="visually-hidden"> — Stock Portfolio Split - Allocation visualizer</span>
-                            </a>
-                        </li>
-                        <li>
-                            <a
-                                href="https://github.com/Aravinth-Earth/image-generation-in-local-cpu"
-                                class="work-card"
-                                target="_blank"
-                                rel="noopener noreferrer"
-                            >
-                                <span class="work-icon" aria-hidden="true">🎨</span>
-                                <span class="work-title">Image Gen (Local)</span>
-                                <span class="card-tag card-tag-repo">Repo</span>
-                                <span class="visually-hidden"> — Local CPU image generation</span>
-                            </a>
-                        </li>
-                    </ul>
-
-                    <h3 class="category-heading">Media &amp; Info</h3>
-                    <ul class="works-grid">
-                        <li>
-                            <a
-                                href="w/youtube-news/news.html"
-                                class="work-card"
-                            >
-                                <span class="work-icon" aria-hidden="true">📺</span>
-                                <span class="work-title">News</span>
-                                <span class="visually-hidden"> — News - Tamil news streams</span>
-                            </a>
-                        </li>
-                        <li>
-                            <a
-                                href="w/tn-assembly-map/index.html"
-                                class="work-card"
-                            >
-                                <span class="work-icon" aria-hidden="true">🏛️</span>
-                                <span class="work-title">TN Assembly Map</span>
-                                <span class="visually-hidden"> — TN Assembly Map - Interactive timeline map of Tamil Nadu governments</span>
-                            </a>
-                        </li>
-                        <li>
-                            <a
-                                href="w/today-date/index.html"
-                                class="work-card"
-                            >
-                                <span class="work-icon" aria-hidden="true">📅</span>
-                                <span class="work-title">Today's Date</span>
-                                <span class="card-tag card-tag-live">Live</span>
-                                <span class="visually-hidden"> — Today's Date - Live English & Tamil calendar display</span>
-                            </a>
-                        </li>
-                    </ul>
-                </section>
-                <section class="connect" aria-label="Connect">
+        <!-- Collection -->
+        <section id="collection" class="collection">
+            <div class="wrap">
+                <div class="head">
+                    <span class="no">02 / Collection</span>
+                    <h2>The collection</h2>
+                    <p>
+                        Small instruments: games for a quiet minute, tools for a
+                        Tuesday, and a few things built only because the idea
+                        was there.
+                    </p>
+                </div>
+            </div>
+            <div class="wrap">
+                <div class="grid">
+                    <a class="item" href="/w/neithal/index.html"
+                        ><span class="k">Play</span><h3>Low Tide</h3>
+                        <p>A quiet place for loud days.</p></a
+                    >
+                    <a class="item" href="/w/calm-sweep/index.html"
+                        ><span class="k">Play</span><h3>Sweep</h3>
+                        <p>Calm attention, one sweep at a time.</p></a
+                    >
+                    <a class="item" href="/w/math-game/index.html"
+                        ><span class="k">Play</span><h3>Math</h3>
+                        <p>Practice without a scoreboard.</p></a
+                    >
+                    <a class="item" href="/w/life-on-earth/Life_On_Earth.html"
+                        ><span class="k">Play</span><h3>Life on Earth</h3>
+                        <p>Interactive art.</p></a
+                    >
+                    <a class="item" href="/w/simon-game/index.html"
+                        ><span class="k">Play</span><h3>Simon</h3>
+                        <p>Memory sequence.</p></a
+                    >
+                    <a class="item" href="/w/decision-helper/index.html"
+                        ><span class="k">Play</span><h3>Decision</h3>
+                        <p>Unstick the small choices.</p></a
+                    >
+                    <a class="item" href="/w/random-number/random-number.html"
+                        ><span class="k">Play</span><h3>Random</h3>
+                        <p>One number, honestly.</p></a
+                    >
+                    <a class="item" href="/w/teach-me/index.html"
+                        ><span class="k">Learn</span><h3>Teach Me</h3>
+                        <p>Learn from free AI chats, no account.</p></a
+                    >
+                    <a class="item" href="/w/daily-planner/index.html"
+                        ><span class="k">Everyday</span
+                        ><h3>Task Planner</h3>
+                        <p>The day, without a sign-up.</p></a
+                    >
+                    <a class="item" href="/w/reverse-planning/index.html"
+                        ><span class="k">Everyday</span
+                        ><h3>Reverse Plan</h3>
+                        <p>Work backwards from a date.</p></a
+                    >
+                    <a class="item" href="/w/countdown/count-down.html"
+                        ><span class="k">Everyday</span><h3>Timer</h3>
+                        <p>A countdown, nothing else.</p></a
+                    >
+                    <a class="item" href="/w/clock/clock.html"
+                        ><span class="k">Everyday</span><h3>Clock</h3>
+                        <p>A quiet digital clock.</p></a
+                    >
+                    <a class="item" href="/w/calculator/calc.html"
+                        ><span class="k">Everyday</span><h3>Calc</h3>
+                        <p>Just maths.</p></a
+                    >
+                    <a class="item" href="/w/timestamp/index.html"
+                        ><span class="k">Everyday</span><h3>Timestamp</h3>
+                        <p>14 and 17 digit, one click.</p></a
+                    >
+                    <a class="item" href="/w/today-date/index.html"
+                        ><span class="k">Everyday</span><h3>Today's Date</h3>
+                        <p>English and Tamil calendar.</p></a
+                    >
+                    <a class="item" href="/w/splitter-local/index.html"
+                        ><span class="k">Everyday</span
+                        ><h3>Splitter Local</h3>
+                        <p>The original offline splitter.</p></a
+                    >
+                    <a class="item" href="/w/password-generator/pwd.html"
+                        ><span class="k">Privacy</span><h3>Password</h3>
+                        <p>Passwords and passphrases, live strength.</p></a
+                    >
+                    <a class="item" href="/w/qr-generator/generator.html"
+                        ><span class="k">Privacy</span><h3>QR Code</h3>
+                        <p>Generated offline.</p></a
+                    >
+                    <a class="item" href="/w/secret-share/index.html"
+                        ><span class="k">Privacy</span
+                        ><h3>Secret Share</h3>
+                        <p>Encrypt a message in the browser.</p></a
+                    >
+                    <a class="item" href="/w/stock-portfolio-split/index.html"
+                        ><span class="k">Privacy</span><h3>Portfolio</h3>
+                        <p>Allocation, visualised.</p></a
+                    >
+                    <a
+                        class="item"
+                        href="https://www.332321.xyz/w/estimate/"
+                        target="_blank"
+                        rel="noopener"
+                        ><span class="k">Work</span><h3>Estimation</h3>
+                        <p>
+                            Planning poker for dev and QA, gone in two hours.
+                        </p></a
+                    >
+                    <a
+                        class="item"
+                        href="https://www.332321.xyz/w/qa-shop/"
+                        target="_blank"
+                        rel="noopener"
+                        ><span class="k">Practice</span
+                        ><h3>Aether Store</h3>
+                        <p>A practice shop with fictional currency.</p></a
+                    >
+                    <a class="item" href="/w/qa-playground/index.html"
+                        ><span class="k">Practice</span
+                        ><h3>QA Playground</h3>
+                        <p>A site built to be tested.</p></a
+                    >
+                    <a class="item" href="/w/youtube-news/news.html"
+                        ><span class="k">Media</span><h3>News</h3>
+                        <p>Tamil news streams.</p></a
+                    >
+                    <a
+                        class="item wide"
+                        href="/w/tn-assembly-map/index.html"
+                        ><span class="k">Media</span
+                        ><h3>TN Assembly Map</h3>
+                        <p>A timeline map of Tamil Nadu governments.</p></a
+                    >
+                    <a
+                        class="item wide"
+                        href="https://github.com/Aravinth-Earth/gh-project-offline"
+                        target="_blank"
+                        rel="noopener"
+                        ><span class="k">CLI</span><h3>gh-project-offline</h3>
+                        <p>GitHub Projects, offline.</p></a
+                    >
+                </div>
+                <p class="more-line">
                     <a
                         href="https://github.com/Aravinth-Earth"
-                        class="connect-link"
-                        >GitHub</a
+                        target="_blank"
+                        rel="noopener"
+                        >More experiments on GitHub ↗</a
                     >
-                    <a
-                        href="https://linkedin.com/in/aravinth-shanmugam"
-                        class="connect-link"
-                        >LinkedIn</a
-                    >
-                    <a href="mailto:aravinth@332321.xyz" class="connect-link"
-                        >Email</a
-                    >
-                    <a href="https://x.com/aravinth_earth" class="connect-link"
-                        >X</a
-                    >
-                </section>
-            </main>
+                </p>
+            </div>
+        </section>
 
-            <footer class="unified-footer" role="contentinfo">
-                <div class="footer-content">
-            <!-- GoatCounter analytics (privacy-first, no cookies) -->
-            <script data-goatcounter="https://priv-ana.goatcounter.com/count"
-                    async src="//gc.zgo.at/count.js"></script>
-                    <div class="footer-about-section">
-                        <button
-                            type="button"
-                            class="footer-about-link about-btn"
-                            aria-haspopup="dialog"
-                        >
-                            About &amp; Privacy
-                        </button>
-                    </div>
+        <!-- About -->
+        <section id="about" class="statement wrap">
+            <div class="inner">
+                <div>
+                    <p class="eyebrow" style="margin: 0 0 1rem">
+                        03 / About
+                    </p>
+                    <h2>
+                        Privacy is a <em>design constraint,</em> not a feature.
+                    </h2>
                 </div>
-            </footer>
-        </div>
+                <div>
+                    <p>
+                        I am a quality engineer by trade and a builder by habit.
+                        Most of the work here began as a small annoyance in my
+                        own day: a bill to split, a list to keep, a page I
+                        wanted to remember.
+                    </p>
+                    <p>
+                        I care about the invisible parts — what is stored, what
+                        is sent, who can read it, and what happens when the
+                        service is gone. So these tools work offline first, and
+                        the ones with a server hold only sealed bytes.
+                    </p>
+                    <p>
+                        Some of them are polished products. Some are an
+                        evening's experiment. All of them are in the open.
+                    </p>
+                    <p class="sig">— Aravinth</p>
+                </div>
+            </div>
+        </section>
 
-        <!-- Theme Switcher -->
-        <div class="theme-switcher" id="theme-switcher">
-            <div class="theme-gear" role="button" aria-label="Change theme" aria-expanded="false" tabindex="0">⚙</div>
-            <div class="theme-dropdown" role="menu"></div>
-        </div>
+        <!-- Contact -->
+        <section class="close">
+            <div class="wrap">
+                <p class="eyebrow">04 / Contact</p>
+                <h2>Good software is a <em>quiet object.</em></h2>
+                <a class="go" href="mailto:aravinth@332321.xyz">Write to me</a>
+            </div>
+        </section>
+    </main>
 
-        <button
-            class="refresh-btn"
-            title="Refresh options"
-            aria-label="Refresh page content"
-        >
-            ↻
-        </button>
-    <script src="/js/about-privacy.js" defer></script>
-    <script src="/js/theme-switcher.js" defer></script>
-        <script>
-            if ("serviceWorker" in navigator) {
-                navigator.serviceWorker
-                    .register("/sw.js")
-                    .then((registration) => {
-                        console.log("ServiceWorker registered");
-                    })
-                    .catch((error) => {
-                        console.log(
-                            "ServiceWorker registration failed:",
-                            error,
-                        );
-                    });
-            }
-        </script>
-    <script src="/js/pwa.js" defer></script>
+    <footer>
+        <div class="wrap">
+            <div>
+                <p class="wordmark">Aravinth<span>.</span></p>
+                <p style="margin-top: 0.6rem">
+                    Builder of tools, games &amp; privacy-first software.
+                </p>
+                <p
+                    style="
+                        margin-top: 0.5rem;
+                        font-family: var(--mono);
+                        font-size: 0.68rem;
+                        letter-spacing: 0.08em;
+                        text-transform: uppercase;
+                    "
+                >
+                    No cookies · No trackers · No third-party fonts
+                </p>
+            </div>
+            <nav aria-label="Footer">
+                <a
+                    href="https://github.com/Aravinth-Earth"
+                    target="_blank"
+                    rel="noopener"
+                    >GitHub</a
+                >
+                <a
+                    href="https://linkedin.com/in/aravinth-shanmugam"
+                    target="_blank"
+                    rel="noopener"
+                    >LinkedIn</a
+                >
+                <a
+                    href="https://x.com/aravinth_earth"
+                    target="_blank"
+                    rel="noopener"
+                    >X</a
+                >
+                <a href="mailto:aravinth@332321.xyz">Email</a>
+                <button
+                    type="button"
+                    class="footer-about-link about-btn"
+                    aria-haspopup="dialog"
+                >
+                    About &amp; Privacy
+                </button>
+            </nav>
+        </div>
+    </footer>
+
     <script src="/js/privacy-manifest.js" defer></script>
-    </body>
+    <script src="/js/about-privacy.js" defer></script>
+    <script src="/js/pwa.js" defer></script>
+    <script>
+        (function () {
+            var root = document.documentElement;
+            var btn = document.getElementById('theme');
+
+            function label() {
+                btn.setAttribute(
+                    'aria-label',
+                    root.getAttribute('data-theme') === 'light'
+                        ? 'Switch to the ink theme'
+                        : 'Switch to the paper theme',
+                );
+            }
+            label();
+
+            btn.addEventListener('click', function () {
+                var next =
+                    root.getAttribute('data-theme') === 'light'
+                        ? 'current'
+                        : 'light';
+                root.setAttribute('data-theme', next);
+                try {
+                    localStorage.setItem('site-theme', next);
+                } catch (e) {
+                    /* storage unavailable -- the choice lasts this page */
+                }
+                label();
+            });
+        })();
+
+        if ('serviceWorker' in navigator) {
+            navigator.serviceWorker.register('/sw.js').catch(function (error) {
+                console.log('ServiceWorker registration failed:', error);
+            });
+        }
+    </script>
+    <!-- GoatCounter: the site-wide anonymous page-view counter. No cookies. -->
+    <script
+        data-goatcounter="https://priv-ana.goatcounter.com/count"
+        async
+        src="//gc.zgo.at/count.js"
+    ></script>
+
+    <!-- Schema.org -->
+    <script type="application/ld+json">
+        {
+            "@context": "https://schema.org",
+            "@type": "Person",
+            "name": "Aravinth",
+            "url": "https://www.332321.xyz/",
+            "sameAs": [
+                "https://github.com/Aravinth-Earth",
+                "https://linkedin.com/in/aravinth-shanmugam",
+                "https://x.com/aravinth_earth"
+            ],
+            "jobTitle": "Builder"
+        }
+    </script>
+</body>
 </html>

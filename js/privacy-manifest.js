@@ -63,7 +63,7 @@
     var manifest = {
         '/': {
             name: 'Home',
-            summary: 'The index of every tool on this site.',
+            summary: 'The home page: one Android app, the collection of browser tools, and notes.',
             stores: [
                 {
                     label: 'Your theme choice',
@@ -73,7 +73,7 @@
             sends: [PAGEVIEWS],
             loads: [GC],
             notes: [
-                'Choosing "Random" also stores the theme it landed on, so the palette stays the same as you move between tools. Clearing the key in your browser\'s site data resets it to a random theme again.',
+                'The theme choice follows you between the home page and the tools. Clearing the key in your browser\'s site data returns the site to your system preference.',
             ],
         },
 

@@ -17,3 +17,6 @@ package-lock.json
 # AutoResearch experiment logs
 results.tsv
 experiments_log.tsv
+
+# Local design exploration (not published)
+variants/

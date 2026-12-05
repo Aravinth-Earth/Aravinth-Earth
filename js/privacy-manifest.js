@@ -358,18 +358,6 @@
             loads: [GC],
         },
 
-        '/w/reverse-planning/': {
-            name: 'Reverse Plan',
-            summary: 'Works backwards from an event date to build a schedule.',
-            stores: [
-                {
-                    label: 'Your plan',
-                    detail: 'Event names and their durations, in ' + STORAGE_LOCAL + ' (key "timelinePlan").',
-                },
-            ],
-            sends: [PAGEVIEWS],
-            loads: [GC],
-        },
 
         '/w/secret-share/': {
             name: 'Secret Share',

@@ -281,13 +281,6 @@
             ],
         },
 
-        '/w/random-number/random-number.html': {
-            name: 'Random Number',
-            summary: 'Picks random numbers and rolls dice.',
-            stores: [],
-            sends: [PAGEVIEWS],
-            loads: [GC],
-        },
 
 
         '/w/secret-share/': {

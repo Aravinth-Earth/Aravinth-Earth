@@ -106,7 +106,6 @@ const PAGE_PRECACHE_URLS = [
     '/w/qa-playground/storage.html',
     '/w/qa-playground/upload.html',
     '/w/qr-generator/generator.html',
-    '/w/random-number/random-number.html',
     '/w/secret-share/index.html',
     '/w/simon-game/index.html',
     '/w/stock-portfolio-split/index.html',

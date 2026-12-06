@@ -118,19 +118,6 @@
             ],
         },
 
-        '/w/clock/clock.html': {
-            name: 'Clock',
-            summary: 'A clock with selectable faces, world clocks, and time-of-day ambience.',
-            stores: [
-                {
-                    label: 'Your display preferences',
-                    detail: 'Clock face, 12/24-hour format, seconds, date, size, colour, background, soundscape, and added cities, in ' + STORAGE_LOCAL + ' (key "clock.prefs").',
-                },
-            ],
-            sends: [PAGEVIEWS],
-            loads: [GC],
-            notes: ['The key is namespaced with a "clock." prefix, so no other tool on this origin can read or overwrite it. Older clock keys are migrated into it once and then removed. Any setting can also be shared through the URL fragment, which is never sent to a server.'],
-        },
 
         '/w/countdown/count-down.html': {
             name: 'Countdown Timer',

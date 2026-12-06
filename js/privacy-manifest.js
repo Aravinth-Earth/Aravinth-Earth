@@ -253,21 +253,6 @@
             ],
         },
 
-        '/w/password-generator/pwd.html': {
-            name: 'Password Generator',
-            summary: 'Generates passwords and passphrases locally. Nothing you type is sent anywhere.',
-            stores: [
-                {
-                    label: 'Your generator settings',
-                    detail: 'Your last-used options (mode, length, character sets, exclusions) in ' + STORAGE_LOCAL + ' (key "pwdgen.config"). The generated password is never stored.',
-                },
-            ],
-            sends: [PAGEVIEWS],
-            loads: [GC],
-            notes: [
-                'The "Copy settings link" button puts the current options in the page address (the part after "#"). That link contains options only, never a password. The password checker tab keeps what you type in memory and clears it when you leave the tab.',
-            ],
-        },
 
         '/w/qa-playground/': {
             name: 'QA Playground',

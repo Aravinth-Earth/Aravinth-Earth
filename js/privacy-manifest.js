@@ -262,24 +262,6 @@
             loads: [GC],
         },
 
-        '/w/qr-generator/generator.html': {
-            name: 'QR Code Generator',
-            summary: 'Generates QR codes in your browser. The text you encode never leaves your device.',
-            stores: [],
-            sends: [
-                PAGEVIEWS,
-                {
-                    to: 'jsDelivr',
-                    what: 'your IP address and browser',
-                    why: 'to serve the QR code library. The content of your QR code is never sent.',
-                },
-            ],
-            loads: [GC, { to: 'jsDelivr', what: 'qrcode.min.js' }],
-            notes: [
-                'This page says "works offline". It works offline once the library has loaded, or if the service worker has cached it — a first visit still needs the network.',
-                'It also says "no data is sent to any server or third parties". The QR payload is never sent, but the page does load a script from jsDelivr.',
-            ],
-        },
 
 
 

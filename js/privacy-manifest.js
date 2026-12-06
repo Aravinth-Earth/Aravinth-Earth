@@ -265,17 +265,6 @@
 
 
 
-        '/w/secret-share/': {
-            name: 'Secret Share',
-            summary: 'Encrypts a message in your browser with a passphrase. The cleanest tool on this site.',
-            stores: [],
-            sends: [PAGEVIEWS],
-            loads: [GC],
-            notes: [
-                'Your passphrase and plaintext exist only as values in the page. They are never written to storage and never transmitted.',
-                'Encryption uses the Web Crypto API — PBKDF2 key derivation into AES-GCM-256 — so the code never leaves the browser either.',
-            ],
-        },
 
         '/w/simon-game/': {
             name: 'Simon',
@@ -451,8 +440,8 @@
     //
     // The manifest is keyed by the route as the site publishes it, but a
     // browser reports the pathname the visitor actually typed, and the
-    // homepage links to the FILE form ("w/secret-share/index.html") while
-    // the manifest uses the DIRECTORY form ("/w/secret-share/").
+    // homepage can link to the FILE form ("w/foo/index.html") while the
+    // manifest uses the DIRECTORY form ("/w/foo/").
     //
     // Both must resolve. The canonical form is: a directory route keeps its
     // trailing slash, a plain file keeps its name, and a directory index

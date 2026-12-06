@@ -45,14 +45,6 @@ const CACHE_PREFIX = 'site-cache-';
 /** Served for offline navigations that were never cached. */
 const OFFLINE_FALLBACK_URL = '/404.html';
 
-/** Local copy of the QR library, used when the CDN cannot be reached. */
-const QR_LOCAL_FALLBACK = '/w/qr-generator/2025_03_18_qrcode.mini.js';
-// The pinned commit the QR generator actually requests. This must match the
-// URL in w/qr-generator/generator.html, or the local fallback below will
-// never be reached when the CDN fails.
-const QR_CDN_PREFIX =
-    'https://cdn.jsdelivr.net/gh/davidshimjs/qrcodejs@06c7a5e134f116402699f03cda5819e10a0e5787/';
-
 /**
  * Site shell: the minimum needed to render the homepage and to look like a
  * real app (manifest, icons, theme). Installed first and awaited on its own.
@@ -105,7 +97,6 @@ const PAGE_PRECACHE_URLS = [
     '/w/qa-playground/shadow-dom.html',
     '/w/qa-playground/storage.html',
     '/w/qa-playground/upload.html',
-    '/w/qr-generator/generator.html',
     '/w/secret-share/index.html',
     '/w/simon-game/index.html',
     '/w/stock-portfolio-split/index.html',
@@ -127,9 +118,6 @@ const ASSET_PRECACHE_URLS = [
     '/w/tn-assembly-map/data/timeline.json',
 
     // QR generator: local fallback for the CDN copy of the library.
-    '/w/qr-generator/2025_03_18_qrcode.mini.js',
-    '/w/qr-generator/qr-styles.css',
-    '/w/qr-generator/qr-script.js',
 
     // QA playground.
     '/w/qa-playground/qa-playground.css',
@@ -509,12 +497,6 @@ function handleThirdParty(event) {
             return fresh;
         } catch (err) {
             background.resolve();
-            // The CDN is unreachable. The QR generator has a local copy of the
-            // library, so serve that instead of breaking the page.
-            if (url.href.startsWith(QR_CDN_PREFIX)) {
-                const fallback = await cache.match(QR_LOCAL_FALLBACK);
-                if (fallback) return fallback;
-            }
             return new Response('Service Unavailable', {
                 status: 504,
                 headers: { 'Content-Type': 'text/plain; charset=utf-8' }

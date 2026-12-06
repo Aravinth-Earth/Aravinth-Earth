@@ -90,7 +90,6 @@ const PAGE_PRECACHE_URLS = [
     '/w/life-on-earth/Life_On_Earth.html',
     '/w/math-game/index.html',
     '/w/neithal/index.html',
-    '/w/password-generator/pwd.html',
     '/w/qa-playground/accessibility.html',
     '/w/qa-playground/api-mock.html',
     '/w/qa-playground/data-tables.html',
@@ -152,9 +151,6 @@ const ASSET_PRECACHE_URLS = [
     '/w/neithal/neithal.js',
 
     // Password generator.
-    '/w/password-generator/styles.css',
-    '/w/password-generator/password-generator.js',
-    '/w/password-generator/wordlist.js'
 ];
 
 /** Flat view of everything that is precached (used by tooling / tests). */

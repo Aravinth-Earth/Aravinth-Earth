@@ -85,14 +85,6 @@
             loads: [GC],
         },
 
-        '/w/calculator/calc.html': {
-            name: 'Calculator',
-            summary: 'A basic calculator with memory keys. Runs entirely in the page.',
-            stores: [],
-            sends: [PAGEVIEWS],
-            loads: [GC],
-            notes: ['Calculator memory lives in a JavaScript variable, so it is gone as soon as you close or reload the tab.'],
-        },
 
         '/w/calm-sweep/': {
             name: 'Calm Sweep',

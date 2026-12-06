@@ -113,7 +113,6 @@ const PAGE_PRECACHE_URLS = [
     '/w/simon-game/index.html',
     '/w/stock-portfolio-split/index.html',
     '/w/teach-me/index.html',
-    '/w/timestamp/index.html',
     '/w/tn-assembly-map/index.html',
     '/w/today-date/index.html'
     // NOTE: w/youtube-news/ is deliberately absent -- see LIVE_DATA_PATHS.
@@ -158,10 +157,6 @@ const ASSET_PRECACHE_URLS = [
     '/w/today-date/css/style.css',
     '/w/today-date/js/calendars.js',
     '/w/today-date/js/astronomy.js',
-
-    // Timestamp generator.
-    '/w/timestamp/styles.css',
-    '/w/timestamp/timestamp.js',
 
     // Password generator.
     '/w/password-generator/styles.css',

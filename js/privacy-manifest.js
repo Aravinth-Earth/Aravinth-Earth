@@ -431,18 +431,6 @@
         },
 
 
-        '/w/today-date/': {
-            name: "Today's Date",
-            summary: 'The current date and time, with Tamil and Gregorian calendars and astronomy.',
-            stores: [
-                {
-                    label: 'Your calendar theme',
-                    detail: 'In ' + STORAGE_LOCAL + ' (key "cal-theme").',
-                },
-            ],
-            sends: [PAGEVIEWS],
-            loads: [GC],
-        },
 
         '/w/youtube-news/news.html': {
             name: 'YouTube News',

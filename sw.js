@@ -114,7 +114,6 @@ const PAGE_PRECACHE_URLS = [
     '/w/stock-portfolio-split/index.html',
     '/w/teach-me/index.html',
     '/w/tn-assembly-map/index.html',
-    '/w/today-date/index.html'
     // NOTE: w/youtube-news/ is deliberately absent -- see LIVE_DATA_PATHS.
 ];
 
@@ -152,11 +151,6 @@ const ASSET_PRECACHE_URLS = [
     // Neithal / Low Tide.
     '/w/neithal/neithal.css',
     '/w/neithal/neithal.js',
-
-    // Today / Date.
-    '/w/today-date/css/style.css',
-    '/w/today-date/js/calendars.js',
-    '/w/today-date/js/astronomy.js',
 
     // Password generator.
     '/w/password-generator/styles.css',

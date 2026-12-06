@@ -119,19 +119,6 @@
         },
 
 
-        '/w/countdown/count-down.html': {
-            name: 'Countdown Timer',
-            summary: 'A countdown to a date and time you choose.',
-            stores: [
-                {
-                    label: 'Your countdown target',
-                    detail: 'The year, month, day, hour, minute, and second you set, in ' + STORAGE_LOCAL + ' (keys "countdown.year", "countdown.month", "countdown.day", "countdown.hour", "countdown.minute", "countdown.second").',
-                },
-            ],
-            sends: [PAGEVIEWS],
-            loads: [GC],
-            notes: ['The keys are namespaced with a "countdown." prefix, so no other tool on this origin can read or overwrite them.'],
-        },
 
         '/w/daily-planner/': {
             name: 'Local Planner',

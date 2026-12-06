@@ -85,7 +85,6 @@ const SHELL_PRECACHE_URLS = [
 /** Every tool page, so the whole site is browsable offline on a first visit. */
 const PAGE_PRECACHE_URLS = [
     '/w/calm-sweep/index.html',
-    '/w/countdown/count-down.html',
     '/w/daily-planner/index.html',
     '/w/decision-helper/index.html',
     '/w/splitter-local/index.html',

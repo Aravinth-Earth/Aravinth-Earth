@@ -134,26 +134,6 @@
             notes: ['Export before clearing your browser data — nothing is stored on a server, so a cleared database is gone.'],
         },
 
-        '/w/decision-helper/': {
-            name: 'Decision Helper',
-            summary: 'A tool for breaking a stalled decision down into weighable options.',
-            stores: [
-                {
-                    label: 'Your language preference',
-                    detail: 'In ' + STORAGE_LOCAL + ' (key "dm-lang").',
-                },
-            ],
-            sends: [
-                PAGEVIEWS,
-                {
-                    to: 'Google Fonts',
-                    what: 'your IP address, browser, and the address of this page',
-                    why: 'to serve the font files. Nothing about your decisions is sent.',
-                },
-            ],
-            loads: [GC, { to: 'Google Fonts', what: 'the stylesheet and font files' }],
-            notes: ['This page description claims "no tracking". GoatCounter does send an anonymous page view — see above.'],
-        },
 
         '/w/splitter-local/': {
             name: 'Expense Splitter (local)',

@@ -85,7 +85,6 @@ const SHELL_PRECACHE_URLS = [
 /** Every tool page, so the whole site is browsable offline on a first visit. */
 const PAGE_PRECACHE_URLS = [
     '/w/calm-sweep/index.html',
-    '/w/clock/clock.html',
     '/w/countdown/count-down.html',
     '/w/daily-planner/index.html',
     '/w/decision-helper/index.html',
@@ -164,11 +163,6 @@ const ASSET_PRECACHE_URLS = [
     // Timestamp generator.
     '/w/timestamp/styles.css',
     '/w/timestamp/timestamp.js',
-
-    // Clock — its page is precached above, but without these two files a
-    // first offline visit would render an unstyled, inert clock.
-    '/w/clock/styles.css',
-    '/w/clock/script.js',
 
     // Password generator.
     '/w/password-generator/styles.css',

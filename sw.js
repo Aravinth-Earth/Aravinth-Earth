@@ -78,7 +78,6 @@ const SHELL_PRECACHE_URLS = [
 const PAGE_PRECACHE_URLS = [
     '/w/calm-sweep/index.html',
     '/w/daily-planner/index.html',
-    '/w/splitter-local/index.html',
     '/w/life-on-earth/Life_On_Earth.html',
     '/w/math-game/index.html',
     '/w/neithal/index.html',

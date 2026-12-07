@@ -23,15 +23,9 @@
  *   cache as an offline/5xx fallback; third-party libraries are cache-first
  *   (explicit allowlist only); everything else goes straight to the network
  *   untouched.
- *
- * - LIVE_DATA_PATHS is an exception to all of that: a page whose whole point
- *   is a feed of third-party live-stream ids is worthless unless the ids are
- *   current, and its embeds need the network anyway -- an offline copy buys
- *   nothing. Those requests are not intercepted at all, so no strategy can
- *   answer with an old copy.
  */
 
-const CACHE_NAME = 'site-cache-v14';
+const CACHE_NAME = 'site-cache-v15';
 
 /**
  * The prefix every cache this worker owns shares.
@@ -75,9 +69,7 @@ const SHELL_PRECACHE_URLS = [
 ];
 
 /** Tool pages are precached by their own origins now; only the shell lives here. */
-const PAGE_PRECACHE_URLS = [
-    // NOTE: w/youtube-news/ is deliberately absent -- see LIVE_DATA_PATHS.
-];
+const PAGE_PRECACHE_URLS = [];
 
 /**
  * Heavy / per-tool assets. Installed *after* the shell in a separate
@@ -92,20 +84,6 @@ const PRECACHE_URLS = SHELL_PRECACHE_URLS.concat(
     PAGE_PRECACHE_URLS,
     ASSET_PRECACHE_URLS
 );
-
-/**
- * Paths whose content is live data, not app code: never intercepted, never
- * cached, never precached.
- *
- * `w/youtube-news/` renders a feed of YouTube live-stream ids that the
- * publisher refreshes several times a day. Any caching at all would answer
- * the first load after a publish with the previous copy -- a stored entry is
- * handed back before the new one has arrived -- and a stale id is a dead
- * embed. The page is useless without the network, so there is nothing to buy
- * by keeping a copy: pass it through untouched.
- *
- */
-const LIVE_DATA_PATHS = ['/w/youtube-news/'];
 
 /**
  * Static assets. They are served NETWORK FIRST -- the cache entry is only an
@@ -227,10 +205,6 @@ self.addEventListener('fetch', (event) => {
 
     // Never cache API traffic.
     if (sameOrigin && url.pathname.startsWith('/api/')) return;
-
-    // Live data is passed through for navigations and assets alike: no
-    // strategy may answer this page or its feed with a copy the worker holds.
-    if (sameOrigin && isLiveDataPath(url)) return;
 
     if (request.mode === 'navigate') {
         const result = handleNavigation(event);
@@ -551,11 +525,6 @@ function isAllowedThirdParty(url) {
             url.host === entry.host &&
             url.pathname.startsWith(entry.prefix)
     );
-}
-
-/** True when the URL belongs to a live-data path (see LIVE_DATA_PATHS). */
-function isLiveDataPath(url) {
-    return LIVE_DATA_PATHS.some((prefix) => url.pathname.startsWith(prefix));
 }
 
 /**

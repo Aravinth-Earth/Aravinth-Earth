@@ -40,7 +40,6 @@ const PRIORITY = {
     // The keys are ROUTES, not file paths: a directory route keeps its
     // trailing slash ("w/secret-share/"), because that is what toRoute()
     // produces and what the site actually serves.
-    'w/youtube-news/news.html': '0.8',
 };
 
 const DEFAULT_PRIORITY = '0.7';

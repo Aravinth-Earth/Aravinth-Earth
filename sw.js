@@ -79,7 +79,6 @@ const PAGE_PRECACHE_URLS = [
     '/w/calm-sweep/index.html',
     '/w/daily-planner/index.html',
     '/w/life-on-earth/Life_On_Earth.html',
-    '/w/math-game/index.html',
     '/w/neithal/index.html',
     '/w/qa-playground/accessibility.html',
     '/w/qa-playground/api-mock.html',
@@ -190,7 +189,6 @@ const THIRD_PARTY_ALLOWLIST = [
     { host: 'cdn.jsdelivr.net', prefix: '/npm/chartjs-plugin-datalabels@2.2.0/' },
     { host: 'unpkg.com', prefix: '/leaflet@1.9.4/dist/' },
     { host: 'cdnjs.cloudflare.com', prefix: '/ajax/libs/animejs/3.2.2/' },
-    { host: 'cdnjs.cloudflare.com', prefix: '/ajax/libs/font-awesome/6.0.0-beta3/' }
 ];
 
 // ---------------------------------------------------------------------------

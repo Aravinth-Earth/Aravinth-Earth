@@ -77,21 +77,6 @@ const SHELL_PRECACHE_URLS = [
 /** Every tool page, so the whole site is browsable offline on a first visit. */
 const PAGE_PRECACHE_URLS = [
     '/w/daily-planner/index.html',
-    '/w/qa-playground/accessibility.html',
-    '/w/qa-playground/api-mock.html',
-    '/w/qa-playground/data-tables.html',
-    '/w/qa-playground/downloads.html',
-    '/w/qa-playground/dynamic.html',
-    '/w/qa-playground/forms.html',
-    '/w/qa-playground/frames.html',
-    '/w/qa-playground/index.html',
-    '/w/qa-playground/inputs.html',
-    '/w/qa-playground/interactive.html',
-    '/w/qa-playground/nested-frame.html',
-    '/w/qa-playground/selection.html',
-    '/w/qa-playground/shadow-dom.html',
-    '/w/qa-playground/storage.html',
-    '/w/qa-playground/upload.html',
     '/w/stock-portfolio-split/index.html',
     '/w/teach-me/index.html',
     '/w/tn-assembly-map/index.html',
@@ -111,11 +96,6 @@ const ASSET_PRECACHE_URLS = [
     '/w/tn-assembly-map/data/timeline.json',
 
     // QR generator: local fallback for the CDN copy of the library.
-
-    // QA playground.
-    '/w/qa-playground/qa-playground.css',
-    '/w/qa-playground/qa-playground.js',
-    '/w/qa-playground/data.json',
 
     // Password generator.
 ];

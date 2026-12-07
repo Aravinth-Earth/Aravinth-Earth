@@ -32,10 +32,6 @@ const EXCLUDED_DIRS = new Set([
     'node_modules', '.git', 'scripts', 'docs', '.github',
 ]);
 
-// The QA Playground pages deliberately contain broken markup -- they exist
-// to be tested against.
-const FIXTURE_DIR = 'w/qa-playground/';
-
 function walk(dir, out = []) {
     for (const entry of fs.readdirSync(dir, { withFileTypes: true })) {
         if (entry.name.startsWith('.')) continue;
@@ -171,7 +167,6 @@ let pages = 0;
 
 for (const file of walk(ROOT)) {
     const rel = path.relative(ROOT, file).split(path.sep).join('/');
-    if (rel.startsWith(FIXTURE_DIR)) continue;
     pages++;
 
     const html = fs.readFileSync(file, 'utf8');

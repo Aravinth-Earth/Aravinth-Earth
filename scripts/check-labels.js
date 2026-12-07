@@ -26,13 +26,6 @@ const EXCLUDED_DIRS = new Set([
 // Controls whose type is irrelevant to naming.
 const SKIP_TYPES = new Set(['hidden', 'submit', 'reset', 'button', 'image']);
 
-// The QA Playground pages are TEST FIXTURES. They deliberately contain
-// unlabelled inputs, missing alt attributes, positive tabindex and other
-// defects, so that people can practise test automation against something
-// real. Reporting them as defects would be wrong -- and "fixing" them would
-// destroy the only reason those pages exist.
-const FIXTURE_DIR = 'w/qa-playground/';
-
 function walk(dir, out = []) {
     for (const entry of fs.readdirSync(dir, { withFileTypes: true })) {
         if (entry.name.startsWith('.')) continue;
@@ -118,7 +111,6 @@ function audit(html) {
 const report = process.argv.includes('--report');
 const pages = walk(ROOT);
 const perPage = [];
-const fixtureCounts = [];
 let total = 0;
 
 for (const file of pages) {
@@ -126,12 +118,6 @@ for (const file of pages) {
     const html = fs.readFileSync(file, 'utf8');
     const problems = audit(html);
     if (!problems.length) continue;
-
-    if (rel.startsWith(FIXTURE_DIR)) {
-        // Counted, but not reported as a defect -- these are intentional.
-        fixtureCounts.push({ rel, count: problems.length });
-        continue;
-    }
 
     perPage.push({ rel, problems });
     total += problems.length;
@@ -145,13 +131,6 @@ if (report) {
             const what = p.id ? `${p.tag}#${p.id}` : `${p.tag}[name=${p.name || '-'}]`;
             console.log(`    ${what}${p.placeholderOnly ? `  placeholder="${p.placeholder}"` : ''}`);
         }
-    }
-    if (fixtureCounts.length) {
-        const fixtureTotal = fixtureCounts.reduce((s, f) => s + f.count, 0);
-        console.log(
-            `\n(${fixtureTotal} more in ${fixtureCounts.length} QA Playground fixture pages, ` +
-                `which are meant to have them.)`
-        );
     }
     process.exit(0);
 }

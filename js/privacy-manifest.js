@@ -85,10 +85,6 @@
             loads: [GC],
         },
 
-
-
-
-
         '/w/daily-planner/': {
             name: 'Local Planner',
             summary: 'A table-based task planner. All of your data is stored in your browser.',
@@ -102,8 +98,6 @@
             loads: [GC],
             notes: ['Export before clearing your browser data — nothing is stored on a server, so a cleared database is gone.'],
         },
-
-
 
         '/w/expense-splitter/': {
             name: 'Splitter',
@@ -128,23 +122,6 @@
                 'The one thing this page keeps is the site-wide theme choice, read from the same "site-theme" key as every other page here.',
             ],
         },
-
-
-
-
-
-        '/w/qa-playground/': {
-            name: 'QA Playground',
-            summary: 'A set of pages for practising test automation. Every page here is a fixture, not a real tool.',
-            stores: [],
-            sends: [PAGEVIEWS],
-            loads: [GC],
-        },
-
-
-
-
-
 
         '/w/stock-portfolio-split/': {
             name: 'Portfolio Split',
@@ -226,8 +203,6 @@
             notes: ['The map data itself — around 1.8 MB of constituency, district, and timeline GeoJSON — is served from this site and is cached by the service worker.'],
         },
 
-
-
         '/w/youtube-news/news.html': {
             name: 'YouTube News',
             summary: 'Live streams from Tamil news channels, embedded on the page.',
@@ -253,52 +228,6 @@
                 'A third-party visitor counter used to sit in this page’s footer. It was removed — it told an outside service who visited, which did not earn its place.',
             ],
         },
-    };
-
-    // The QA Playground sub-pages are fixtures with no data handling of their
-    // own. They are listed explicitly so the check script can verify that
-    // every fixture page is covered.
-    var QA_SUBPAGES = [
-        'accessibility', 'api-mock', 'data-tables', 'downloads', 'dynamic',
-        'forms', 'frames', 'inputs', 'interactive', 'nested-frame',
-        'selection', 'shadow-dom', 'storage', 'upload',
-    ];
-
-    QA_SUBPAGES.forEach(function (name) {
-        // The API fixture is the one QA page that makes a request: it loads
-        // a local JSON file to imitate a real API response.
-        var isApiMock = name === 'api-mock';
-
-        manifest['/w/qa-playground/' + name + '.html'] = {
-            name: 'QA Playground — ' + name,
-            summary: 'A test fixture for practising test automation. It is not a real tool and handles no personal data.',
-            stores: [],
-            sends: [],
-            loads: [],
-            notes: [
-                isApiMock
-                    ? 'This fixture makes no external requests — no trackers, no CDNs, no analytics. It loads one JSON file from this site to imitate an API response.'
-                    : 'This fixture makes no network requests at all — no trackers, no CDNs, no analytics.',
-            ],
-        };
-    });
-
-    // The storage fixture is the one QA page that deliberately stores things.
-    manifest['/w/qa-playground/storage.html'] = {
-        name: 'QA Playground — storage',
-        summary: 'A test fixture that demonstrates the browser storage APIs.',
-        stores: [
-            {
-                label: 'Two demo values',
-                detail: 'A counter in ' + STORAGE_LOCAL + ' (key "qa.local.count") and a saved value (key "qa.saved.value"), plus a counter in ' + STORAGE_SESSION + ' (key "qa.session.count").',
-            },
-        ],
-        sends: [],
-        loads: [],
-        notes: [
-            'This fixture makes no network requests at all — no trackers, no CDNs, no analytics.',
-            'It deliberately dumps the whole origin’s ' + STORAGE_LOCAL + ' and ' + STORAGE_SESSION + ' to the screen, so it will show what other tools on this site have stored.',
-        ],
     };
 
     global.SITE_PRIVACY = manifest;

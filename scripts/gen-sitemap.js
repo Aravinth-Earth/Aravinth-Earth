@@ -34,7 +34,6 @@ const EXCLUDED_DIRS = new Set([
 // priority; deep fixture pages sit at the bottom.
 const PRIORITY = {
     '': '1.0',
-    'w/qa-playground/': '0.9',
     'w/daily-planner/': '0.8',
     'w/secret-share/': '0.8',
     'w/qr-generator/generator.html': '0.8',

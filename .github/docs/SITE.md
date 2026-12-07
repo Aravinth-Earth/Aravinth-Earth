@@ -66,7 +66,6 @@ scripts/                Static checks for this repository (not shipped to users)
   verify-checks.sh      Proves each check fails when it should
 
 w/                      The tools
-  daily-planner/        Local-first task planner
   ...
 
 .github/workflows/ci.yml

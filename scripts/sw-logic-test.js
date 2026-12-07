@@ -247,7 +247,7 @@ function check(name, ok, detail) {
     fetchHandler = async () => {
         throw new Error('offline');
     };
-    const navEvent = makeEvent(navReq('/w/daily-planner/'));
+    const navEvent = makeEvent(navReq('/'));
     self._fetch(navEvent);
     const navResponse = navEvent.response ? await navEvent.response : null;
     check(
@@ -267,9 +267,9 @@ function check(name, ok, detail) {
     );
 
     // A server error must NOT replace a good cached copy.
-    await cache.put(req('/w/daily-planner/'), new Response('cached copy', { status: 200 }));
+    await cache.put(req('/'), new Response('cached copy', { status: 200 }));
     fetchHandler = async () => new Response('SERVER ERROR', { status: 500 });
-    const nav3 = makeEvent(navReq('/w/daily-planner/'));
+    const nav3 = makeEvent(navReq('/'));
     self._fetch(nav3);
     const resp3 = nav3.response ? await nav3.response : null;
     const body3 = resp3 ? await resp3.clone().text() : '';
@@ -283,7 +283,7 @@ function check(name, ok, detail) {
     // perfectly good cached copy. This is the rule that makes a deploy visible
     // on the very next visit, so it is asserted explicitly.
     fetchHandler = async () => new Response('NETWORK BODY', { status: 200 });
-    const nav4 = makeEvent(navReq('/w/daily-planner/'));
+    const nav4 = makeEvent(navReq('/'));
     self._fetch(nav4);
     await nav4.settle();
     const resp4 = nav4.response ? await nav4.response : null;
@@ -294,7 +294,7 @@ function check(name, ok, detail) {
         `body: ${JSON.stringify(body4.slice(0, 30))}`
     );
 
-    const refreshed = await cache.match(req('/w/daily-planner/'));
+    const refreshed = await cache.match(req('/'));
     const refreshedBody = refreshed ? await refreshed.clone().text() : '';
     check(
         'the network copy replaces the cached page',
@@ -434,16 +434,16 @@ function check(name, ok, detail) {
     // Otherwise every distinct query string becomes its own cache entry and
     // the cache can grow without bound.
     {
-        const q = makeEvent(navReq('/w/daily-planner/?utm_source=twitter'));
+        const q = makeEvent(navReq('/?utm_source=twitter'));
         self._fetch(q);
         await q.response;
         await q.settle();
         const stored = (await cache.keys()).map((r) => r.url);
         check(
             'a navigation is cached by pathname, not by query string',
-            stored.includes('/w/daily-planner/') &&
+            stored.includes('/') &&
                 !stored.some((u) => u.includes('utm_source')),
-            stored.filter((u) => u.includes('daily-planner')).join(',')
+            stored.filter((u) => u === '/').join(',')
         );
     }
 

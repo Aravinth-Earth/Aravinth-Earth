@@ -111,7 +111,7 @@ textarea {
    wins. Nothing else about the element's styling is affected.
 
    [contenteditable] is in the list because a contenteditable span is
-   focusable but matches none of the element selectors: /w/daily-planner/
+   focusable but matches none of the element selectors, e.g. a contenteditable span
    styled its editable column headers with `outline: none` and the shared
    ring never even got a chance to apply.
    ========================================================================== */

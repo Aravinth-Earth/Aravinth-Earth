@@ -31,7 +31,7 @@
  *   answer with an old copy.
  */
 
-const CACHE_NAME = 'site-cache-v13';
+const CACHE_NAME = 'site-cache-v14';
 
 /**
  * The prefix every cache this worker owns shares.
@@ -74,25 +74,18 @@ const SHELL_PRECACHE_URLS = [
     '/js/about-privacy.js'
 ];
 
-/** Every tool page, so the whole site is browsable offline on a first visit. */
+/** Tool pages are precached by their own origins now; only the shell lives here. */
 const PAGE_PRECACHE_URLS = [
-    '/w/daily-planner/index.html',
-    '/w/stock-portfolio-split/index.html',
-    '/w/teach-me/index.html',
     // NOTE: w/youtube-news/ is deliberately absent -- see LIVE_DATA_PATHS.
 ];
 
 /**
- * Heavy / per-tool assets. These are installed *after* the shell in a separate
- * waitUntil so that ~1.8 MB of GeoJSON and a 700 KB audio track can never
- * delay the shell becoming available. Nothing here is larger than 2 MB; bigger
- * files are left to the runtime cache-first handler.
+ * Heavy / per-tool assets. Installed *after* the shell in a separate
+ * waitUntil so large files can never delay the shell becoming available.
+ * Nothing here is larger than 2 MB; bigger files are left to the runtime
+ * cache-first handler.
  */
-const ASSET_PRECACHE_URLS = [
-    // QR generator: local fallback for the CDN copy of the library.
-
-    // Password generator.
-];
+const ASSET_PRECACHE_URLS = [];
 
 /** Flat view of everything that is precached (used by tooling / tests). */
 const PRECACHE_URLS = SHELL_PRECACHE_URLS.concat(
@@ -111,10 +104,6 @@ const PRECACHE_URLS = SHELL_PRECACHE_URLS.concat(
  * embed. The page is useless without the network, so there is nothing to buy
  * by keeping a copy: pass it through untouched.
  *
- * `w/expense-splitter/` used to be listed here, while a Worker answered that
- * path from outside this repository. It is now a plain page in this tree --
- * the introduction to the app, which lives on its own origin -- so it is an
- * ordinary page: network-first, cached like every other one.
  */
 const LIVE_DATA_PATHS = ['/w/youtube-news/'];
 

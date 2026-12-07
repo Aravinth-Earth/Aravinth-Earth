@@ -218,10 +218,16 @@ function check(name, ok, detail) {
             cached.some((r) => r.url.endsWith('/css/base.css')),
         `${cached.length} entries`
     );
+    /* The count used to be a hardcoded floor, which every product migration
+       lowered by a handful. Derive the expectation from the worker's own
+       arrays instead: every /w/ page and asset it names must be in the cache. */
+    const listed = [...swSource.matchAll(/^\s*'(\/w\/[^']+)',?\s*$/gm)].map((m) => m[1]);
+    const cachedPaths = cached.map((r) => new URL(r.url, ORIGIN).pathname);
+    const missing = listed.filter((path) => !cachedPaths.includes(path));
     check(
-        'the pages are precached',
-        cached.filter((r) => r.url.includes('/w/')).length >= 30,
-        `${cached.filter((r) => r.url.includes('/w/')).length} page entries`
+        'every /w/ page and asset the worker lists is precached',
+        missing.length === 0,
+        `${listed.length} listed, missing ${missing.join(', ') || 'none'}`
     );
 
     // --- activate: purge the old generation --------------------------------

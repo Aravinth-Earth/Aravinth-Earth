@@ -104,11 +104,6 @@ const SCRIPTS = [
     '    <script src="/js/about-privacy.js" defer></script>',
 ];
 
-// The QA Playground pages are automation fixtures. A floating widget in the
-// corner is a liability for click-based selectors, so they get the theme
-// applied but not the picker.
-const NO_PICKER = /\/w\/qa-playground\//;
-
 // The theme picker markup. Injected into pages that do not already have it.
 const PICKER_MARKUP = [
     '        <!-- Theme picker. The theme itself is a site-wide preference; see js/theme-switcher.js. -->',
@@ -399,7 +394,7 @@ function shellGaps(original, route) {
     const snippetCount = (original.match(/site-theme:applies-before-paint/g) || []).length;
     if (snippetCount > 1) gaps.push(`${snippetCount} theme snippets`);
 
-    if (!NO_PICKER.test(route) && !original.includes('id="theme-switcher"')) {
+    if (!original.includes('id="theme-switcher"')) {
         gaps.push('the theme picker');
     }
 
@@ -650,7 +645,7 @@ for (const file of walk(ROOT)) {
     }
 
     // --- theme picker -----------------------------------------------------
-    if (!NO_PICKER.test(route) && !html.includes('id="theme-switcher"')) {
+    if (!html.includes('id="theme-switcher"')) {
         const next = insertBefore(html, '</body>', PICKER_MARKUP);
         if (next) html = next;
     }
@@ -678,7 +673,7 @@ for (const file of walk(ROOT)) {
         if (!html.includes(THEME_SNIPPET_CURRENT)) {
             gaps.push('the theme snippet (or it is the old, unvalidated one)');
         }
-        if (!NO_PICKER.test(route) && !html.includes('id="theme-switcher"')) {
+        if (!html.includes('id="theme-switcher"')) {
             gaps.push('the theme picker');
         }
         if (!/rel="canonical"/.test(html)) gaps.push('the canonical link');

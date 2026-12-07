@@ -78,7 +78,6 @@ const SHELL_PRECACHE_URLS = [
 const PAGE_PRECACHE_URLS = [
     '/w/daily-planner/index.html',
     '/w/life-on-earth/Life_On_Earth.html',
-    '/w/neithal/index.html',
     '/w/qa-playground/accessibility.html',
     '/w/qa-playground/api-mock.html',
     '/w/qa-playground/data-tables.html',
@@ -127,10 +126,6 @@ const ASSET_PRECACHE_URLS = [
     '/w/life-on-earth/shapes.js',
     '/w/life-on-earth/utils.js',
     '/w/life-on-earth/edge-summer-forest.opus',
-
-    // Neithal / Low Tide.
-    '/w/neithal/neithal.css',
-    '/w/neithal/neithal.js',
 
     // Password generator.
 ];

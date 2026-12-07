@@ -135,30 +135,6 @@
         },
 
 
-        '/w/splitter-local/': {
-            name: 'Expense Splitter (local)',
-            summary: 'Splits a trip cost between the people who went.',
-            stores: [
-                {
-                    label: 'Your trip and its expenses',
-                    detail: 'Trip name, the list of people, and every expense amount, in ' + STORAGE_LOCAL + ' (key "expenseSplitter").',
-                },
-                {
-                    label: 'Your display name',
-                    detail: 'In ' + STORAGE_LOCAL + ' (key "splitter.me").',
-                },
-            ],
-            sends: [
-                PAGEVIEWS,
-                {
-                    to: 'jsDelivr',
-                    what: 'your IP address and browser',
-                    why: 'to serve the Chart.js library that draws the charts. Your expenses are never sent.',
-                },
-            ],
-            loads: [GC, { to: 'jsDelivr', what: 'chart.js' }],
-            notes: ['This page description claims "no data sent anywhere". The expense data does stay local, but the page does contact jsDelivr and GoatCounter.'],
-        },
 
         '/w/expense-splitter/': {
             name: 'Splitter',

@@ -16,9 +16,8 @@
  * Path prefixes, with the trailing slash, exactly as the site links to them.
  *
  * Currently empty. The expense splitter app now runs on its own origin
- * (expense-splitter.332321.xyz), and the site's "/w/expense-splitter/" path is
- * a real page in this repository -- the introduction that links to it. The
- * list stays in place for the next path a Worker does own.
+ * (expense-splitter.332321.xyz). The list stays in place for the next path a
+ * Worker does own.
  */
 const WORKER_ROUTES = [];
 
@@ -28,7 +27,7 @@ const WORKER_ROUTES = [];
  * Accepts the slash-less form too, because the Worker also answers it (with a
  * redirect to the slashed form).
  *
- * @param {string} urlPath A site path such as "/w/expense-splitter/".
+ * @param {string} urlPath A site path such as "/w/some-worker-route/".
  * @returns {boolean}
  */
 function isWorkerRoute(urlPath) {

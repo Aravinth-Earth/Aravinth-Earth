@@ -46,19 +46,6 @@
     ],
     "shortcuts": [
         {
-            "name": "Task Planner",
-            "short_name": "Planner",
-            "description": "Plan tasks for the day",
-            "url": "/w/daily-planner/index.html",
-            "icons": [
-                {
-                    "src": "/assets/icon-192.png",
-                    "sizes": "192x192",
-                    "type": "image/png"
-                }
-            ]
-        },
-        {
             "name": "QR Code",
             "short_name": "QR",
             "description": "Generate a QR code",

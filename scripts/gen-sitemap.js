@@ -34,12 +34,11 @@ const EXCLUDED_DIRS = new Set([
 // priority; deep fixture pages sit at the bottom.
 const PRIORITY = {
     '': '1.0',
-    'w/daily-planner/': '0.8',
     'w/secret-share/': '0.8',
     'w/qr-generator/generator.html': '0.8',
     'w/password-generator/pwd.html': '0.8',
     // The keys are ROUTES, not file paths: a directory route keeps its
-    // trailing slash ("w/daily-planner/"), because that is what toRoute()
+    // trailing slash ("w/secret-share/"), because that is what toRoute()
     // produces and what the site actually serves.
     'w/youtube-news/news.html': '0.8',
 };

@@ -103,8 +103,6 @@ deployment:
 - every current page: status, title, one `<h1>`, `lang`, no page errors, no
   failed same-origin requests
 - the homepage and every tool's main user flow
-- Neithal / Low Tide: landing, motion, language, shelf, toggles, tide, 404,
-  mobile
 - Timestamp Generator
 - 404 page
 

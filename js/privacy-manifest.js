@@ -160,37 +160,6 @@
             ],
         },
 
-        '/w/tn-assembly-map/': {
-            name: 'Tamil Nadu Assembly Map',
-            summary: 'An interactive map of Tamil Nadu governments from 1952 to the present.',
-            stores: [],
-            sends: [
-                PAGEVIEWS,
-                {
-                    to: 'CARTO',
-                    what: 'the map tile coordinates you are looking at, which reveals the area of the map on screen',
-                    why: 'to serve the map tiles. Nothing about you is sent beyond the request itself.',
-                },
-                {
-                    to: 'unpkg',
-                    what: 'your IP address and browser',
-                    why: 'to serve the Leaflet map library.',
-                },
-                {
-                    to: 'cdnjs',
-                    what: 'your IP address and browser',
-                    why: 'to serve the anime.js animation library.',
-                },
-            ],
-            loads: [
-                GC,
-                { to: 'unpkg', what: 'leaflet.js and leaflet.css' },
-                { to: 'cdnjs', what: 'anime.min.js' },
-                { to: 'CARTO', what: 'map tiles' },
-            ],
-            notes: ['The map data itself — around 1.8 MB of constituency, district, and timeline GeoJSON — is served from this site and is cached by the service worker.'],
-        },
-
         '/w/youtube-news/news.html': {
             name: 'YouTube News',
             summary: 'Live streams from Tamil news channels, embedded on the page.',

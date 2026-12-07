@@ -39,9 +39,8 @@ const PRIORITY = {
     'w/qr-generator/generator.html': '0.8',
     'w/password-generator/pwd.html': '0.8',
     // The keys are ROUTES, not file paths: a directory route keeps its
-    // trailing slash ("w/tn-assembly-map/"), because that is what
-    // toRoute() produces and what the site actually serves.
-    'w/tn-assembly-map/': '0.8',
+    // trailing slash ("w/daily-planner/"), because that is what toRoute()
+    // produces and what the site actually serves.
     'w/youtube-news/news.html': '0.8',
 };
 

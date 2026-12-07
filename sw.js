@@ -31,7 +31,7 @@
  *   answer with an old copy.
  */
 
-const CACHE_NAME = 'site-cache-v12';
+const CACHE_NAME = 'site-cache-v13';
 
 /**
  * The prefix every cache this worker owns shares.
@@ -79,7 +79,6 @@ const PAGE_PRECACHE_URLS = [
     '/w/daily-planner/index.html',
     '/w/stock-portfolio-split/index.html',
     '/w/teach-me/index.html',
-    '/w/tn-assembly-map/index.html',
     // NOTE: w/youtube-news/ is deliberately absent -- see LIVE_DATA_PATHS.
 ];
 
@@ -90,11 +89,6 @@ const PAGE_PRECACHE_URLS = [
  * files are left to the runtime cache-first handler.
  */
 const ASSET_PRECACHE_URLS = [
-    // TN assembly map GeoJSON (1.8 MB) - the map is unusable offline without it.
-    '/w/tn-assembly-map/data/constituencies.json',
-    '/w/tn-assembly-map/data/districts.json',
-    '/w/tn-assembly-map/data/timeline.json',
-
     // QR generator: local fallback for the CDN copy of the library.
 
     // Password generator.

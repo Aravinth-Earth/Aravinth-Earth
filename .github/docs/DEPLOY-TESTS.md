@@ -61,7 +61,6 @@ The zone already has these rules in the **Cache settings** ruleset:
   visible immediately.
 - **CSS, JS, JSON** — 60 second edge TTL.
 - **`/sw.js`** — bypassed, so service-worker updates are not delayed.
-- **`/w/qa-shop/`** — bypassed, because that route is served by a Worker.
 
 The equivalent dashboard setup is:
 

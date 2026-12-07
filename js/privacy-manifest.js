@@ -175,35 +175,6 @@
             loads: [GC, { to: 'Google Fonts', what: 'the stylesheet and font files' }],
         },
 
-        '/w/math-game/': {
-            name: 'Math Game',
-            summary: 'A maths practice game with a scoreboard.',
-            stores: [
-                {
-                    label: 'Your player name and game progress',
-                    detail: 'The name you type, your scores, and your preferences, in ' + STORAGE_LOCAL + ' (keys "mathGame", "mathgame.theme", "statsCollapsed").',
-                },
-            ],
-            sends: [
-                PAGEVIEWS,
-                {
-                    to: 'cdnjs',
-                    what: 'your IP address and browser',
-                    why: 'to serve the Font Awesome icon stylesheet.',
-                },
-                {
-                    to: 'transparenttextures.com',
-                    what: 'your IP address and browser',
-                    why: 'to serve a background texture image.',
-                },
-            ],
-            loads: [
-                GC,
-                { to: 'cdnjs', what: 'the Font Awesome stylesheet' },
-                { to: 'transparenttextures.com', what: 'a background texture' },
-            ],
-            notes: ['Your light/dark preference for this game is stored under the key "mathgame.theme", separate from the site-wide theme.'],
-        },
 
         '/w/neithal/': {
             name: 'Neithal / Low Tide',

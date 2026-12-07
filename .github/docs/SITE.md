@@ -67,7 +67,6 @@ scripts/                Static checks for this repository (not shipped to users)
 
 w/                      The tools
   daily-planner/        Local-first task planner
-  tn-assembly-map/      Tamil Nadu government timeline map
   ...
 
 .github/workflows/ci.yml

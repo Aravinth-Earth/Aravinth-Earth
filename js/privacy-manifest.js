@@ -86,37 +86,6 @@
         },
 
 
-        '/w/calm-sweep/': {
-            name: 'Calm Sweep',
-            summary: 'A calm attention game. This is the one tool on the site that sends gameplay data off your device.',
-            stores: [
-                {
-                    label: 'Your recent game sessions',
-                    detail: 'Up to 25 records of score, accuracy, difficulty, and timestamps, in ' + STORAGE_LOCAL + ' (keys "calmSweepStats.v1" and "calmSweepPrefs.v1").',
-                },
-                {
-                    label: 'A PostHog identifier',
-                    detail: 'A randomly generated ID in ' + STORAGE_LOCAL + ' and a cookie of the same name. It identifies this browser to PostHog so your gameplay events are counted as one session. It is a random ID, not your name, email, or IP — but it is persistent, and any other page on this site can read it.',
-                },
-            ],
-            sends: [
-                {
-                    to: 'PostHog',
-                    what: 'gameplay events — difficulty, mode, round duration, whether a tile tap was correct, and the language you picked — along with the random ID above, and a page view',
-                    why: 'to see how the game is played and where players get stuck. It does not receive the content of your game, your name, or your email.',
-                },
-                PAGEVIEWS,
-            ],
-            loads: [
-                { to: 'PostHog', what: 'array.js' },
-                GC,
-            ],
-            notes: [
-                'This is the only page on the site that sets a tracking identifier, and the only one that identifies you to a third party. The identifier is persistent — it survives until you clear this site\'s data.',
-                'PostHog is configured to keep a server-side profile for each identifier, so events are grouped over time rather than counted per visit.',
-                'The "Plays offline" line in this page description is out of date — the game logic works offline, but the analytics do not.',
-            ],
-        },
 
 
 

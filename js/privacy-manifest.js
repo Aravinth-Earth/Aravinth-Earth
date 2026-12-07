@@ -242,18 +242,6 @@
 
 
 
-        '/w/simon-game/': {
-            name: 'Simon',
-            summary: 'A memory sequence game.',
-            stores: [
-                {
-                    label: 'Your high score',
-                    detail: 'In ' + STORAGE_LOCAL + ' (key "simon-high").',
-                },
-            ],
-            sends: [PAGEVIEWS],
-            loads: [GC],
-        },
 
         '/w/stock-portfolio-split/': {
             name: 'Portfolio Split',

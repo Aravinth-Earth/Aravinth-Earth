@@ -96,7 +96,6 @@ const PAGE_PRECACHE_URLS = [
     '/w/qa-playground/shadow-dom.html',
     '/w/qa-playground/storage.html',
     '/w/qa-playground/upload.html',
-    '/w/simon-game/index.html',
     '/w/stock-portfolio-split/index.html',
     '/w/teach-me/index.html',
     '/w/tn-assembly-map/index.html',

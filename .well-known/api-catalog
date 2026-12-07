@@ -29,19 +29,6 @@
       ]
     },
     {
-      "anchor": "https://www.332321.xyz/w/decision-helper/",
-      "item": [
-        {
-          "href": "https://www.332321.xyz/w/decision-helper/"
-        }
-      ],
-      "service-doc": [
-        {
-          "href": "https://www.332321.xyz/w/decision-helper/"
-        }
-      ]
-    },
-    {
       "anchor": "https://www.332321.xyz/w/expense-splitter/",
       "item": [
         {
@@ -77,32 +64,6 @@
       "service-doc": [
         {
           "href": "https://www.332321.xyz/w/qa-playground/"
-        }
-      ]
-    },
-    {
-      "anchor": "https://www.332321.xyz/w/simon-game/",
-      "item": [
-        {
-          "href": "https://www.332321.xyz/w/simon-game/"
-        }
-      ],
-      "service-doc": [
-        {
-          "href": "https://www.332321.xyz/w/simon-game/"
-        }
-      ]
-    },
-    {
-      "anchor": "https://www.332321.xyz/w/secret-share/",
-      "item": [
-        {
-          "href": "https://www.332321.xyz/w/secret-share/"
-        }
-      ],
-      "service-doc": [
-        {
-          "href": "https://www.332321.xyz/w/secret-share/"
         }
       ]
     },

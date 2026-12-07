@@ -129,20 +129,6 @@
             ],
         },
 
-        '/w/life-on-earth/Life_On_Earth.html': {
-            name: 'Life On Earth',
-            summary: 'An interactive art piece with ambient sound.',
-            stores: [],
-            sends: [
-                PAGEVIEWS,
-                {
-                    to: 'Google Fonts',
-                    what: 'your IP address, browser, and the address of this page',
-                    why: 'to serve the font files.',
-                },
-            ],
-            loads: [GC, { to: 'Google Fonts', what: 'the stylesheet and font files' }],
-        },
 
 
 

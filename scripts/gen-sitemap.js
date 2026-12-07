@@ -43,7 +43,6 @@ const PRIORITY = {
     // trailing slash ("w/tn-assembly-map/"), because that is what
     // toRoute() produces and what the site actually serves.
     'w/tn-assembly-map/': '0.8',
-    'w/life-on-earth/Life_On_Earth.html': '0.8',
     'w/youtube-news/news.html': '0.8',
 };
 

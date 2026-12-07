@@ -77,7 +77,6 @@ const SHELL_PRECACHE_URLS = [
 /** Every tool page, so the whole site is browsable offline on a first visit. */
 const PAGE_PRECACHE_URLS = [
     '/w/daily-planner/index.html',
-    '/w/life-on-earth/Life_On_Earth.html',
     '/w/qa-playground/accessibility.html',
     '/w/qa-playground/api-mock.html',
     '/w/qa-playground/data-tables.html',
@@ -117,15 +116,6 @@ const ASSET_PRECACHE_URLS = [
     '/w/qa-playground/qa-playground.css',
     '/w/qa-playground/qa-playground.js',
     '/w/qa-playground/data.json',
-
-    // Life on Earth.
-    '/w/life-on-earth/config.js',
-    '/w/life-on-earth/main.css',
-    '/w/life-on-earth/main.js',
-    '/w/life-on-earth/quotes.js',
-    '/w/life-on-earth/shapes.js',
-    '/w/life-on-earth/utils.js',
-    '/w/life-on-earth/edge-summer-forest.opus',
 
     // Password generator.
 ];

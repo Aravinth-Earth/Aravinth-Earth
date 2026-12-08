@@ -244,8 +244,8 @@
   .sheet .s-settle { display: flex; justify-content: space-between; margin-top: .9rem; font-family: var(--mono); font-size: .7rem; letter-spacing: .08em; text-transform: uppercase; }
   .sheet .s-settle b { color: var(--brass); font-weight: 500; }
 
-  /* products / collection */
-  .products, .collection { border-top: 1px solid var(--line); }
+  /* products / tools */
+  .products, .tools { border-top: 1px solid var(--line); }
   .grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); border-left: 1px solid var(--line); }
   .item { display: block; padding: 1.2rem 1.2rem 1.3rem; border-right: 1px solid var(--line); border-bottom: 1px solid var(--line); min-height: 7.4rem; }
   .item:hover { background: var(--brass-soft); }

@@ -245,7 +245,7 @@
   .sheet .s-settle b { color: var(--brass); font-weight: 500; }
 
   /* products / tools */
-  .products, .tools { border-top: 1px solid var(--line); }
+  #products, #tools { border-top: 1px solid var(--line); }
   .grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); border-left: 1px solid var(--line); }
   .item { display: block; padding: 1.2rem 1.2rem 1.3rem; border-right: 1px solid var(--line); border-bottom: 1px solid var(--line); min-height: 7.4rem; }
   .item:hover { background: var(--brass-soft); }
@@ -271,13 +271,13 @@
   @media (max-width: 740px) { .more-line { text-align: left; } }
 
   /* about */
-  .about { border-top: 1px solid var(--line); }
-  .about .inner { display: grid; grid-template-columns: minmax(0, .8fr) minmax(0, 1.2fr); gap: clamp(1.5rem, 5vw, 5rem); }
-  .about h2 { margin: 0; font-family: var(--serif); font-weight: 400; font-size: clamp(1.9rem, 4.4vw, 3.4rem); line-height: 1.08; letter-spacing: -.025em; }
-  .about h2 em { color: var(--brass); }
-  .about p { margin: 0 0 1rem; color: var(--ink-2); max-width: 42rem; }
-  .about .sig { margin-top: 1.6rem; font-family: var(--serif); font-style: italic; font-size: 1.1rem; color: var(--ink); }
-  @media (max-width: 800px) { .about .inner { grid-template-columns: 1fr; } }
+  #about { border-top: 1px solid var(--line); }
+  #about .inner { display: grid; grid-template-columns: minmax(0, .8fr) minmax(0, 1.2fr); gap: clamp(1.5rem, 5vw, 5rem); }
+  #about h2 { margin: 0; font-family: var(--serif); font-weight: 400; font-size: clamp(1.9rem, 4.4vw, 3.4rem); line-height: 1.08; letter-spacing: -.025em; }
+  #about h2 em { color: var(--brass); }
+  #about p { margin: 0 0 1rem; color: var(--ink-2); max-width: 42rem; }
+  #about .sig { margin-top: 1.6rem; font-family: var(--serif); font-style: italic; font-size: 1.1rem; color: var(--ink); }
+  @media (max-width: 800px) { #about .inner { grid-template-columns: 1fr; } }
 
   /* close */
   .close { border-top: 1px solid var(--line); text-align: center; padding: clamp(4rem, 9vw, 8rem) 0; }

@@ -246,6 +246,7 @@
 
   /* products / tools */
   #products, #tools { border-top: 1px solid var(--line); }
+  #tools .more-line { text-align: left; }
   .grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); border-left: 1px solid var(--line); }
   .item { display: block; padding: 1.2rem 1.2rem 1.3rem; border-right: 1px solid var(--line); border-bottom: 1px solid var(--line); min-height: 7.4rem; }
   .item:hover { background: var(--brass-soft); }

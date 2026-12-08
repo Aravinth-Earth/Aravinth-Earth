@@ -22,13 +22,17 @@ Live site: **https://www.332321.xyz** · Source: [Aravinth-Earth/Aravinth-Earth]
 
 ## What this is
 
-A collection of small, self-contained web tools — a calculator, a secret-sharing tool, a QR generator, a Tamil Nadu assembly map, a QA playground for practising test automation, and more. Each tool lives in its own folder under `w/` and is a plain, dependency-free HTML page.
+A front page and a shared shell. The tools and products it links to live in their own repositories and on their own origins: `tools.332321.xyz` for the instruments, and one subdomain per product. This repository holds the landing page, the shared CSS and JS, the service worker and the pages that belong to nobody else.
 
 There is **no build step**. No bundler, no framework, no npm runtime dependencies. The repository *is* the deployable artifact: push to the `site` branch and GitHub Pages serves it.
 
-That constraint is deliberate. It keeps the whole site auditable in a few thousand lines of readable HTML/CSS/JS, keeps it fast, and means each tool can be copied out of the repo and used on its own.
+That constraint is deliberate. It keeps the site auditable in a few thousand lines of readable HTML/CSS/JS, and keeps it fast: the landing page costs one HTML file, one stylesheet and no runtime dependencies.
 
 ## Repository layout
+
+There is no `w/` tree: no tool or product page lives in this repository. Each is its own
+repository, served from its own origin — `tools.332321.xyz` for the instruments and one
+subdomain per product.
 
 ```
 index.html              Home page — the tool directory
@@ -64,9 +68,6 @@ scripts/                Static checks for this repository (not shipped to users)
   check-assets.js       Secret scan + asset size budgets
   sw-logic-test.js      Tests the worker's logic in a Node VM (no browser)
   verify-checks.sh      Proves each check fails when it should
-
-w/                      The tools
-  ...
 
 .github/workflows/ci.yml
                         CI: static checks

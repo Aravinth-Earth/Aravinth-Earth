@@ -502,7 +502,7 @@ for (const file of walk(ROOT)) {
 
         // The site name appears in the card chrome, so it should be the same
         // on every page.
-        const siteName = `    <meta property="og:site_name" content="Aravinth" />`;
+        const siteName = `    <meta property="og:site_name" content="Aravinth Earth" />`;
         if (!html.includes('property="og:site_name"')) {
             const next = insertBefore(html, '</head>', [siteName]);
             if (next) html = next;

@@ -340,6 +340,26 @@ html[data-theme="light"] .home .theme-toggle .icon-moon {
     color: var(--brass);
 }
 
+/* ---- AAA 2.5.5: 44px targets ------------------------------------------
+   The visible type stays small; the boxes around it do not. Every link in
+   the header, the title list and the footer is at least 44x44, centred, so
+   the tap area is real rather than an invisible overlay. Header and footer
+   gaps (22px and 17.6px) keep the boxes apart. */
+.home .top nav a,
+.home .rest a,
+.home footer nav a,
+.home footer nav button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 44px;
+}
+.home .top nav a { min-width: 44px; }
+.home .rest a { min-width: 44px; padding: 0 0.15rem; }
+.home footer nav a,
+.home footer nav button { min-width: 44px; }
+.home .top .brand { display: inline-flex; align-items: center; min-height: 44px; }
+
 /* ---- tools ------------------------------------------------------------- */
 
 .home .tools ul {

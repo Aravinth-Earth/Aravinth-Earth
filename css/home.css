@@ -358,7 +358,10 @@ html[data-theme="light"] .home .theme-toggle .icon-moon {
 .home .rest a { min-width: 44px; padding: 0 0.15rem; }
 .home footer nav a,
 .home footer nav button { min-width: 44px; }
-.home .top .brand { display: inline-flex; align-items: center; min-height: 44px; }
+/* inline-block, not inline-flex: the brand is "Aravinth <span>Earth</span>"
+   and a flex box drops the space between the two text nodes, so it renders
+   as "AravinthEarth". */
+.home .top .brand { display: inline-block; min-height: 44px; line-height: 44px; }
 
 /* ---- tools ------------------------------------------------------------- */
 

@@ -20,7 +20,7 @@
     --panel: #17140f;
     --ink: #efe8d9;
     --ink-2: #b8ae9b;
-    --ink-3: #93897a;
+    --ink-3: #b3a795;
     --line: #2c2820;
     --line-2: #403a2d;
     --brass: #c9a24a;
@@ -52,10 +52,10 @@ html[data-theme="light"] {
     --panel: #e6dfcf;
     --ink: #17140e;
     --ink-2: #4f483a;
-    --ink-3: #6f6654;
+    --ink-3: #554e3d;
     --line: #d3c9b6;
     --line-2: #bdb19a;
-    --brass: #7a5a12;
+    --brass: #5f460c;
     --brass-soft: rgba(122, 90, 18, 0.1);
     --on-brass: #f3eee3;
 

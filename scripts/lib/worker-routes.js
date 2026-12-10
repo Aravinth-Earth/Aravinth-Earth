@@ -15,11 +15,12 @@
 /**
  * Path prefixes, with the trailing slash, exactly as the site links to them.
  *
- * Currently empty. The expense splitter app now runs on its own origin
- * (expense-splitter.332321.xyz). The list stays in place for the next path a
- * Worker does own.
+ * The expense splitter app moved to its own origin
+ * (expense-splitter.332321.xyz). Estimation still answers on this origin, at
+ * /w/estimate/, so it belongs here: without it the planning-poker page is in
+ * neither the asset tree nor the sitemap.
  */
-const WORKER_ROUTES = [];
+const WORKER_ROUTES = ['/w/estimate/'];
 
 /**
  * True when a site path is served by a Worker route.

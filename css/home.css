@@ -385,8 +385,10 @@ html[data-theme="light"] .home .theme-toggle .icon-moon {
     font-family: var(--mono);
     font-size: 0.74rem;
     min-height: 44px;
+    min-width: 44px;
     display: inline-flex;
     align-items: center;
+    justify-content: center;
     text-decoration: underline;
     text-decoration-color: var(--line-2);
     text-underline-offset: 0.25em;

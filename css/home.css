@@ -280,8 +280,40 @@ html[data-theme="light"] .home .theme-toggle .icon-moon {
 }
 .home .lead {
     display: block;
-    padding: 1rem 0 1.1rem;
+    position: relative;
+    padding: 1rem 2.2rem 1.1rem 0.9rem;
     border-bottom: 1px solid var(--line);
+    border-left: 2px solid transparent;
+    transition: background 0.15s ease, border-left-color 0.15s ease;
+}
+@media (prefers-reduced-motion: reduce) {
+    .home .lead {
+        transition: none;
+    }
+}
+
+/* affordance: the row lights up, gains a brass edge and an arrow */
+.home .lead::after {
+    content: "\2197";
+    position: absolute;
+    right: 0.2rem;
+    bottom: 1.05rem;
+    font-family: var(--mono);
+    font-size: 0.9rem;
+    color: var(--brass);
+    opacity: 0;
+    transition: opacity 0.15s ease, transform 0.15s ease;
+    transform: translate(-0.3rem, 0.3rem);
+}
+.home .lead:hover,
+.home .lead:focus-visible {
+    background: var(--brass-soft);
+    border-left-color: var(--brass);
+}
+.home .lead:hover::after,
+.home .lead:focus-visible::after {
+    opacity: 1;
+    transform: translate(0, 0);
 }
 .home .lead .nm {
     display: block;
@@ -296,6 +328,7 @@ html[data-theme="light"] .home .theme-toggle .icon-moon {
     font-size: 0.94rem;
 }
 .home .lead:hover .nm,
+.home .lead:focus-visible .nm,
 .home .second a:hover .nm,
 .home .rest a:hover {
     color: var(--brass);
@@ -307,8 +340,37 @@ html[data-theme="light"] .home .theme-toggle .icon-moon {
 }
 .home .second a {
     display: block;
-    padding: 0.8rem 0;
+    position: relative;
+    padding: 0.8rem 1.4rem 0.8rem 0.7rem;
     border-bottom: 1px solid var(--line);
+    border-left: 2px solid transparent;
+    transition: background 0.15s ease, border-left-color 0.15s ease;
+}
+.home .second a::after {
+    content: "\2197";
+    position: absolute;
+    right: 0.1rem;
+    top: 0.75rem;
+    font-family: var(--mono);
+    font-size: 0.72rem;
+    color: var(--brass);
+    opacity: 0;
+    transition: opacity 0.15s ease;
+}
+.home .second a:hover,
+.home .second a:focus-visible {
+    background: var(--brass-soft);
+    border-left-color: var(--brass);
+}
+.home .second a:hover::after,
+.home .second a:focus-visible::after {
+    opacity: 1;
+}
+@media (prefers-reduced-motion: reduce) {
+    .home .second a,
+    .home .lead::after {
+        transition: none;
+    }
 }
 .home .second .nm {
     font-family: var(--serif);
@@ -340,7 +402,13 @@ html[data-theme="light"] .home .theme-toggle .icon-moon {
     color: var(--brass);
 }
 
-/* ---- AAA 2.5.5: 44px targets ------------------------------------------
+/* affordance for the smaller rows: dotted brass underline appears */
+.home .rest a:hover,
+.home .rest a:focus-visible {
+    text-decoration: underline;
+    text-decoration-color: var(--brass);
+    text-decoration-thickness: 1px;
+}: 44px targets ------------------------------------------
    The visible type stays small; the boxes around it do not. Every link in
    the header, the title list and the footer is at least 44x44, centred, so
    the tap area is real rather than an invisible overlay. Header and footer

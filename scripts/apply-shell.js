@@ -98,6 +98,7 @@ const HEAD_LINKS = [
 ];
 
 const SCRIPTS = [
+    '    <script src="/e.js" defer></script>',
     '    <script src="/js/pwa.js" defer></script>',
     '    <script src="/js/theme-switcher.js" defer></script>',
     '    <script src="/js/privacy-manifest.js" defer></script>',

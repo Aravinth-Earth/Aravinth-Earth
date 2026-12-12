@@ -21,20 +21,14 @@
 
     <!-- Social preview: scrapers read these tags, not the page. -->
     <meta property="og:title" content="Aravinth Earth — privacy-first apps &amp; small tools" />
-    <meta
-        property="og:description"
-        content="Payanam, a privacy-first Android app on F-Droid, and a collection of browser tools that keep your data on your device. No accounts. No trackers."
-    />
+    <meta property="og:description" content="Payanam, a privacy-first Android app on F-Droid, and a collection of browser tools that keep your data on your device. No accounts. No trackers." />
     <meta property="og:image" content="https://www.332321.xyz/og-image.png" />
     <meta property="og:type" content="website" />
     <meta property="og:url" content="https://www.332321.xyz/" />
     <meta property="og:site_name" content="Aravinth Earth" />
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content="Aravinth Earth — privacy-first apps &amp; small tools" />
-    <meta
-        name="twitter:description"
-        content="Payanam, a privacy-first Android app on F-Droid, and a collection of browser tools that keep your data on your device. No accounts. No trackers."
-    />
+    <meta name="twitter:description" content="Payanam, a privacy-first Android app on F-Droid, and a collection of browser tools that keep your data on your device. No accounts. No trackers." />
     <meta name="twitter:image" content="https://www.332321.xyz/og-image.png" />
 
     <!-- Styles. tokens + base + about-privacy + a11y are shared with the
@@ -44,28 +38,37 @@
     <link rel="stylesheet" href="/css/about-privacy.css" />
     <link rel="stylesheet" href="/css/a11y.css" />
     <link rel="stylesheet" href="/css/home.css" />
+    <link rel="stylesheet" href="/css/themes.css" />
 
-    <script>
-        /* site-theme:applies-before-paint */
-        /* Two palettes: "current" (ink) and "light" (paper). A saved
-           choice wins; otherwise the system preference decides. */
-        (function () {
-            try {
-                var saved = localStorage.getItem('site-theme');
-                var prefersLight =
-                    window.matchMedia &&
-                    window.matchMedia('(prefers-color-scheme: light)').matches;
-                var light =
-                    saved === 'light' || (saved !== 'current' && prefersLight);
-                document.documentElement.setAttribute(
-                    'data-theme',
-                    light ? 'light' : 'current',
-                );
-            } catch (e) {
-                /* storage unavailable -- the ink palette is the default */
-            }
-        })();
-    </script>
+<script>
+            /* site-theme:applies-before-paint */
+            (function () {
+                try {
+                    var THEMES = [
+                        'current', 'light', 'amber', 'teal', 'charcoal',
+                        'greenish', 'colorful', 'sunset', 'nord', 'cyberpunk'
+                    ];
+                    var saved = localStorage.getItem('site-theme');
+                    // Validate before applying. An unknown value would fall
+                    // through to the default tokens -- an unpainted page --
+                    // and, because the switcher only reads valid keys, it
+                    // would never be repaired. The switcher writes the
+                    // resolved value back, so an invalid one self-heals.
+                    if (saved && THEMES.indexOf(saved) !== -1) {
+                        document.documentElement.setAttribute('data-theme', saved);
+                    } else if (
+                        window.matchMedia &&
+                        window.matchMedia('(prefers-color-scheme: light)').matches
+                    ) {
+                        document.documentElement.setAttribute('data-theme', 'light');
+                    } else {
+                        document.documentElement.setAttribute('data-theme', 'current');
+                    }
+                } catch (e) {
+                    /* storage unavailable -- the default theme is fine */
+                }
+            })();
+        </script>
 </head>
 <body class="home">
     <a class="skip" href="#main">Skip to content</a>
@@ -168,7 +171,7 @@
             <div>
                 <p class="wordmark">Aravinth <span>Earth</span></p>
                 <p class="fine">Builder of tools, games &amp; privacy-first software.</p>
-                <p class="fine">No cookies &middot; No trackers &middot; No third-party fonts</p>
+                <p class="fine">No cookies &middot; No cross-site tracking &middot; No third-party fonts &middot; <a href="https://insights.332321.xyz/usage">Anonymous usage counts</a></p>
             </div>
             <nav aria-label="Footer">
                 <a href="https://github.com/Aravinth-Earth" target="_blank" rel="noopener">GitHub</a>
@@ -234,5 +237,12 @@
             "jobTitle": "Builder"
         }
     </script>
+    <script src="/e.js" defer></script>
+    <script src="/js/theme-switcher.js" defer></script>
+        <!-- Theme picker. The theme itself is a site-wide preference; see js/theme-switcher.js. -->
+        <div class="theme-switcher" id="theme-switcher">
+            <div class="theme-gear" role="button" aria-label="Change theme" aria-expanded="false" tabindex="0">⚙</div>
+            <div class="theme-dropdown" role="menu"></div>
+        </div>
 </body>
 </html>

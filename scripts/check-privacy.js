@@ -16,6 +16,11 @@
  *      entry. This is the check that would have caught the original bug,
  *      where 9 pages ran GoatCounter with no privacy notice at all.
  *
+ *   4. FIRST-PARTY -- a same-origin collector (/e.js) has no external host,
+ *      so checks 2 and 3 cannot see it and its endpoint is exempt via
+ *      isOwnHost(). Require an explicit own: true declaration, and FAIL a page
+ *      that loads the collector without one.
+ *
  * Usage:  node scripts/check-privacy.js
  * Exit code 1 on any violation.
  */
@@ -72,6 +77,29 @@ function partyForHost(host) {
         }
     }
     return null;
+}
+
+/**
+ * Same-origin paths that identify a first-party collector.
+ *
+ * /e.js is served from this site and reports an anonymous pageview to /e on
+ * the same origin. It carries no external hostname, so the request scanners
+ * below never see it, and its endpoint is on an own host that isOwnHost()
+ * exempts. A page that loads it must declare it, or the panel lies by saying
+ * the page sends nothing at all.
+ */
+const FIRST_PARTY_COLLECTORS = ['/e.js'];
+
+/** True when a manifest send/load is an explicitly declared first party. */
+function isFirstParty(item) {
+    return !!(item && item.own === true);
+}
+
+/** True when any of a page's own sources reference a first-party collector. */
+function referencesFirstParty(sources) {
+    return sources.some((source) =>
+        FIRST_PARTY_COLLECTORS.some((p) => source.text.includes(p))
+    );
 }
 
 function hostFrom(value) {
@@ -449,10 +477,43 @@ for (const file of htmlFiles) {
         }
     }
 
-    // Which parties does the manifest claim?
+    // Which parties does the manifest claim? First-party entries (own: true)
+    // are handled separately below: they are satisfied by a same-origin path,
+    // not by an external host, so they must not go through the host-based
+    // comparison that produced "manifest mentions X but the page does not
+    // reference it" for the first-party probe.
     const claimed = new Set();
-    for (const s of entry.sends || []) if (s.to) claimed.add(s.to);
-    for (const l of entry.loads || []) if (l.to) claimed.add(l.to);
+    const firstPartyDeclared = [];
+    for (const s of entry.sends || []) {
+        if (!s || !s.to) continue;
+        if (isFirstParty(s)) firstPartyDeclared.push(s);
+        else claimed.add(s.to);
+    }
+    for (const l of entry.loads || []) {
+        if (!l || !l.to) continue;
+        if (isFirstParty(l)) firstPartyDeclared.push(l);
+        else claimed.add(l.to);
+    }
+
+    // First-party collection. A same-origin collector is invisible to the
+    // host scanners (no external hostname) and isOwnHost() exempts its
+    // endpoint, so this is the only place the lie "this page sends nothing"
+    // can be caught. Require the page and the manifest to agree: loading
+    // /e.js without declaring it fails, and declaring it without /e.js fails
+    // just as the over-claims above do.
+    const collectorPresent = referencesFirstParty(localSources);
+    if (collectorPresent && !firstPartyDeclared.length) {
+        problems.push(
+            `${route}  ->  loads first-party collector ${FIRST_PARTY_COLLECTORS.join(', ')} but the manifest does not declare it (privacy notice is incomplete)`
+        );
+    }
+    for (const fp of firstPartyDeclared) {
+        if (!collectorPresent) {
+            problems.push(
+                `${route}  ->  manifest declares ${fp.to} as a first-party collector but the page does not reference ${FIRST_PARTY_COLLECTORS.join(' or ')}`
+            );
+        }
+    }
 
     for (const party of actual) {
         if (!claimed.has(party)) {

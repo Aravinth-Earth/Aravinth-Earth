@@ -145,6 +145,22 @@ PY
 expect_fail "a third party the manifest omits" node scripts/check-privacy.js
 
 setup
+expect_pass "an intact repo (privacy egress)" node scripts/check-privacy.js
+
+setup
+python3 - <<'PY'
+import re
+p='js/privacy-manifest.js'; s=open(p,encoding='utf-8').read()
+# Strip both own: true sends, leaving each entry with "sends: []". The pages
+# still load /e.js, so the collector is present but undeclared -- the blind spot.
+pat = re.compile(r"sends:\s*\[\s*\{[^}]*own:\s*true,[^}]*\}\s*,\s*\]", re.S)
+s, n = pat.subn("sends: []", s)
+assert n == 2, 'expected to remove 2 first-party declarations, got %d' % n
+open(p,'w',encoding='utf-8').write(s)
+PY
+expect_fail "a first-party collector loaded but not declared" node scripts/check-privacy.js
+
+setup
 sed -i 's|content="https://www.332321.xyz/og-image.png"|content="/og-image.png"|' index.html
 expect_fail "a relative og:image" node scripts/check-social.js
 

@@ -35,8 +35,15 @@
  *   notes     optional caveats that do not fit the lists above
  *
  *   stores[]  { label, detail }
- *   sends[]   { to, what, why }
+ *   sends[]   { to, what, why }  -- add own: true for a first-party collector
  *   loads[]   { to, what }
+ *
+ * A first-party collector is this site's OWN server, not an outside company.
+ * The pageview counter (/e.js) is served from this same origin and reports to
+ * /e here, so it has no external hostname for check-privacy.js to recognise.
+ * Declaring it as a send with own: true lets the panel say "we send a pageview
+ * to ourselves" instead of the false "this page sends nothing", and lets the
+ * check tell a first-party disclosure from an undeclared third party.
  */
 
 (function (global) {
@@ -56,10 +63,18 @@
                     detail: 'The name of the theme you picked, in ' + STORAGE_LOCAL + ' (key "site-theme").',
                 },
             ],
-            sends: [],
+            sends: [
+                {
+                    to: 'this site',
+                    what: 'an anonymous pageview (this page and the time it was opened) to this site\'s own counter, /e.js.',
+                    why: 'so the owner can see aggregate visit counts — no cookie, no identifier, and no record tied to you; the request stays on this site\'s own server',
+                    own: true,
+                },
+            ],
             loads: [],
             notes: [
                 'The theme choice follows you between the home page and the tools. Clearing the key in your browser\'s site data returns the page to your system preference.',
+                'The pageview counter runs on this site\'s own origin (/e.js, reporting to /e); no third-party company receives it.',
             ],
         },
 
@@ -67,8 +82,18 @@
             name: 'Page not found',
             summary: 'Shown when a URL does not match anything on the site.',
             stores: [],
-            sends: [],
+            sends: [
+                {
+                    to: 'this site',
+                    what: 'an anonymous pageview (this page and the time it was opened) to this site\'s own counter, /e.js.',
+                    why: 'so the owner can see aggregate visit counts — no cookie, no identifier, and no record tied to you; the request stays on this site\'s own server',
+                    own: true,
+                },
+            ],
             loads: [],
+            notes: [
+                'The pageview counter runs on this site\'s own origin (/e.js, reporting to /e); no third-party company receives it.',
+            ],
         },
 
     };

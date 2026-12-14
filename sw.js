@@ -25,7 +25,7 @@
  *   untouched.
  */
 
-const CACHE_NAME = 'site-cache-v18';
+const CACHE_NAME = 'site-cache-v19';
 
 /**
  * The prefix every cache this worker owns shares.

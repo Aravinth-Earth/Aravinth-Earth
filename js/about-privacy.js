@@ -70,9 +70,15 @@
             '<ul class="privacy-list">' +
             sends
                 .map(function (s) {
+                    // A first-party collector is this site's own server, not
+                    // an outside company. Say so in the label so a reader does
+                    // not mistake an honest pageview for a third-party tracker.
+                    var label = s.own
+                        ? 'To ' + esc(s.to) + ' itself (first party)'
+                        : 'To ' + esc(s.to);
                     return (
-                        '<li><span class="privacy-label">To ' +
-                        esc(s.to) +
+                        '<li><span class="privacy-label">' +
+                        label +
                         ':</span> <span class="privacy-detail">' +
                         esc(s.what) +
                         (s.why ? ' This is ' + esc(s.why) : '') +
@@ -99,7 +105,11 @@
             '<ul class="privacy-list">' +
             loads
                 .map(function (l) {
-                    var clause = sentTo[l.to]
+                    // An own entry is this site's own request, and a send is
+                    // still data leaving the device. Never tell the reader a
+                    // party "receives nothing" when the entry also sends data.
+                    var isSend = sentTo[l.to] || l.own;
+                    var clause = isSend
                         ? ' The request also carries what this page sends — see above.'
                         : ' They can see your IP address and browser, but receive nothing about how you use this page.';
                     return (

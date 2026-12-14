@@ -42,20 +42,6 @@
 (function (global) {
     'use strict';
 
-    // "GoatCounter" appears on most pages, so it is defined once here and
-    // referenced by name. The check script compares these against the real
-    // third-party hosts each page requests.
-    var GC = {
-        to: 'GoatCounter',
-        what: 'count.js',
-    };
-
-    var PAGEVIEWS = {
-        to: 'GoatCounter',
-        what: 'the page path, the referring page, your screen size, and a daily-rotating hash of your IP',
-        why: 'anonymous page-view counts. It sets no cookie and creates no identifier that follows you between sites.',
-    };
-
     var STORAGE_LOCAL = 'localStorage';
     var STORAGE_SESSION = 'sessionStorage';
     var STORAGE_INDEXEDDB = 'IndexedDB';
@@ -81,8 +67,8 @@
             name: 'Page not found',
             summary: 'Shown when a URL does not match anything on the site.',
             stores: [],
-            sends: [PAGEVIEWS],
-            loads: [GC],
+            sends: [],
+            loads: [],
         },
 
     };

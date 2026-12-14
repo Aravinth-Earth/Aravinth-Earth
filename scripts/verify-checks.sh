@@ -194,6 +194,17 @@ expect_fail "a duplicate id" node scripts/check-structure.js
 setup
 expect_pass "an intact repo (structure)" node scripts/check-structure.js
 
+# --- Worker assets are Worker paths, but not sitemap pages -----------------
+echo
+echo "Worker paths vs sitemap pages"
+
+setup
+expect_pass "an intact repo (links)" node scripts/check-links.js
+expect_pass "/e.js resolves as a Worker path" node -e 'if (!require("./scripts/lib/worker-routes").isWorkerRoute("/e.js")) process.exit(1)'
+expect_pass "the Worker page list stays empty" node -e 'if (require("./scripts/lib/worker-routes").WORKER_ROUTES.length) process.exit(1)'
+node scripts/gen-sitemap.js > /dev/null
+expect_pass "/e.js is absent from the sitemap" node -e 'if (require("fs").readFileSync("sitemap.xml","utf8").includes("/e.js")) process.exit(1)'
+
 cd / || true
 echo
 echo "$PASS passed, $FAIL vacuous or broken"

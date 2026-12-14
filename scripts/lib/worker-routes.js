@@ -15,11 +15,13 @@
 /**
  * Path prefixes, with the trailing slash, exactly as the site links to them.
  *
- * Currently empty. The expense splitter app now runs on its own origin
- * (expense-splitter.332321.xyz). The list stays in place for the next path a
- * Worker does own.
+ * The insights Worker answers /e and /e.js. Both are listed because this
+ * check adds a trailing slash before comparing: "/e/" matches /e but not
+ * /e.js, while a bare "/e" would also match unrelated paths like /electronics.
+ * The expense splitter app runs on its own origin
+ * (expense-splitter.332321.xyz), so it needs no entry here.
  */
-const WORKER_ROUTES = [];
+const WORKER_ROUTES = ['/e/', '/e.js/'];
 
 /**
  * True when a site path is served by a Worker route.

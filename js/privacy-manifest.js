@@ -56,11 +56,15 @@
     var manifest = {
         '/': {
             name: 'Home',
-            summary: 'The home page: one Android app, ten products and a collection of browser tools.',
+            summary: 'The home page: one Android app, eleven products and a collection of browser tools.',
             stores: [
                 {
                     label: 'Your theme choice',
                     detail: 'The name of the theme you picked, in ' + STORAGE_LOCAL + ' (key "site-theme").',
+                },
+                {
+                    label: 'Your language choice',
+                    detail: 'English or தமிழ், in ' + STORAGE_LOCAL + ' (key "site-lang").',
                 },
             ],
             sends: [
@@ -73,7 +77,8 @@
             ],
             loads: [],
             notes: [
-                'The theme choice follows you between the home page and the tools. Clearing the key in your browser\'s site data returns the page to your system preference.',
+                'The theme and language choices stay in this browser. Clearing them in your browser\'s site data returns the page to your system preference and your browser language.',
+                'On a first visit the language follows the browser: Tamil when it starts with "ta", English otherwise. The EN / தமிழ் toggle on the page stores your choice.',
                 'The pageview counter runs on this site\'s own origin (/e.js, reporting to /e); no third-party company receives it.',
             ],
         },

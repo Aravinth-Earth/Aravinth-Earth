@@ -3,13 +3,10 @@
 <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Aravinth Earth — privacy-first apps &amp; small tools</title>
-    <meta
-        name="description"
-        content="Payanam, a privacy-first Android app on F-Droid, and a collection of browser tools that keep your data on your device. No accounts. No trackers."
-    />
-
-    <meta name="theme-color" content="#0b0a08" />
+    <title>Aravinth Earth — privacy-first apps &amp; tools</title>
+    <meta name="description" content="Privacy-first apps and browser tools by Aravinth Earth." />
+    <meta name="theme-color" content="#150b22" media="(prefers-color-scheme: dark)" />
+    <meta name="theme-color" content="#f4e8f7" media="(prefers-color-scheme: light)" />
     <meta name="color-scheme" content="dark light" />
     <link rel="canonical" href="https://www.332321.xyz/" />
     <link rel="icon" type="image/png" href="/favicon.png" />
@@ -20,233 +17,446 @@
     <meta name="apple-mobile-web-app-title" content="Aravinth Earth" />
 
     <!-- Social preview: scrapers read these tags, not the page. -->
-    <meta property="og:title" content="Aravinth Earth — privacy-first apps &amp; small tools" />
-    <meta property="og:description" content="Payanam, a privacy-first Android app on F-Droid, and a collection of browser tools that keep your data on your device. No accounts. No trackers." />
+    <meta property="og:title" content="Aravinth Earth — privacy-first apps &amp; tools" />
+    <meta property="og:description" content="Privacy-first apps and browser tools by Aravinth Earth." />
     <meta property="og:image" content="https://www.332321.xyz/og-image.png" />
     <meta property="og:type" content="website" />
     <meta property="og:url" content="https://www.332321.xyz/" />
     <meta property="og:site_name" content="Aravinth Earth" />
     <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:title" content="Aravinth Earth — privacy-first apps &amp; small tools" />
-    <meta name="twitter:description" content="Payanam, a privacy-first Android app on F-Droid, and a collection of browser tools that keep your data on your device. No accounts. No trackers." />
+    <meta name="twitter:title" content="Aravinth Earth — privacy-first apps &amp; tools" />
+    <meta name="twitter:description" content="Privacy-first apps and browser tools by Aravinth Earth." />
     <meta name="twitter:image" content="https://www.332321.xyz/og-image.png" />
 
-    <!-- Styles. tokens + base + about-privacy + a11y are shared with the
-         tools; home.css is this page only and must come last. -->
-    <link rel="stylesheet" href="/css/tokens.css" />
-    <link rel="stylesheet" href="/css/base.css" />
-    <link rel="stylesheet" href="/css/about-privacy.css" />
-    <link rel="stylesheet" href="/css/a11y.css" />
     <link rel="stylesheet" href="/css/home.css" />
-    <link rel="stylesheet" href="/css/themes.css" />
+
+    <script>
+        /* site-theme:applies-before-paint */
+        (function () {
+            var saved = null;
+            try {
+                saved = localStorage.getItem("site-theme");
+            } catch (e) {
+                /* storage unavailable -- the default theme is fine */
+            }
+            // "light" is the paper theme; every other saved theme value is
+            // from the site-wide picker and this page paints its dark one.
+            var theme;
+            if (saved === "light") {
+                theme = "light";
+            } else if (saved) {
+                theme = "current";
+            } else if (
+                window.matchMedia &&
+                window.matchMedia("(prefers-color-scheme: light)").matches
+            ) {
+                theme = "light";
+            } else {
+                theme = "current";
+            }
+            document.documentElement.setAttribute("data-theme", theme);
+        })();
+    </script>
+</head>
+<body>
+
+<a class="skip" href="#main">Skip to content</a>
+
+<div class="site">
+  <header class="hero card">
+    <div class="topbar">
+      <p class="wordmark"><img class="brand-mark" src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI1MTIiIGhlaWdodD0iNTEyIiB2aWV3Qm94PSIwIDAgNTEyIDUxMiIgcm9sZT0iaW1nIiBhcmlhLWxhYmVsPSJBcmF2aW50aCI+CiAgPHJlY3QgeD0iMCIgeT0iMCIgd2lkdGg9IjUxMiIgaGVpZ2h0PSI1MTIiIHJ4PSIxMTIiIGZpbGw9IiMxMjE2MjAiLz4KICA8cmVjdCB4PSIwIiB5PSIwIiB3aWR0aD0iNTEyIiBoZWlnaHQ9IjUxMiIgcng9IjExMiIgZmlsbD0iIzU4YTZmZiIgb3BhY2l0eT0iMC4xNSIvPgogIDxyZWN0IHg9IjEzIiB5PSIxMyIgd2lkdGg9IjQ4NiIgaGVpZ2h0PSI0ODYiIHJ4PSI5OSIgZmlsbD0iIzEyMTYyMCIvPgogIDxjbGlwUGF0aCBpZD0ic3AiPjxyZWN0IHg9IjAiIHk9IjAiIHdpZHRoPSIyNTYiIGhlaWdodD0iNTEyIi8+PC9jbGlwUGF0aD4KICA8ZyBmaWxsPSIjOGQ1ZmQzIj48cGF0aCBkPSJNIDI1NiA3NiBMIDQwNiA0MzYgTCAzNDUuMzMgNDM2IEwgMjU2IDIyMS42IEwgMTY2LjY3IDQzNiBMIDEwNiA0MzYgWiIvPjxwYXRoIGQ9Ik0gMjIyLjUgMjc4IEwgMjg5LjUgMjc4IEwgMjg5LjUgMzM4IEwgMjIyLjUgMzM4IFoiLz48L2c+CiAgPGcgZmlsbD0iIzU4YTZmZiIgY2xpcC1wYXRoPSJ1cmwoI3NwKSI+PHBhdGggZD0iTSAyNTYgNzYgTCA0MDYgNDM2IEwgMzQ1LjMzIDQzNiBMIDI1NiAyMjEuNiBMIDE2Ni42NyA0MzYgTCAxMDYgNDM2IFoiLz48cGF0aCBkPSJNIDIyMi41IDI3OCBMIDI4OS41IDI3OCBMIDI4OS41IDMzOCBMIDIyMi41IDMzOCBaIi8+PC9nPgo8L3N2Zz4K" alt="" width="30" height="30">Aravinth Earth</p>
+      <nav class="nav" aria-label="Primary">
+        <a href="#index">Index</a>
+        <button class="lang-toggle" id="lang-toggle" type="button" lang="ta" aria-label="தமிழில் காட்டு">தமிழ்</button>
+        <button class="theme-toggle" id="theme-toggle" type="button" aria-label="Switch to the light theme">
+          <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="4"></circle>
+            <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"></path>
+          </svg>
+          <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M20 14.5A8 8 0 0 1 9.5 4 8 8 0 1 0 20 14.5Z"></path>
+          </svg>
+        </button>
+      </nav>
+    </div>
+
+    <div class="hero-body">
+      <h1>I ask why until the question itself is <span class="accent">suspect.</span></h1>
+      <div class="facts">
+        <div class="fact">
+          <span class="fact-label">What I do</span>
+          <p>I build what I need — then open-source it for anyone to use.</p>
+        </div>
+        <div class="fact">
+          <span class="fact-label">How I work</span>
+          <p>Standard options first. The stack doesn't matter. Test it, then ship it.</p>
+        </div>
+        <div class="fact">
+          <span class="fact-label">What I want</span>
+          <p>Self-reliance in software: open-source pieces anyone can pick and combine — no lock-in.</p>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+    <section id="index" aria-labelledby="index-title">
+      <div class="index-head">
+        <h2 class="index-title" id="index-title">The index</h2>
+        <span class="tally">28 things</span>
+      </div>
+
+      <div class="bento">
+        <a class="card item item-xl c-app" href="https://payanam.332321.xyz/">
+          <span class="i-top"><span class="i-id"><img class="i-logo i-logo-xl" src="data:image/png;base64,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" alt="" width="52" height="52"></span><span class="i-name">Payanam</span></span>
+          <span class="i-line">Tasks, habits and journaling, encrypted on the phone.</span>
+          <span class="i-foot"><span class="chip">App</span><span class="i-right"><span class="i-num" aria-hidden="true">01</span><span class="i-arrow" aria-hidden="true">↗</span></span></span>
+        </a>
+        <a class="card item c-privacy" href="https://bookmarks.332321.xyz/">
+          <span class="i-top"><span class="i-id"><img class="i-logo" src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2NCA2NCIgcm9sZT0iaW1nIiBhcmlhLWxhYmVsPSJCb29rbWFya3MiPgogIDx0aXRsZT5Cb29rbWFya3M8L3RpdGxlPgogIDwhLS0gQSBib29rbWFyayB3aG9zZSBrZXlob2xlIGlzIHRoZSBub3RjaCBpdCBoYW5ncyBieTogdGhlIG1hcmsgaXMgdGhlIHR3byB0aGluZ3MgdGhlIGFwcCBpcywKICAgICAgIGEgcGxhY2UgdG8ga2VlcCBhbiBhZGRyZXNzIGFuZCBhIHRoaW5nIHNlYWxlZCB3aXRoIGEgcGhyYXNlLiBEYXJrLWZpcnN0OiB0aGUgdGlsZSBpcyB0aGUKICAgICAgIHBhZ2UncyBvd24gYmFja2dyb3VuZCwgYW5kIHRoZSBvbmx5IGJyaWdodCB0aGluZyBpcyB0aGUgZ2x5cGguIC0tPgogIDxyZWN0IHdpZHRoPSI2NCIgaGVpZ2h0PSI2NCIgcng9IjE0IiBmaWxsPSIjMGEwYzEwIi8+CiAgPHBhdGggZmlsbD0iIzU4YTZmZiIgZD0iTTIxIDExaDIyYTUgNSAwIDAgMSA1IDV2MzUuMmMwIDEuNS0xLjcgMi40LTIuOSAxLjZMMzIgNDQuNiAxOC45IDUyLjhjLTEuMi44LTIuOS0uMS0yLjktMS42VjE2YTUgNSAwIDAgMSA1LTV6Ii8+CiAgPGNpcmNsZSBjeD0iMzIiIGN5PSIyNy41IiByPSI3IiBmaWxsPSIjMGEwYzEwIi8+CiAgPHBhdGggZmlsbD0iIzBhMGMxMCIgZD0iTTI4LjggMzJoNi40bDEuNCAxMi42aC05LjJ6Ii8+Cjwvc3ZnPgo=" alt="" width="32" height="32"></span><span class="i-name">Bookmarks</span></span>
+          <span class="i-line">A vault sealed in your browser.</span>
+          <span class="i-foot"><span class="chip">Privacy</span><span class="i-right"><span class="i-num" aria-hidden="true">02</span><span class="i-arrow" aria-hidden="true">↗</span></span></span>
+        </a>
+        <a class="card item c-media" href="https://news.332321.xyz/">
+          <span class="i-top"><span class="i-id"><img class="i-logo" src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAzMiAzMiI+CiAgPHJlY3Qgd2lkdGg9IjMyIiBoZWlnaHQ9IjMyIiByeD0iNyIgZmlsbD0iIzg0YzllYiIvPgogIDxnIHRyYW5zZm9ybT0idHJhbnNsYXRlKDQgNCkiIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzBhMGMxMCIgc3Ryb2tlLXdpZHRoPSIzIiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiPjxjaXJjbGUgY3g9IjEyIiBjeT0iMTIiIHI9IjIiLz48cGF0aCBkPSJNOC40IDguNGE1LjEgNS4xIDAgMCAwIDAgNy4yTTE1LjYgMTUuNmE1LjEgNS4xIDAgMCAwIDAtNy4yTTUuNCA1LjRhOS4zIDkuMyAwIDAgMCAwIDEzLjJNMTguNiAxOC42YTkuMyA5LjMgMCAwIDAgMC0xMy4yIi8+PC9nPgo8L3N2Zz4K" alt="" width="32" height="32"></span><span class="i-name">News</span></span>
+          <span class="i-line">Tamil news streams, live.</span>
+          <span class="i-foot"><span class="chip">Media</span><span class="i-right"><span class="i-num" aria-hidden="true">03</span><span class="i-arrow" aria-hidden="true">↗</span></span></span>
+        </a>
+        <a class="card item c-privacy" href="https://expense-splitter.332321.xyz/">
+          <span class="i-top"><span class="i-id"><img class="i-logo" src="data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMzIiIGhlaWdodD0iMzIiIHZpZXdCb3g9IjAgMCAzMiAzMiIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj4KICA8cmVjdCB3aWR0aD0iMzIiIGhlaWdodD0iMzIiIHJ4PSI5IiBmaWxsPSIjNGY0NmU1Ii8+CiAgPHBhdGggZD0iTTkgMTEuNWg2LjVNOSAxNmgxNE05IDIwLjVoNi41IiBmaWxsPSJub25lIiBzdHJva2U9IiNmZmZmZmYiIHN0cm9rZS13aWR0aD0iMi40IiBzdHJva2UtbGluZWNhcD0icm91bmQiLz4KICA8Y2lyY2xlIGN4PSIyMiIgY3k9IjExLjUiIHI9IjIuMTUiIGZpbGw9IiMzNGQzOTkiLz4KICA8Y2lyY2xlIGN4PSIyMiIgY3k9IjIwLjUiIHI9IjIuMTUiIGZpbGw9IiNmYjcxODUiLz4KPC9zdmc+Cg==" alt="" width="32" height="32"></span><span class="i-name">Splitter</span></span>
+          <span class="i-line">Shared expenses, sealed in the browser.</span>
+          <span class="i-foot"><span class="chip">Privacy</span><span class="i-right"><span class="i-num" aria-hidden="true">04</span><span class="i-arrow" aria-hidden="true">↗</span></span></span>
+        </a>
+        <a class="card item c-work" href="https://estimate.332321.xyz/">
+          <span class="i-top"><span class="i-id"><img class="i-logo" src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAzMiAzMiIgcm9sZT0iaW1nIiBhcmlhLWxhYmVsPSJFc3RpbWF0aW9uIj4KICA8cmVjdCB3aWR0aD0iMzIiIGhlaWdodD0iMzIiIHJ4PSI4IiBmaWxsPSIjMGQxMTE3IiAvPgogIDxjaXJjbGUgY3g9IjE2IiBjeT0iMTYiIHI9IjciIGZpbGw9IiNmMDg4M2UiIC8+Cjwvc3ZnPgo=" alt="" width="32" height="32"></span><span class="i-name">Estimation</span></span>
+          <span class="i-line">Planning poker for dev and QA.</span>
+          <span class="i-foot"><span class="chip">Work</span><span class="i-right"><span class="i-num" aria-hidden="true">05</span><span class="i-arrow" aria-hidden="true">↗</span></span></span>
+        </a>
+        <a class="card item c-calm" href="https://neithal.332321.xyz/">
+          <span class="i-top"><span class="i-id"><img class="i-logo" src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAzMiAzMiI+CiAgPHJlY3Qgd2lkdGg9IjMyIiBoZWlnaHQ9IjMyIiByeD0iNyIgZmlsbD0iIzg0YTZlYiIvPgogIDxnIHRyYW5zZm9ybT0idHJhbnNsYXRlKDQgNCkiIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzBhMGMxMCIgc3Ryb2tlLXdpZHRoPSIzIiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiPjxwYXRoIGQ9Ik0zIDljMi0yIDQtMiA2IDBzNCAyIDYgMCA0LTIgNiAwTTMgMTUuNWMyLTIgNC0yIDYgMHM0IDIgNiAwIDQtMiA2IDAiLz48L2c+Cjwvc3ZnPgo=" alt="" width="32" height="32"></span><span class="i-name">Low Tide</span></span>
+          <span class="i-line">A quiet place for loud days.</span>
+          <span class="i-foot"><span class="chip">Calm</span><span class="i-right"><span class="i-num" aria-hidden="true">06</span><span class="i-arrow" aria-hidden="true">↗</span></span></span>
+        </a>
+        <a class="card item c-play" href="https://calm.332321.xyz/">
+          <span class="i-top"><span class="i-id"><img class="i-logo" src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAzMiAzMiI+CiAgPHJlY3Qgd2lkdGg9IjMyIiBoZWlnaHQ9IjMyIiByeD0iNyIgZmlsbD0iIzg0ZWJiOCIvPgogIDxnIHRyYW5zZm9ybT0idHJhbnNsYXRlKDQgNCkiIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzBhMGMxMCIgc3Ryb2tlLXdpZHRoPSIzIiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiPjxwYXRoIGQ9Ik0zLjUgOFY0LjVIN00xNyA0LjVoMy41VjhNMjAuNSAxNnYzLjVIMTdNNyAxOS41SDMuNVYxNiIvPjxjaXJjbGUgY3g9IjEyIiBjeT0iMTIiIHI9IjMiLz48L2c+Cjwvc3ZnPgo=" alt="" width="32" height="32"></span><span class="i-name">Sweep</span></span>
+          <span class="i-line">A calm attention game — find the target on the grid.</span>
+          <span class="i-foot"><span class="chip">Play</span><span class="i-right"><span class="i-num" aria-hidden="true">07</span><span class="i-arrow" aria-hidden="true">↗</span></span></span>
+        </a>
+        <a class="card item c-play" href="https://math.332321.xyz/">
+          <span class="i-top"><span class="i-id"><img class="i-logo" src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAzMiAzMiI+CiAgPHJlY3Qgd2lkdGg9IjMyIiBoZWlnaHQ9IjMyIiByeD0iNyIgZmlsbD0iIzg0ZWI4NCIvPgogIDxnIHRyYW5zZm9ybT0idHJhbnNsYXRlKDQgNCkiIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzBhMGMxMCIgc3Ryb2tlLXdpZHRoPSIzIiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiPjxwYXRoIGQ9Ik00LjUgNy41aDZNNy41IDQuNXY2TTEzLjUgMTZoNiIvPjwvZz4KPC9zdmc+Cg==" alt="" width="32" height="32"></span><span class="i-name">Math</span></span>
+          <span class="i-line">Practice arithmetic at your own pace.</span>
+          <span class="i-foot"><span class="chip">Play</span><span class="i-right"><span class="i-num" aria-hidden="true">08</span><span class="i-arrow" aria-hidden="true">↗</span></span></span>
+        </a>
+        <a class="card item c-play" href="https://life.332321.xyz/">
+          <span class="i-top"><span class="i-id"><img class="i-logo" src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAzMiAzMiI+CiAgPHJlY3Qgd2lkdGg9IjMyIiBoZWlnaHQ9IjMyIiByeD0iNyIgZmlsbD0iI2FmZWI4NCIvPgogIDxnIHRyYW5zZm9ybT0idHJhbnNsYXRlKDQgNCkiIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzBhMGMxMCIgc3Ryb2tlLXdpZHRoPSIzIiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiPjxwYXRoIGQ9Ik01IDE5YzAtOCA1LTEzIDE0LTE0IDAgOS01IDE0LTE0IDE0eiIvPjxwYXRoIGQ9Ik01IDE5YzQtNCA3LTcgMTEtOSIvPjwvZz4KPC9zdmc+Cg==" alt="" width="32" height="32"></span><span class="i-name">Life on Earth</span></span>
+          <span class="i-line">An interactive art piece: drifting shapes, quotes, forest sound.</span>
+          <span class="i-foot"><span class="chip">Play</span><span class="i-right"><span class="i-num" aria-hidden="true">09</span><span class="i-arrow" aria-hidden="true">↗</span></span></span>
+        </a>
+        <a class="card item c-media" href="https://tn.332321.xyz/">
+          <span class="i-top"><span class="i-id"><img class="i-logo" src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAzMiAzMiI+CiAgPHJlY3Qgd2lkdGg9IjMyIiBoZWlnaHQ9IjMyIiByeD0iNyIgZmlsbD0iI2ViZTI4NCIvPgogIDxnIHRyYW5zZm9ybT0idHJhbnNsYXRlKDQgNCkiIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzBhMGMxMCIgc3Ryb2tlLXdpZHRoPSIzIiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiPjxwYXRoIGQ9Ik0xMiAyMC41YzQtNC4yIDYuNS03LjMgNi41LTEwLjVhNi41IDYuNSAwIDEgMC0xMyAwYzAgMy4yIDIuNSA2LjMgNi41IDEwLjV6Ii8+PGNpcmNsZSBjeD0iMTIiIGN5PSIxMCIgcj0iMi4zIi8+PC9nPgo8L3N2Zz4K" alt="" width="32" height="32"></span><span class="i-name">TN Assembly Map</span></span>
+          <span class="i-line">74 years of Tamil Nadu governments, ministers mapped to constituencies.</span>
+          <span class="i-foot"><span class="chip">Media</span><span class="i-right"><span class="i-num" aria-hidden="true">10</span><span class="i-arrow" aria-hidden="true">↗</span></span></span>
+        </a>
+        <a class="card item c-work" href="https://qa.332321.xyz/">
+          <span class="i-top"><span class="i-id"><img class="i-logo" src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAzMiAzMiI+CiAgPHJlY3Qgd2lkdGg9IjMyIiBoZWlnaHQ9IjMyIiByeD0iNyIgZmlsbD0iI2ViODRlMiIvPgogIDxnIHRyYW5zZm9ybT0idHJhbnNsYXRlKDQgNCkiIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzBhMGMxMCIgc3Ryb2tlLXdpZHRoPSIzIiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiPjxyZWN0IHg9IjgiIHk9IjguNSIgd2lkdGg9IjgiIGhlaWdodD0iMTEuNSIgcng9IjQiLz48cGF0aCBkPSJNOS41IDguNSA4IDUuNU0xNC41IDguNSAxNiA1LjVNNC41IDEyaDMuNU0xNiAxMmgzLjVNNC41IDE2aDMuNU0xNiAxNmgzLjUiLz48L2c+Cjwvc3ZnPgo=" alt="" width="32" height="32"></span><span class="i-name">QA Playground</span></span>
+          <span class="i-line">Fifteen pages of odd widgets to practise test automation.</span>
+          <span class="i-foot"><span class="chip">Work</span><span class="i-right"><span class="i-num" aria-hidden="true">11</span><span class="i-arrow" aria-hidden="true">↗</span></span></span>
+        </a>
+        <a class="card item c-security" href="https://tools.332321.xyz/secret-share/">
+          <span class="i-top"><span class="i-id"><img class="i-logo i-logo-sm" src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAzMiAzMiI+CiAgPHJlY3Qgd2lkdGg9IjMyIiBoZWlnaHQ9IjMyIiByeD0iNyIgZmlsbD0iIzcyMWRhZiIvPgogIDxnIHRyYW5zZm9ybT0idHJhbnNsYXRlKDQgNCkiIGZpbGw9Im5vbmUiIHN0cm9rZT0iI2ZmZmZmZiIgc3Ryb2tlLXdpZHRoPSIzIiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiPjxjaXJjbGUgY3g9IjEyIiBjeT0iMTYiIHI9IjEiIC8+IDxyZWN0IHg9IjMiIHk9IjEwIiB3aWR0aD0iMTgiIGhlaWdodD0iMTIiIHJ4PSIyIiAvPiA8cGF0aCBkPSJNNyAxMFY3YTUgNSAwIDAgMSAxMCAwdjMiIC8+PC9nPgo8L3N2Zz4K" alt="" width="30" height="30"></span><span class="i-name">Secret Share</span></span>
+          <span class="i-line">AES-GCM and PBKDF2 in the page; the key never leaves it.</span>
+          <span class="i-foot"><span class="chip">Security</span><span class="i-right"><span class="i-num" aria-hidden="true">12</span><span class="i-arrow" aria-hidden="true">↗</span></span></span>
+        </a>
+        <a class="card item c-security" href="https://tools.332321.xyz/password-generator/">
+          <span class="i-top"><span class="i-id"><img class="i-logo i-logo-sm" src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAzMiAzMiI+CiAgPHJlY3Qgd2lkdGg9IjMyIiBoZWlnaHQ9IjMyIiByeD0iNyIgZmlsbD0iI2FmMWQzNSIvPgogIDxnIHRyYW5zZm9ybT0idHJhbnNsYXRlKDQgNCkiIGZpbGw9Im5vbmUiIHN0cm9rZT0iI2ZmZmZmZiIgc3Ryb2tlLXdpZHRoPSIzIiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiPjxwYXRoIGQ9Ik0yLjU4NiAxNy40MTRBMiAyIDAgMCAwIDIgMTguODI4VjIxYTEgMSAwIDAgMCAxIDFoM2ExIDEgMCAwIDAgMS0xdi0xYTEgMSAwIDAgMSAxLTFoMWExIDEgMCAwIDAgMS0xdi0xYTEgMSAwIDAgMSAxLTFoLjE3MmEyIDIgMCAwIDAgMS40MTQtLjU4NmwuODE0LS44MTRhNi41IDYuNSAwIDEgMC00LTR6IiAvPiA8Y2lyY2xlIGN4PSIxNi41IiBjeT0iNy41IiByPSIuNSIgZmlsbD0iY3VycmVudENvbG9yIiAvPjwvZz4KPC9zdmc+Cg==" alt="" width="30" height="30"></span><span class="i-name">Password Generator</span></span>
+          <span class="i-line">Entropy and passphrases, with the crack time shown rather than estimated by feel.</span>
+          <span class="i-foot"><span class="chip">Security</span><span class="i-right"><span class="i-num" aria-hidden="true">13</span><span class="i-arrow" aria-hidden="true">↗</span></span></span>
+        </a>
+        <a class="card item c-play" href="https://tools.332321.xyz/simon-game/">
+          <span class="i-top"><span class="i-id"><img class="i-logo i-logo-sm" src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAzMiAzMiI+CiAgPHJlY3Qgd2lkdGg9IjMyIiBoZWlnaHQ9IjMyIiByeD0iNyIgZmlsbD0iI2FmMWQ1YSIvPgogIDxnIHRyYW5zZm9ybT0idHJhbnNsYXRlKDQgNCkiIGZpbGw9Im5vbmUiIHN0cm9rZT0iI2ZmZmZmZiIgc3Ryb2tlLXdpZHRoPSIzIiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiPjxsaW5lIHgxPSI2IiB4Mj0iMTAiIHkxPSIxMSIgeTI9IjExIiAvPiA8bGluZSB4MT0iOCIgeDI9IjgiIHkxPSI5IiB5Mj0iMTMiIC8+IDxsaW5lIHgxPSIxNSIgeDI9IjE1LjAxIiB5MT0iMTIiIHkyPSIxMiIgLz4gPGxpbmUgeDE9IjE4IiB4Mj0iMTguMDEiIHkxPSIxMCIgeTI9IjEwIiAvPiA8cGF0aCBkPSJNMTcuMzIgNUg2LjY4YTQgNCAwIDAgMC0zLjk3OCAzLjU5bC0uMDE3LjE1MkMyLjYwNCA5LjQxNiAyIDE0LjQ1NiAyIDE2YTMgMyAwIDAgMCAzIDNjMSAwIDEuNS0uNSAyLTFsMS40MTQtMS40MTRBMiAyIDAgMCAxIDkuODI4IDE2aDQuMzQ0YTIgMiAwIDAgMSAxLjQxNC41ODZMMTcgMThjLjUuNSAxIDEgMiAxYTMgMyAwIDAgMCAzLTNjMC0xLjU0NS0uNjA0LTYuNTg0LS42ODUtNy4yNThxLS4wMS0uMDc1LS4wMTctLjE1MUE0IDQgMCAwIDAgMTcuMzIgNSIgLz48L2c+Cjwvc3ZnPgo=" alt="" width="30" height="30"></span><span class="i-name">Simon</span></span>
+          <span class="i-line">Four pads, one growing sequence, best run kept on the device.</span>
+          <span class="i-foot"><span class="chip">Play</span><span class="i-right"><span class="i-num" aria-hidden="true">14</span><span class="i-arrow" aria-hidden="true">↗</span></span></span>
+        </a>
+        <a class="card item c-everyday" href="https://tools.332321.xyz/calculator/">
+          <span class="i-top"><span class="i-id"><img class="i-logo i-logo-sm" src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAzMiAzMiI+CiAgPHJlY3Qgd2lkdGg9IjMyIiBoZWlnaHQ9IjMyIiByeD0iNyIgZmlsbD0iIzg0YjhlYiIvPgogIDxnIHRyYW5zZm9ybT0idHJhbnNsYXRlKDQgNCkiIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzBhMGMxMCIgc3Ryb2tlLXdpZHRoPSIzIiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiPjxyZWN0IHdpZHRoPSIxNiIgaGVpZ2h0PSIyMCIgeD0iNCIgeT0iMiIgcng9IjIiIC8+IDxsaW5lIHgxPSI4IiB4Mj0iMTYiIHkxPSI2IiB5Mj0iNiIgLz4gPGxpbmUgeDE9IjE2IiB4Mj0iMTYiIHkxPSIxNCIgeTI9IjE4IiAvPiA8cGF0aCBkPSJNMTYgMTBoLjAxIiAvPiA8cGF0aCBkPSJNMTIgMTBoLjAxIiAvPiA8cGF0aCBkPSJNOCAxMGguMDEiIC8+IDxwYXRoIGQ9Ik0xMiAxNGguMDEiIC8+IDxwYXRoIGQ9Ik04IDE0aC4wMSIgLz4gPHBhdGggZD0iTTEyIDE4aC4wMSIgLz4gPHBhdGggZD0iTTggMThoLjAxIiAvPjwvZz4KPC9zdmc+Cg==" alt="" width="30" height="30"></span><span class="i-name">Calculator</span></span>
+          <span class="i-line">Quick arithmetic, nothing else.</span>
+          <span class="i-foot"><span class="chip">Everyday</span><span class="i-right"><span class="i-num" aria-hidden="true">15</span><span class="i-arrow" aria-hidden="true">↗</span></span></span>
+        </a>
+        <a class="card item c-everyday" href="https://tools.332321.xyz/reverse-planning/">
+          <span class="i-top"><span class="i-id"><img class="i-logo i-logo-sm" src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAzMiAzMiI+CiAgPHJlY3Qgd2lkdGg9IjMyIiBoZWlnaHQ9IjMyIiByeD0iNyIgZmlsbD0iIzVhMWRhZiIvPgogIDxnIHRyYW5zZm9ybT0idHJhbnNsYXRlKDQgNCkiIGZpbGw9Im5vbmUiIHN0cm9rZT0iI2ZmZmZmZiIgc3Ryb2tlLXdpZHRoPSIzIiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiPjxwYXRoIGQ9Ik05IDE0IDQgOWw1LTUiIC8+IDxwYXRoIGQ9Ik00IDloMTAuNWE1LjUgNS41IDAgMCAxIDUuNSA1LjUgNS41IDUuNSAwIDAgMS01LjUgNS41SDExIiAvPjwvZz4KPC9zdmc+Cg==" alt="" width="30" height="30"></span><span class="i-name">Reverse Plan</span></span>
+          <span class="i-line">Work backwards from a date.</span>
+          <span class="i-foot"><span class="chip">Everyday</span><span class="i-right"><span class="i-num" aria-hidden="true">16</span><span class="i-arrow" aria-hidden="true">↗</span></span></span>
+        </a>
+        <a class="card item c-everyday" href="https://tools.332321.xyz/clock/">
+          <span class="i-top"><span class="i-id"><img class="i-logo i-logo-sm" src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAzMiAzMiI+CiAgPHJlY3Qgd2lkdGg9IjMyIiBoZWlnaHQ9IjMyIiByeD0iNyIgZmlsbD0iIzg0ZWJlMiIvPgogIDxnIHRyYW5zZm9ybT0idHJhbnNsYXRlKDQgNCkiIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzBhMGMxMCIgc3Ryb2tlLXdpZHRoPSIzIiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiPjxjaXJjbGUgY3g9IjEyIiBjeT0iMTIiIHI9IjEwIiAvPiA8cGF0aCBkPSJNMTIgNnY2bDQgMiIgLz48L2c+Cjwvc3ZnPgo=" alt="" width="30" height="30"></span><span class="i-name">Clock</span></span>
+          <span class="i-line">A quiet digital clock.</span>
+          <span class="i-foot"><span class="chip">Everyday</span><span class="i-right"><span class="i-num" aria-hidden="true">17</span><span class="i-arrow" aria-hidden="true">↗</span></span></span>
+        </a>
+        <a class="card item c-everyday" href="https://tools.332321.xyz/countdown/">
+          <span class="i-top"><span class="i-id"><img class="i-logo i-logo-sm" src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAzMiAzMiI+CiAgPHJlY3Qgd2lkdGg9IjMyIiBoZWlnaHQ9IjMyIiByeD0iNyIgZmlsbD0iI2ViYWY4NCIvPgogIDxnIHRyYW5zZm9ybT0idHJhbnNsYXRlKDQgNCkiIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzBhMGMxMCIgc3Ryb2tlLXdpZHRoPSIzIiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiPjxwYXRoIGQ9Ik01IDIyaDE0IiAvPiA8cGF0aCBkPSJNNSAyaDE0IiAvPiA8cGF0aCBkPSJNMTcgMjJ2LTQuMTcyYTIgMiAwIDAgMC0uNTg2LTEuNDE0TDEyIDEybC00LjQxNCA0LjQxNEEyIDIgMCAwIDAgNyAxNy44MjhWMjIiIC8+IDxwYXRoIGQ9Ik03IDJ2NC4xNzJhMiAyIDAgMCAwIC41ODYgMS40MTRMMTIgMTJsNC40MTQtNC40MTRBMiAyIDAgMCAwIDE3IDYuMTcyVjIiIC8+PC9nPgo8L3N2Zz4K" alt="" width="30" height="30"></span><span class="i-name">Countdown</span></span>
+          <span class="i-line">A countdown to one moment.</span>
+          <span class="i-foot"><span class="chip">Everyday</span><span class="i-right"><span class="i-num" aria-hidden="true">18</span><span class="i-arrow" aria-hidden="true">↗</span></span></span>
+        </a>
+        <a class="card item c-developer" href="https://tools.332321.xyz/timestamp/">
+          <span class="i-top"><span class="i-id"><img class="i-logo i-logo-sm" src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAzMiAzMiI+CiAgPHJlY3Qgd2lkdGg9IjMyIiBoZWlnaHQ9IjMyIiByeD0iNyIgZmlsbD0iIzhiMWRhZiIvPgogIDxnIHRyYW5zZm9ybT0idHJhbnNsYXRlKDQgNCkiIGZpbGw9Im5vbmUiIHN0cm9rZT0iI2ZmZmZmZiIgc3Ryb2tlLXdpZHRoPSIzIiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiPjxwYXRoIGQ9Ik0xMiA2djZsMi40MjIgMS4yMTEiIC8+IDxwYXRoIGQ9Im0xOCAyMS0zLTMiIC8+IDxwYXRoIGQ9Im0yMSAxOC0zIDN2LTYiIC8+IDxwYXRoIGQ9Ik0yMS44MyAxMy44NDlhMTAgMTAgMCAxIDAtOC41NjUgOC4wNzMiIC8+PC9nPgo8L3N2Zz4K" alt="" width="30" height="30"></span><span class="i-name">Timestamp</span></span>
+          <span class="i-line">Compact, ISO, or a pattern you type.</span>
+          <span class="i-foot"><span class="chip">Developer</span><span class="i-right"><span class="i-num" aria-hidden="true">19</span><span class="i-arrow" aria-hidden="true">↗</span></span></span>
+        </a>
+        <a class="card item c-everyday" href="https://tools.332321.xyz/today-date/">
+          <span class="i-top"><span class="i-id"><img class="i-logo i-logo-sm" src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAzMiAzMiI+CiAgPHJlY3Qgd2lkdGg9IjMyIiBoZWlnaHQ9IjMyIiByeD0iNyIgZmlsbD0iIzg0ZWJhZiIvPgogIDxnIHRyYW5zZm9ybT0idHJhbnNsYXRlKDQgNCkiIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzBhMGMxMCIgc3Ryb2tlLXdpZHRoPSIzIiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiPjxwYXRoIGQ9Ik04IDJ2MyIgLz4gPHBhdGggZD0iTTE2IDJ2MyIgLz4gPHJlY3QgeD0iMyIgeT0iMyIgd2lkdGg9IjE4IiBoZWlnaHQ9IjE4IiByeD0iMiIgLz4gPHBhdGggZD0iTTMgOWgxOCIgLz4gPHBhdGggZD0iTTggMTNoLjAxIiAvPiA8cGF0aCBkPSJNMTIgMTNoLjAxIiAvPiA8cGF0aCBkPSJNMTYgMTNoLjAxIiAvPiA8cGF0aCBkPSJNOCAxN2guMDEiIC8+IDxwYXRoIGQ9Ik0xMiAxN2guMDEiIC8+IDxwYXRoIGQ9Ik0xNiAxN2guMDEiIC8+PC9nPgo8L3N2Zz4K" alt="" width="30" height="30"></span><span class="i-name">Today's Date</span></span>
+          <span class="i-line">English and Tamil calendar.</span>
+          <span class="i-foot"><span class="chip">Everyday</span><span class="i-right"><span class="i-num" aria-hidden="true">20</span><span class="i-arrow" aria-hidden="true">↗</span></span></span>
+        </a>
+        <a class="card item c-everyday" href="https://tools.332321.xyz/decision-helper/">
+          <span class="i-top"><span class="i-id"><img class="i-logo i-logo-sm" src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAzMiAzMiI+CiAgPHJlY3Qgd2lkdGg9IjMyIiBoZWlnaHQ9IjMyIiByeD0iNyIgZmlsbD0iI2ViZDE4NCIvPgogIDxnIHRyYW5zZm9ybT0idHJhbnNsYXRlKDQgNCkiIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzBhMGMxMCIgc3Ryb2tlLXdpZHRoPSIzIiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiPjxwYXRoIGQ9Ik0xMiAzdjE4IiAvPiA8cGF0aCBkPSJtMTkgOCAzIDhhNSA1IDAgMCAxLTYgMHpWNyIgLz4gPHBhdGggZD0iTTMgN2gxYTE3IDE3IDAgMCAwIDgtMiAxNyAxNyAwIDAgMCA4IDJoMSIgLz4gPHBhdGggZD0ibTUgOCAzIDhhNSA1IDAgMCAxLTYgMHpWNyIgLz4gPHBhdGggZD0iTTcgMjFoMTAiIC8+PC9nPgo8L3N2Zz4K" alt="" width="30" height="30"></span><span class="i-name">Don’t Get Stuck</span></span>
+          <span class="i-line">Weigh a stalled decision.</span>
+          <span class="i-foot"><span class="chip">Everyday</span><span class="i-right"><span class="i-num" aria-hidden="true">21</span><span class="i-arrow" aria-hidden="true">↗</span></span></span>
+        </a>
+        <a class="card item c-everyday" href="https://tools.332321.xyz/random-number/">
+          <span class="i-top"><span class="i-id"><img class="i-logo i-logo-sm" src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAzMiAzMiI+CiAgPHJlY3Qgd2lkdGg9IjMyIiBoZWlnaHQ9IjMyIiByeD0iNyIgZmlsbD0iI2FmMWQ3ZSIvPgogIDxnIHRyYW5zZm9ybT0idHJhbnNsYXRlKDQgNCkiIGZpbGw9Im5vbmUiIHN0cm9rZT0iI2ZmZmZmZiIgc3Ryb2tlLXdpZHRoPSIzIiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiPjxyZWN0IHdpZHRoPSIxMiIgaGVpZ2h0PSIxMiIgeD0iMiIgeT0iMTAiIHJ4PSIyIiByeT0iMiIgLz4gPHBhdGggZD0ibTE3LjkyIDE0IDMuNS0zLjVhMi4yNCAyLjI0IDAgMCAwIDAtM2wtNS00LjkyYTIuMjQgMi4yNCAwIDAgMC0zIDBMMTAgNiIgLz4gPHBhdGggZD0iTTYgMThoLjAxIiAvPiA8cGF0aCBkPSJNMTAgMTRoLjAxIiAvPiA8cGF0aCBkPSJNMTUgNmguMDEiIC8+IDxwYXRoIGQ9Ik0xOCA5aC4wMSIgLz48L2c+Cjwvc3ZnPgo=" alt="" width="30" height="30"></span><span class="i-name">Random Number</span></span>
+          <span class="i-line">One number, and dice, honestly.</span>
+          <span class="i-foot"><span class="chip">Everyday</span><span class="i-right"><span class="i-num" aria-hidden="true">22</span><span class="i-arrow" aria-hidden="true">↗</span></span></span>
+        </a>
+        <a class="card item c-everyday" href="https://tools.332321.xyz/qr-generator/">
+          <span class="i-top"><span class="i-id"><img class="i-logo i-logo-sm" src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAzMiAzMiI+CiAgPHJlY3Qgd2lkdGg9IjMyIiBoZWlnaHQ9IjMyIiByeD0iNyIgZmlsbD0iIzg0ZDFlYiIvPgogIDxnIHRyYW5zZm9ybT0idHJhbnNsYXRlKDQgNCkiIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzBhMGMxMCIgc3Ryb2tlLXdpZHRoPSIzIiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiPjxyZWN0IHdpZHRoPSI1IiBoZWlnaHQ9IjUiIHg9IjMiIHk9IjMiIHJ4PSIxIiAvPiA8cmVjdCB3aWR0aD0iNSIgaGVpZ2h0PSI1IiB4PSIxNiIgeT0iMyIgcng9IjEiIC8+IDxyZWN0IHdpZHRoPSI1IiBoZWlnaHQ9IjUiIHg9IjMiIHk9IjE2IiByeD0iMSIgLz4gPHBhdGggZD0iTTIxIDE2aC0zYTIgMiAwIDAgMC0yIDJ2MyIgLz4gPHBhdGggZD0iTTIxIDIxdi4wMSIgLz4gPHBhdGggZD0iTTEyIDd2M2EyIDIgMCAwIDEtMiAySDciIC8+IDxwYXRoIGQ9Ik0zIDEyaC4wMSIgLz4gPHBhdGggZD0iTTEyIDNoLjAxIiAvPiA8cGF0aCBkPSJNMTIgMTZ2LjAxIiAvPiA8cGF0aCBkPSJNMTYgMTJoMSIgLz4gPHBhdGggZD0iTTIxIDEydi4wMSIgLz4gPHBhdGggZD0iTTEyIDIxdi0xIiAvPjwvZz4KPC9zdmc+Cg==" alt="" width="30" height="30"></span><span class="i-name">QR Code</span></span>
+          <span class="i-line">Links, text and contact cards, offline.</span>
+          <span class="i-foot"><span class="chip">Everyday</span><span class="i-right"><span class="i-num" aria-hidden="true">23</span><span class="i-arrow" aria-hidden="true">↗</span></span></span>
+        </a>
+        <a class="card item c-everyday" href="https://tools.332321.xyz/splitter-local/">
+          <span class="i-top"><span class="i-id"><img class="i-logo i-logo-sm" src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAzMiAzMiI+CiAgPHJlY3Qgd2lkdGg9IjMyIiBoZWlnaHQ9IjMyIiByeD0iNyIgZmlsbD0iI2E2ZWI4NCIvPgogIDxnIHRyYW5zZm9ybT0idHJhbnNsYXRlKDQgNCkiIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzBhMGMxMCIgc3Ryb2tlLXdpZHRoPSIzIiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiPjxwYXRoIGQ9Ik0xMiAxN1Y3IiAvPiA8cGF0aCBkPSJNMTYgOGgtNmEyIDIgMCAwIDAgMCA0aDRhMiAyIDAgMCAxIDAgNEg4IiAvPiA8cGF0aCBkPSJNNCAzYTEgMSAwIDAgMSAxLTEgMS4zIDEuMyAwIDAgMSAuNy4ybC45MzMuNmExLjMgMS4zIDAgMCAwIDEuNCAwbC45MzQtLjZhMS4zIDEuMyAwIDAgMSAxLjQgMGwuOTMzLjZhMS4zIDEuMyAwIDAgMCAxLjQgMGwuOTMzLS42YTEuMyAxLjMgMCAwIDEgMS40IDBsLjkzNC42YTEuMyAxLjMgMCAwIDAgMS40IDBsLjkzMy0uNkExLjMgMS4zIDAgMCAxIDE5IDJhMSAxIDAgMCAxIDEgMXYxOGExIDEgMCAwIDEtMSAxIDEuMyAxLjMgMCAwIDEtLjctLjJsLS45MzMtLjZhMS4zIDEuMyAwIDAgMC0xLjQgMGwtLjkzNC42YTEuMyAxLjMgMCAwIDEtMS40IDBsLS45MzMtLjZhMS4zIDEuMyAwIDAgMC0xLjQgMGwtLjkzMy42YTEuMyAxLjMgMCAwIDEtMS40IDBsLS45MzQtLjZhMS4zIDEuMyAwIDAgMC0xLjQgMGwtLjkzMy42YTEuMyAxLjMgMCAwIDEtLjcuMiAxIDEgMCAwIDEtMS0xeiIgLz48L2c+Cjwvc3ZnPgo=" alt="" width="30" height="30"></span><span class="i-name">Splitter Local</span></span>
+          <span class="i-line">Split a bill with no account and no server.</span>
+          <span class="i-foot"><span class="chip">Everyday</span><span class="i-right"><span class="i-num" aria-hidden="true">24</span><span class="i-arrow" aria-hidden="true">↗</span></span></span>
+        </a>
+        <a class="card item c-everyday" href="https://tools.332321.xyz/daily-planner/">
+          <span class="i-top"><span class="i-id"><img class="i-logo i-logo-sm" src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAzMiAzMiI+CiAgPHJlY3Qgd2lkdGg9IjMyIiBoZWlnaHQ9IjMyIiByeD0iNyIgZmlsbD0iIzFkMzVhZiIvPgogIDxnIHRyYW5zZm9ybT0idHJhbnNsYXRlKDQgNCkiIGZpbGw9Im5vbmUiIHN0cm9rZT0iI2ZmZmZmZiIgc3Ryb2tlLXdpZHRoPSIzIiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiPjxwYXRoIGQ9Ik0xMyA1aDgiIC8+IDxwYXRoIGQ9Ik0xMyAxMmg4IiAvPiA8cGF0aCBkPSJNMTMgMTloOCIgLz4gPHBhdGggZD0ibTMgMTcgMiAyIDQtNCIgLz4gPHBhdGggZD0ibTMgNyAyIDIgNC00IiAvPjwvZz4KPC9zdmc+Cg==" alt="" width="30" height="30"></span><span class="i-name">Daily Planner</span></span>
+          <span class="i-line">A local task table, kept in your browser.</span>
+          <span class="i-foot"><span class="chip">Everyday</span><span class="i-right"><span class="i-num" aria-hidden="true">25</span><span class="i-arrow" aria-hidden="true">↗</span></span></span>
+        </a>
+        <a class="card item c-everyday" href="https://tools.332321.xyz/stock-portfolio-split/">
+          <span class="i-top"><span class="i-id"><img class="i-logo i-logo-sm" src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAzMiAzMiI+CiAgPHJlY3Qgd2lkdGg9IjMyIiBoZWlnaHQ9IjMyIiByeD0iNyIgZmlsbD0iI2ViOWU4NCIvPgogIDxnIHRyYW5zZm9ybT0idHJhbnNsYXRlKDQgNCkiIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzBhMGMxMCIgc3Ryb2tlLXdpZHRoPSIzIiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiPjxwYXRoIGQ9Ik0yMSAxMmMuNTUyIDAgMS4wMDUtLjQ0OS45NS0uOTk4YTEwIDEwIDAgMCAwLTguOTUzLTguOTUxYy0uNTUtLjA1NS0uOTk4LjM5OC0uOTk4Ljk1djhhMSAxIDAgMCAwIDEgMXoiIC8+IDxwYXRoIGQ9Ik0yMS4yMSAxNS44OUExMCAxMCAwIDEgMSA4IDIuODMiIC8+PC9nPgo8L3N2Zz4K" alt="" width="30" height="30"></span><span class="i-name">Stock Portfolio Split</span></span>
+          <span class="i-line">Holdings and allocation, split visually.</span>
+          <span class="i-foot"><span class="chip">Everyday</span><span class="i-right"><span class="i-num" aria-hidden="true">26</span><span class="i-arrow" aria-hidden="true">↗</span></span></span>
+        </a>
+        <a class="card item c-everyday" href="https://tools.332321.xyz/teach-me/">
+          <span class="i-top"><span class="i-id"><img class="i-logo i-logo-sm" src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAzMiAzMiI+CiAgPHJlY3Qgd2lkdGg9IjMyIiBoZWlnaHQ9IjMyIiByeD0iNyIgZmlsbD0iI2QxZWI4NCIvPgogIDxnIHRyYW5zZm9ybT0idHJhbnNsYXRlKDQgNCkiIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzBhMGMxMCIgc3Ryb2tlLXdpZHRoPSIzIiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiPjxwYXRoIGQ9Ik0yMS40MiAxMC45MjJhMSAxIDAgMCAwLS4wMTktMS44MzhMMTIuODMgNS4xOGEyIDIgMCAwIDAtMS42NiAwTDIuNiA5LjA4YTEgMSAwIDAgMCAwIDEuODMybDguNTcgMy45MDhhMiAyIDAgMCAwIDEuNjYgMHoiIC8+IDxwYXRoIGQ9Ik0yMiAxMHY2IiAvPiA8cGF0aCBkPSJNNiAxMi41VjE2YTYgMyAwIDAgMCAxMiAwdi0zLjUiIC8+PC9nPgo8L3N2Zz4K" alt="" width="30" height="30"></span><span class="i-name">Teach Me</span></span>
+          <span class="i-line">Ask a free AI chat to teach you something new.</span>
+          <span class="i-foot"><span class="chip">Everyday</span><span class="i-right"><span class="i-num" aria-hidden="true">27</span><span class="i-arrow" aria-hidden="true">↗</span></span></span>
+        </a>
+        <a class="card item item-wide c-play" href="https://tools.332321.xyz/pulli/">
+          <span class="i-top"><span class="i-id"><img class="i-logo i-logo-sm" src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAzMiAzMiI+CiAgPHJlY3Qgd2lkdGg9IjMyIiBoZWlnaHQ9IjMyIiByeD0iNyIgZmlsbD0iI2ViYmI4NCIvPgogIDxnIHRyYW5zZm9ybT0idHJhbnNsYXRlKDQgNCkiIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzBhMGMxMCIgc3Ryb2tlLXdpZHRoPSIzIiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiPjxjaXJjbGUgY3g9IjEyIiBjeT0iMTIiIHI9IjEuNSIgZmlsbD0iY3VycmVudENvbG9yIiBzdHJva2U9Im5vbmUiIC8+PHBhdGggZD0iTTE2LjkgNy4xYzIuMyAyLjMgMi40IDYuNC4yIDguOC0yLjMgMi40LTYuMiAyLjQtOC41LjEtMi40LTIuMy0yLjQtNi4yLS4xLTguNSAxLjUtMS41IDMuNi0yLjEgNS42LTEuNyIgLz48L2c+Cjwvc3ZnPgo=" alt="" width="30" height="30"></span><span class="i-name">Pulli</span></span>
+          <span class="i-line">Loop a line around dots; the sheet fills.</span>
+          <span class="i-foot"><span class="chip">Play</span><span class="i-right"><span class="i-num" aria-hidden="true">28</span><span class="i-arrow" aria-hidden="true">↗</span></span></span>
+        </a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-card card">
+      <div class="f-top">
+        <div class="f-brand">
+          <p class="f-word"><img class="brand-mark" src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI1MTIiIGhlaWdodD0iNTEyIiB2aWV3Qm94PSIwIDAgNTEyIDUxMiIgcm9sZT0iaW1nIiBhcmlhLWxhYmVsPSJBcmF2aW50aCI+CiAgPHJlY3QgeD0iMCIgeT0iMCIgd2lkdGg9IjUxMiIgaGVpZ2h0PSI1MTIiIHJ4PSIxMTIiIGZpbGw9IiMxMjE2MjAiLz4KICA8cmVjdCB4PSIwIiB5PSIwIiB3aWR0aD0iNTEyIiBoZWlnaHQ9IjUxMiIgcng9IjExMiIgZmlsbD0iIzU4YTZmZiIgb3BhY2l0eT0iMC4xNSIvPgogIDxyZWN0IHg9IjEzIiB5PSIxMyIgd2lkdGg9IjQ4NiIgaGVpZ2h0PSI0ODYiIHJ4PSI5OSIgZmlsbD0iIzEyMTYyMCIvPgogIDxjbGlwUGF0aCBpZD0ic3AiPjxyZWN0IHg9IjAiIHk9IjAiIHdpZHRoPSIyNTYiIGhlaWdodD0iNTEyIi8+PC9jbGlwUGF0aD4KICA8ZyBmaWxsPSIjOGQ1ZmQzIj48cGF0aCBkPSJNIDI1NiA3NiBMIDQwNiA0MzYgTCAzNDUuMzMgNDM2IEwgMjU2IDIyMS42IEwgMTY2LjY3IDQzNiBMIDEwNiA0MzYgWiIvPjxwYXRoIGQ9Ik0gMjIyLjUgMjc4IEwgMjg5LjUgMjc4IEwgMjg5LjUgMzM4IEwgMjIyLjUgMzM4IFoiLz48L2c+CiAgPGcgZmlsbD0iIzU4YTZmZiIgY2xpcC1wYXRoPSJ1cmwoI3NwKSI+PHBhdGggZD0iTSAyNTYgNzYgTCA0MDYgNDM2IEwgMzQ1LjMzIDQzNiBMIDI1NiAyMjEuNiBMIDE2Ni42NyA0MzYgTCAxMDYgNDM2IFoiLz48cGF0aCBkPSJNIDIyMi41IDI3OCBMIDI4OS41IDI3OCBMIDI4OS41IDMzOCBMIDIyMi41IDMzOCBaIi8+PC9nPgo8L3N2Zz4K" alt="" width="23" height="23">Aravinth Earth</p>
+          <p class="f-tag">Builder of tools, games &amp; privacy-first software.</p>
+        </div>
+        <ul class="f-links" aria-label="Elsewhere">
+          <li><a href="https://github.com/Aravinth-Earth">GitHub <span class="arrow" aria-hidden="true">↗</span></a></li>
+          <li><a href="https://linkedin.com/in/aravinth-shanmugam">LinkedIn <span class="arrow" aria-hidden="true">↗</span></a></li>
+          <li><a href="https://x.com/aravinth_earth">X <span class="arrow" aria-hidden="true">↗</span></a></li>
+          <li><a href="mailto:aravinth@332321.xyz">Email <span class="arrow" aria-hidden="true">→</span></a></li>
+        </ul>
+      </div>
+      <div class="f-bottom">
+        <p class="f-fine">No cookies · No cross-site tracking · No third-party fonts · Anonymous usage counts, first-party only</p>
+        <button class="privacy-btn" id="privacy-open" type="button" aria-haspopup="dialog">About &amp; Privacy <span class="arrow" aria-hidden="true">↗</span></button>
+      </div>
+    </div>
+  </footer>
+</div>
+
+<dialog id="privacy-dialog" aria-labelledby="privacy-title">
+  <div class="dialog-inner">
+    <div class="dialog-head">
+      <h2 id="privacy-title">About &amp; Privacy</h2>
+      <button class="dialog-close" type="button" aria-label="Close">×</button>
+    </div>
+    <div class="dialog-body">
+      <h3>What this page does with your data</h3>
+      <p>The home page: one Android app, eleven products and a collection of browser tools.</p>
+
+      <h3>Stored on your device</h3>
+      <p><strong>Your theme choice</strong> — The name of the theme you picked, in localStorage (key "site-theme").</p>
+      <p><strong>Your language choice</strong> — English or தமிழ், in localStorage (key "site-lang").</p>
+
+      <h3>Sent off your device</h3>
+      <p>Anonymous usage counts only — sent to this site's own counter; nothing goes to third parties.</p>
+
+      <h3>Third-party resources</h3>
+      <p>None. This page loads no third-party resources.</p>
+
+      <p class="note">Theme and language choices stay in this browser and follow you here. Clearing your browser's site data resets both to your system preference.</p>
+
+      <h3>Source &amp; Issues</h3>
+      <p><a href="https://github.com/Aravinth-Earth/Aravinth-Earth">Source</a> · <a href="https://github.com/Aravinth-Earth/Aravinth-Earth/issues/new">Report an issue</a></p>
+      <p>Contact: <a href="mailto:aravinth@332321.xyz">aravinth@332321.xyz</a></p>
+    </div>
+  </div>
+</dialog>
 
 <script>
-            /* site-theme:applies-before-paint */
-            (function () {
-                try {
-                    var THEMES = [
-                        'current', 'light', 'amber', 'teal', 'charcoal',
-                        'greenish', 'colorful', 'sunset', 'nord', 'cyberpunk'
-                    ];
-                    var saved = localStorage.getItem('site-theme');
-                    // Validate before applying. An unknown value would fall
-                    // through to the default tokens -- an unpainted page --
-                    // and, because the switcher only reads valid keys, it
-                    // would never be repaired. The switcher writes the
-                    // resolved value back, so an invalid one self-heals.
-                    if (saved && THEMES.indexOf(saved) !== -1) {
-                        document.documentElement.setAttribute('data-theme', saved);
-                    } else if (
-                        window.matchMedia &&
-                        window.matchMedia('(prefers-color-scheme: light)').matches
-                    ) {
-                        document.documentElement.setAttribute('data-theme', 'light');
-                    } else {
-                        document.documentElement.setAttribute('data-theme', 'current');
-                    }
-                } catch (e) {
-                    /* storage unavailable -- the default theme is fine */
-                }
-            })();
-        </script>
-</head>
-<body class="home">
-    <a class="skip" href="#main">Skip to content</a>
+  (function () {
+    var root = document.documentElement;
+    var toggle = document.getElementById("theme-toggle");
 
-    <header class="top">
-        <div class="wrap">
-            <a class="brand" href="#top">Aravinth <span>Earth</span></a>
-            <nav aria-label="Primary">
-                <a href="#top">Work</a>
-                <a href="#tools">Tools</a>
-                <button
-                    class="theme-toggle"
-                    type="button"
-                    id="theme"
-                    aria-label="Switch to the paper theme"
-                >
-                    <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path></svg>
-                    <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3 7 7 0 0 0 21 12.8Z"></path></svg>
-                </button>
-            </nav>
-        </div>
-    </header>
+    function themeLabel() {
+      var ta = document.documentElement.getAttribute("lang") === "ta";
+      toggle.setAttribute("aria-label", root.getAttribute("data-theme") === "light"
+        ? (ta ? "இருண்ட தோற்றத்திற்கு மாறு" : "Switch to the dark theme")
+        : (ta ? "வெளிர் தோற்றத்திற்கு மாறு" : "Switch to the light theme"));
+    }
+    themeLabel();
 
-    <main id="main">
-        <div class="wrap">
-        <section class="work" id="top" aria-labelledby="work-h">
-            <h2 id="work-h">What I have made</h2>
-                <a class="lead" href="https://payanam.332321.xyz/">
-                    <span class="nm"><i class="d" style="background: var(--c-app)"></i>Payanam</span>
-                    <span class="ln">Tasks, habits and journaling, encrypted on the phone.</span>
-                </a>
-                <a class="lead" href="https://bookmarks.332321.xyz/">
-                    <span class="nm"><i class="d" style="background: var(--c-privacy)"></i>Bookmarks</span>
-                    <span class="ln">A vault sealed in your browser.</span>
-                </a>
-                <a class="lead" href="https://news.332321.xyz/">
-                    <span class="nm"><i class="d" style="background: var(--c-media)"></i>News</span>
-                    <span class="ln">Tamil news streams, live.</span>
-                </a>
-            <div class="second">
-                    <a href="https://expense-splitter.332321.xyz/">
-                        <span class="nm"><i class="d" style="background: var(--c-privacy)"></i>Splitter</span>
-                        <span class="ln">Shared expenses, sealed in the browser.</span>
-                    </a>
-                    <a href="https://estimate.332321.xyz/">
-                        <span class="nm"><i class="d" style="background: var(--c-work)"></i>Estimation</span>
-                        <span class="ln">Planning poker for dev and QA.</span>
-                    </a>
-            </div>
-            <ul class="rest">
-                    <li><a href="https://neithal.332321.xyz/"><i class="d" style="background: var(--c-play)"></i>Low Tide</a></li>
-                    <li><a href="https://calm.332321.xyz/"><i class="d" style="background: var(--c-play)"></i>Sweep</a></li>
-                    <li><a href="https://math.332321.xyz/"><i class="d" style="background: var(--c-play)"></i>Math</a></li>
-                    <li><a href="https://life.332321.xyz/"><i class="d" style="background: var(--c-play)"></i>Life on Earth</a></li>
-                    <li><a href="https://tn.332321.xyz/"><i class="d" style="background: var(--c-media)"></i>TN Assembly Map</a></li>
-                    <li><a href="https://qa.332321.xyz/"><i class="d" style="background: var(--c-practice)"></i>QA Playground</a></li>
-            </ul>
-        </section>
+    toggle.addEventListener("click", function () {
+      var next = root.getAttribute("data-theme") === "light" ? "current" : "light";
+      root.setAttribute("data-theme", next);
+      try { localStorage.setItem("site-theme", next); } catch (e) {}
+      themeLabel();
+    });
 
-        <section class="tools" id="tools" aria-labelledby="tools-h">
-            <h2 id="tools-h">17 utilities &middot; three to start with</h2>
-            <ul>
-                    <li>
-                        <a href="https://tools.332321.xyz/secret-share/">Secret Share</a>
-                        <span>AES-GCM and PBKDF2 in the page; the key never leaves it.</span>
-                    </li>
-                    <li>
-                        <a href="https://tools.332321.xyz/password-generator/">Password Generator</a>
-                        <span>Entropy and passphrases, with the crack time shown rather than estimated by feel.</span>
-                    </li>
-                    <li>
-                        <a href="https://tools.332321.xyz/simon-game/">Simon</a>
-                        <span>Four pads, one growing sequence, best run kept on the device.</span>
-                    </li>
-                    <li>
-                        <a href="https://tools.332321.xyz/pulli/">Pulli</a>
-                        <span>A quiet dot sheet: loop a dot, close it, keep it.</span>
-                    </li>
-            </ul>
-            <a class="all" href="https://tools.332321.xyz/">All seventeen &nearr;</a>
-        </section>
-        <section class="intro" aria-labelledby="intro-h">
-            <h1 id="intro-h">I ask why until the question itself is suspect.</h1>
-            <dl class="lines">
-                <div>
-                    <dt>What I do</dt>
-                    <dd>I build the tools I need, then share them for anyone who needs the same.</dd>
-                </div>
-                <div>
-                    <dt>How I work</dt>
-                    <dd>Idea, then intent, then whatever stack gets there.</dd>
-                </div>
-                <div>
-                    <dt>What I want</dt>
-                    <dd>A person who can sustain themselves: private tools, their own data, room to grow on their own terms.</dd>
-                </div>
-            </dl>
-        </section>
-        </div>
-    </main>
+    var dialog = document.getElementById("privacy-dialog");
+    var openBtn = document.getElementById("privacy-open");
+    var closeBtn = dialog.querySelector(".dialog-close");
+    var returnFocus = null;
 
-    <footer>
-        <div class="wrap">
-            <div>
-                <p class="wordmark">Aravinth <span>Earth</span></p>
-                <p class="fine">Builder of tools, games &amp; privacy-first software.</p>
-                <p class="fine">No cookies &middot; No cross-site tracking &middot; No third-party fonts &middot; Anonymous usage counts, collected on this site</p>
-            </div>
-            <nav aria-label="Footer">
-                <a href="https://github.com/Aravinth-Earth" target="_blank" rel="noopener">GitHub</a>
-                <a href="https://linkedin.com/in/aravinth-shanmugam" target="_blank" rel="noopener">LinkedIn</a>
-                <a href="https://x.com/aravinth_earth" target="_blank" rel="noopener">X</a>
-                <a href="mailto:aravinth@332321.xyz">Email</a>
-                <button type="button" class="footer-about-link about-btn" aria-haspopup="dialog">About &amp; Privacy</button>
-            </nav>
-        </div>
-    </footer>
+    function closeDialog() {
+      if (!dialog.hasAttribute("open")) return;
+      if (typeof dialog.close === "function") {
+        dialog.close();
+      } else {
+        dialog.removeAttribute("open");
+        root.classList.remove("dialog-open");
+        if (returnFocus) returnFocus.focus();
+      }
+    }
 
-    <script src="/js/privacy-manifest.js" defer></script>
-    <script src="/js/about-privacy.js" defer></script>
-    <script src="/js/pwa.js" defer></script>
-    <script>
-        (function () {
-            var root = document.documentElement;
-            var btn = document.getElementById('theme');
+    openBtn.addEventListener("click", function () {
+      returnFocus = openBtn;
+      if (typeof dialog.showModal === "function") {
+        dialog.showModal();
+      } else {
+        dialog.setAttribute("open", "");
+      }
+      root.classList.add("dialog-open");
+      closeBtn.focus();
+    });
 
-            function applyLabel() {
-                btn.setAttribute(
-                    'aria-label',
-                    root.getAttribute('data-theme') === 'light'
-                        ? 'Switch to the ink theme'
-                        : 'Switch to the paper theme',
-                );
-            }
-            applyLabel();
+    closeBtn.addEventListener("click", closeDialog);
 
-            btn.addEventListener('click', function () {
-                var next =
-                    root.getAttribute('data-theme') === 'light'
-                        ? 'current'
-                        : 'light';
-                root.setAttribute('data-theme', next);
-                try {
-                    localStorage.setItem('site-theme', next);
-                } catch (e) {
-                    /* storage unavailable -- the choice lasts this page */
-                }
-                applyLabel();
-            });
-        })();
+    dialog.addEventListener("click", function (event) {
+      if (event.target === dialog) closeDialog();
+    });
 
-        if ('serviceWorker' in navigator) {
-            navigator.serviceWorker.register('/sw.js').catch(function (error) {
-                console.log('ServiceWorker registration failed:', error);
-            });
-        }
-    </script>
-    <!-- Schema.org -->
-    <script type="application/ld+json">
-        {
-            "@context": "https://schema.org",
-            "@type": "Person",
-            "name": "Aravinth Earth",
-            "url": "https://www.332321.xyz/",
-            "sameAs": [
-                "https://github.com/Aravinth-Earth",
-                "https://linkedin.com/in/aravinth-shanmugam",
-                "https://x.com/aravinth_earth"
-            ],
-            "jobTitle": "Builder"
-        }
-    </script>
-    <script src="/e.js" defer></script>
-    <script src="/js/theme-switcher.js" defer></script>
-        <!-- Theme picker. The theme itself is a site-wide preference; see js/theme-switcher.js. -->
-        <div class="theme-switcher" id="theme-switcher">
-            <div class="theme-gear" role="button" aria-label="Change theme" aria-expanded="false" tabindex="0">⚙</div>
-            <div class="theme-dropdown" role="menu"></div>
-        </div>
+    dialog.addEventListener("keydown", function (event) {
+      if (event.key !== "Tab") return;
+      var list = dialog.querySelectorAll('a[href], button:not([disabled]), [tabindex]:not([tabindex="-1"])');
+      var focusables = Array.prototype.filter.call(list, function (el) { return el.getClientRects().length > 0; });
+      if (!focusables.length) return;
+      var first = focusables[0], last = focusables[focusables.length - 1];
+      var active = document.activeElement;
+      if (!dialog.contains(active)) { event.preventDefault(); first.focus(); return; }
+      if (event.shiftKey && active === first) { event.preventDefault(); last.focus(); }
+      else if (!event.shiftKey && active === last) { event.preventDefault(); first.focus(); }
+    });
+
+    dialog.addEventListener("close", function () {
+      root.classList.remove("dialog-open");
+      if (returnFocus) returnFocus.focus();
+    });
+  })();
+</script>
+
+<script>
+(function () {
+  var TA = {"Skip to content": "உள்ளடக்கத்திற்குச் செல்", "Index": "பட்டியல்", "Primary": "முதன்மை வழிசெலுத்தல்", "Switch to the light theme": "வெளிர் தோற்றத்திற்கு மாறு", "Switch to the dark theme": "இருண்ட தோற்றத்திற்கு மாறு", "I ask why until the question itself is": "கேள்வியே சந்தேகமாகும் வரை", "suspect.": "ஏன் என்று கேட்கிறேன்.", "What I do": "நான் செய்வது", "How I work": "நான் செயல்படும் விதம்", "What I want": "நான் விரும்புவது", "The index": "பட்டியல்", "28 things": "28 விஷயங்கள்", "App": "செயலி", "Privacy": "தனியுரிமை", "Media": "ஊடகம்", "Work": "பணி", "Calm": "அமைதி", "Play": "விளையாட்டு", "Everyday": "அன்றாடம்", "Security": "பாதுகாப்பு", "Developer": "டெவலப்பர்", "Tasks, habits and journaling, encrypted on the phone.": "பணிகள், பழக்கங்கள், நாட்குறிப்பு — மொபைலிலேயே மறையாக்கப்பட்டவை.", "A vault sealed in your browser.": "உங்கள் உலாவியிலேயே பூட்டப்பட்ட ஒரு பெட்டகம்.", "Tamil news streams, live.": "தமிழ் செய்தி நேரலைகள்.", "Shared expenses, sealed in the browser.": "பகிரப்பட்ட செலவுகள், உலாவியிலேயே பூட்டப்பட்டவை.", "Planning poker for dev and QA.": "டெவலப்பருக்கும் QA-க்கும் பிளானிங் போக்கர்.", "A quiet place for loud days.": "சத்தமான நாட்களுக்கு ஒரு அமைதியான இடம்.", "A calm attention game — find the target on the grid.": "அமைதியான கவன விளையாட்டு — கட்டத்தில் இலக்கைக் கண்டுபிடி.", "Practice arithmetic at your own pace.": "உங்கள் வேகத்தில் கணக்கைப் பயிற்சி செய்.", "An interactive art piece: drifting shapes, quotes, forest sound.": "ஊடாடும் கலைப்படைப்பு: மிதக்கும் வடிவங்கள், மேற்கோள்கள், காட்டின் ஒலி.", "74 years of Tamil Nadu governments, ministers mapped to constituencies.": "74 ஆண்டுகால தமிழ்நாடு அரசுகள்; அமைச்சர்கள் தொகுதிகளுடன் வரைபடமாக.", "Fifteen pages of odd widgets to practise test automation.": "சோதனை ஆட்டோமேஷன் பயிற்சிக்கு 15 விசித்திர விட்ஜெட் பக்கங்கள்.", "AES-GCM and PBKDF2 in the page; the key never leaves it.": "AES-GCM, PBKDF2 பக்கத்திற்குள்ளேயே; விசை அதை விட்டு வெளியேறாது.", "Entropy and passphrases, with the crack time shown rather than estimated by feel.": "என்ட்ரோபி, கடவுச்சொற்றொடர்கள்; உடைக்கும் நேரம் ஊகத்தால் அல்ல, காட்டப்படுகிறது.", "Four pads, one growing sequence, best run kept on the device.": "நான்கு தட்டுகள், வளரும் ஒரு வரிசை; சிறந்த ஸ்கோர் சாதனத்திலேயே.", "Quick arithmetic, nothing else.": "விரைவுக் கணக்கு, வேறு எதுவும் இல்லை.", "Work backwards from a date.": "ஒரு தேதியிலிருந்து பின்னோக்கிக் கணக்கிடு.", "A quiet digital clock.": "அமைதியான டிஜிட்டல் கடிகாரம்.", "A countdown to one moment.": "ஒரு தருணத்திற்கான கவுண்டவுன்.", "Compact, ISO, or a pattern you type.": "சுருக்கமானது, ISO, அல்லது நீங்கள் தட்டச்சு செய்யும் வடிவம்.", "English and Tamil calendar.": "ஆங்கில, தமிழ் நாட்காட்டிகள்.", "Weigh a stalled decision.": "நின்றுபோன ஒரு முடிவை ஆராய்ந்து பார்.", "One number, and dice, honestly.": "ஒரு எண், பகடைகள் — நேர்மையாக.", "Links, text and contact cards, offline.": "இணைப்புகள், உரை, தொடர்பு அட்டைகள் — இணையமின்றி.", "Split a bill with no account and no server.": "கணக்கும் தேவையில்லை, சர்வரும் தேவையில்லை; பில் பங்கிடு.", "A local task table, kept in your browser.": "உங்கள் உலாவியில் வைக்கப்படும் உள்ளூர் பணி அட்டவணை.", "Holdings and allocation, split visually.": "இருப்புகளும் ஒதுக்கீடும், பார்வைக்குப் பிரிக்கப்பட்டவை.", "Ask a free AI chat to teach you something new.": "இலவச AI உரையாடலிடம் புதிதாக ஒன்றைக் கற்றுத் தருமாறு கேள்.", "Loop a line around dots; the sheet fills.": "புள்ளிகளைச் சுற்றி கோட்டை வளை; தாள் நிரம்பும்.", "Builder of tools, games & privacy-first software.": "கருவிகள், விளையாட்டுகள், தனியுரிமைக்கு முன்னுரிமை தரும் மென்பொருள்களை உருவாக்குபவர்.", "Elsewhere": "வேறு இடங்கள்", "Email": "மின்னஞ்சல்", "About & Privacy": "இதைப் பற்றி மற்றும் தனியுரிமை", "Close": "மூடு", "What this page does with your data": "இந்தப் பக்கம் உங்கள் தரவை என்ன செய்கிறது", "Stored on your device": "உங்கள் சாதனத்தில் சேமிக்கப்படுபவை", "Your theme choice": "உங்கள் தோற்றத் தேர்வு", "— The name of the theme you picked, in localStorage (key \"site-theme\").": "நீங்கள் தேர்ந்தெடுத்த தோற்றத்தின் பெயர், localStorage-ல் \"site-theme\" விசையில்.", "Sent off your device": "உங்கள் சாதனத்திலிருந்து வெளியே அனுப்பப்படுபவை", "Third-party resources": "மூன்றாம் தரப்பு வளங்கள்", "None. This page loads no third-party resources.": "எதுவும் இல்லை. இந்தப் பக்கம் மூன்றாம் தரப்பு வளங்களை ஏற்றுவதில்லை.", "Source & Issues": "மூலமும் சிக்கல்களும்", "Source": "மூலம்", "Report an issue": "சிக்கலைத் தெரிவி", "Contact:": "தொடர்பு:", "No cookies · No cross-site tracking · No third-party fonts · Anonymous usage counts, first-party only": "குக்கீகள் இல்லை. தளங்களுக்கு இடையே கண்காணிப்பு இல்லை. மூன்றாம் தரப்பு எழுத்துருக்கள் இல்லை. அநாமதேய பயன்பாட்டு எண்ணிக்கைகள் இந்தத் தளத்தின் சொந்த எண்ணிக்கை மட்டுமே.", "The home page: one Android app, eleven products and a collection of browser tools.": "முதற்பக்கம்: ஒரு Android செயலி, பதினொரு தயாரிப்புகள், உலாவிக் கருவிகளின் தொகுப்பு.", "I build what I need — then open-source it for anyone to use.": "எனக்குத் தேவையானதை உருவாக்கி, ஓப்பன் சோர்ஸாக வெளியிடுவேன் — யாரும் பயன்படுத்தலாம்.", "Standard options first. The stack doesn't matter. Test it, then ship it.": "முதலில் நிலையான வழிகள். ஸ்டாக் எதுவானாலும் சரி. சோதித்த பிறகே வெளியிடுவேன்.", "Self-reliance in software: open-source pieces anyone can pick and combine — no lock-in.": "மென்பொருளில் தன்னிறைவு: ஓப்பன் சோர்ஸ் அமைப்புகளை எவரும் தேர்ந்து கூட்டலாம் — பூட்டு இல்லை.", "Your language choice": "உங்கள் மொழித் தேர்வு", "— English or தமிழ், in localStorage (key \"site-lang\").": "— ஆங்கிலம் அல்லது தமிழ், localStorage-ல் (விசை \"site-lang\").", "Anonymous usage counts only — sent to this site's own counter; nothing goes to third parties.": "அநாமதேய பயன்பாட்டு எண்ணிக்கைகள் மட்டுமே — இந்தத் தளத்தின் சொந்தக் கணக்கிற்கு; மூன்றாம் தரப்புக்கு எதுவும் போவதில்லை.", "Theme and language choices stay in this browser and follow you here. Clearing your browser's site data resets both to your system preference.": "தோற்றமும் மொழியும் இந்த உலாவியிலேயே இருக்கும். உலாவியின் தளத் தரவை அழித்தால் இரண்டும் சிஸ்டம் விருப்பத்திற்கே திரும்பும்."};
+  var root = document.documentElement;
+  var btn = document.getElementById('lang-toggle');
+  var nodes = [], attrs = [];
+  function has(k){ return Object.prototype.hasOwnProperty.call(TA, k); }
+  function collect(){
+    var w = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT, {
+      acceptNode: function(n){
+        if (n.parentNode && /^(SCRIPT|STYLE)$/.test(n.parentNode.nodeName)) return NodeFilter.FILTER_REJECT;
+        return NodeFilter.FILTER_ACCEPT;
+      }
+    });
+    var n;
+    while ((n = w.nextNode())) {
+      var raw = n.nodeValue, key = raw.trim();
+      if (key && has(key)) {
+        nodes.push({ node: n, key: key, lead: raw.match(/^\s*/)[0], trail: raw.match(/\s*$/)[0] });
+      }
+    }
+    var list = document.querySelectorAll('[aria-label]');
+    for (var i = 0; i < list.length; i++) {
+      var el = list[i];
+      if (el.id === 'theme-toggle' || el.id === 'lang-toggle') continue;
+      var k = el.getAttribute('aria-label');
+      if (k && has(k)) attrs.push({ el: el, key: k });
+    }
+  }
+  function apply(lang){
+    var ta = lang === 'ta';
+    root.setAttribute('lang', ta ? 'ta' : 'en');
+    root.setAttribute('data-lang', ta ? 'ta' : 'en');
+    nodes.forEach(function(t){ t.node.nodeValue = (ta ? t.lead + TA[t.key] + t.trail : t.lead + t.key + t.trail); });
+    attrs.forEach(function(a){ a.el.setAttribute('aria-label', ta ? TA[a.key] : a.key); });
+    if (btn) {
+      btn.textContent = ta ? 'English' : 'தமிழ்';
+      btn.setAttribute('lang', ta ? 'en' : 'ta');
+      btn.setAttribute('aria-label', ta ? 'Switch to English' : 'தமிழில் காட்டு');
+    }
+    var tt = document.getElementById('theme-toggle');
+    if (tt) {
+      var dark = root.getAttribute('data-theme') !== 'light';
+      tt.setAttribute('aria-label', dark ? (ta ? 'வெளிர் தோற்றத்திற்கு மாறு' : 'Switch to the light theme')
+                                        : (ta ? 'இருண்ட தோற்றத்திற்கு மாறு' : 'Switch to the dark theme'));
+    }
+    window.__siteLang = ta ? 'ta' : 'en';
+  }
+  collect();
+  var saved = null;
+  try { saved = localStorage.getItem('site-lang'); } catch (e) {}
+  var initial = (saved === 'ta' || saved === 'en') ? saved : ((navigator.language || '').toLowerCase().indexOf('ta') === 0 ? 'ta' : 'en');
+  apply(initial);
+  if (btn) btn.addEventListener('click', function () {
+    var next = root.getAttribute('lang') === 'ta' ? 'en' : 'ta';
+    apply(next);
+    try { localStorage.setItem('site-lang', next); } catch (e) {}
+    var tt2 = document.getElementById('theme-toggle');
+    if (tt2) {
+      var dark = root.getAttribute('data-theme') !== 'light';
+      tt2.setAttribute('aria-label', dark ? (next === 'ta' ? 'வெளிர் தோற்றத்திற்கு மாறு' : 'Switch to the light theme')
+                                          : (next === 'ta' ? 'இருண்ட தோற்றத்திற்கு மாறு' : 'Switch to the dark theme'));
+    }
+  });
+})();
+</script>
+<script src="/js/pwa.js" defer></script>
+<script src="/e.js" defer></script>
+<!-- Schema.org -->
+<script type="application/ld+json">
+    {
+        "@context": "https://schema.org",
+        "@type": "Person",
+        "name": "Aravinth Earth",
+        "url": "https://www.332321.xyz/",
+        "sameAs": [
+            "https://github.com/Aravinth-Earth",
+            "https://linkedin.com/in/aravinth-shanmugam",
+            "https://x.com/aravinth_earth"
+        ],
+        "jobTitle": "Builder"
+    }
+</script>
 </body>
 </html>

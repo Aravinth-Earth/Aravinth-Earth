@@ -36,9 +36,11 @@ const EXCLUDED_DIRS = new Set([
 ]);
 
 // Pages that intentionally do not get the full shell.
-// (none currently -- 404.html DOES get it, so the error page matches the
-// site it is an error page for.)
-const SKIP = new Set();
+// The home page is its own shell: the Glass Bento layout in /css/home.css,
+// its own light/dark toggle in place of the theme picker, and a bilingual
+// About & Privacy dialog. 404.html DOES get the shell, so the error page
+// matches the site it is an error page for.
+const SKIP = new Set(['/']);
 
 // The anti-flash snippet. Kept inline and tiny on purpose: it must run
 // before the stylesheets paint, and it must not depend on a network fetch.

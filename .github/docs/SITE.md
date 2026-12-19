@@ -155,8 +155,10 @@ verified statically is in `npm run check` above and runs before merge.
 
 Every page gets the same four things from `scripts/apply-shell.js`: the three
 shared stylesheets in the right order, the anti-flash theme snippet, the
-shared scripts, and the icon links. The script is idempotent and it is
-enforced in CI:
+shared scripts, and the icon links. The home page (`/`) is the exception: it
+carries its own shell — the Glass Bento layout in `css/home.css`, a
+light/dark toggle in place of the theme picker, and a bilingual EN / தமிழ்
+About & Privacy dialog — so the script skips it. The script is idempotent:
 
 ```bash
 node scripts/apply-shell.js            # apply (idempotent)

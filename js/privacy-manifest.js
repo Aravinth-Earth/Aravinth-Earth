@@ -56,7 +56,7 @@
     var manifest = {
         '/': {
             name: 'Home',
-            summary: 'The home page: one Android app, eleven products and a collection of browser tools.',
+            summary: 'The home page: one Android app, ten web products and seventeen browser tools.',
             stores: [
                 {
                     label: 'Your theme choice',

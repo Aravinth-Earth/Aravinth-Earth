@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512" role="img" aria-label="Calm Sweep">
+  <defs>
+    <linearGradient id="clay" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#ffffff" stop-opacity="0.30"/>
+      <stop offset="0.55" stop-color="#ffffff" stop-opacity="0"/>
+    </linearGradient>
+  </defs>
+  <rect width="512" height="512" rx="112" fill="#241e2a"/>
+  <rect x="64" y="66" width="384" height="384" rx="96" fill="#9a7f4c"/>
+  <rect x="64" y="52" width="384" height="384" rx="96" fill="#d8ba6b"/>
+  <rect x="64" y="52" width="384" height="384" rx="96" fill="url(#clay)"/>
+  <g transform="translate(256 244) scale(2.75) translate(-50 -50)" fill="#2b1e33">
+    <polygon points="50,8 62,36 92,38 68,56 76,86 50,68 24,86 32,56 8,38 38,36"/>
+  </g>
+</svg>

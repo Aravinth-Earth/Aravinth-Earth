@@ -1,0 +1,247 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>After Dark — homepage prototype review</title>
+<meta name="description" content="Review board for the After Dark homepage prototype: pitch black, vibrant, two parts, sticky full index, live random spotlight.">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#050507">
+<link rel="icon" href="data:,">
+<style>
+  :root{
+    --bg:#050507; --panel:#0c0c13; --panel2:#12121b; --ink:#f5f3ff; --muted:#a8a5c2; --line:rgba(255,255,255,.1); --line2:rgba(255,255,255,.22);
+    --lime:#c6ff3d; --violet:#9b6cff; --magenta:#ff4ecd; --cyan:#22d3ee; --orange:#ff8a1f;
+    --sans:system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+    --mono:ui-monospace,"SFMono-Regular",Menlo,Consolas,monospace;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth;background:var(--bg)}
+  body{margin:0;background:radial-gradient(1100px 600px at 85% -10%,rgba(155,108,255,.16),transparent 60%),radial-gradient(900px 500px at -10% 15%,rgba(255,78,205,.09),transparent 60%),var(--bg);color:var(--ink);font-family:var(--sans);font-size:16px;line-height:1.55;-webkit-font-smoothing:antialiased}
+  a{color:inherit}
+  ::selection{background:var(--lime);color:#050507}
+  :focus-visible{outline:2px solid var(--cyan);outline-offset:3px;border-radius:6px}
+  .skip{position:absolute;left:-9999px;top:0;z-index:200;padding:.7rem 1rem;background:var(--lime);color:#050507;font-weight:700}
+  .skip:focus{left:0}
+  .wrap{width:min(100% - 2rem,1240px);margin-inline:auto}
+  header.bar{border-bottom:1px solid var(--line);background:rgba(5,5,7,.75);backdrop-filter:blur(14px);position:sticky;top:0;z-index:60}
+  .bar-in{display:flex;align-items:center;gap:.4rem 1rem;flex-wrap:wrap;padding-block:.5rem}
+  .brand{display:flex;align-items:center;gap:.55rem;margin:0;font-family:var(--mono);font-size:.74rem;letter-spacing:.06em;color:var(--muted);text-transform:uppercase}
+  .brand i{width:12px;height:12px;border-radius:50%;background:conic-gradient(from 210deg,#c6ff3d,#22d3ee,#9b6cff,#ff4ecd,#ff8a1f,#c6ff3d);box-shadow:0 0 14px rgba(255,78,205,.8)}
+  .bar nav{margin-left:auto;display:flex;gap:.2rem;flex-wrap:wrap}
+  .bar nav a{display:inline-flex;align-items:center;min-height:44px;padding:.3rem .7rem;border-radius:9px;text-decoration:none;font-size:.86rem;opacity:.9}
+  .bar nav a:hover{background:rgba(255,255,255,.07)}
+  main{padding:clamp(2rem,5vw,3.6rem) 0 3rem}
+  .kicker{margin:0 0 .5rem;font-family:var(--mono);font-size:.74rem;letter-spacing:.16em;text-transform:uppercase;color:var(--lime)}
+  h1{margin:0 0 .7rem;font-size:clamp(2.2rem,1.4rem + 4vw,4.6rem);line-height:1;letter-spacing:-.035em;font-weight:800;text-wrap:balance}
+  h1 span{color:var(--lime);text-shadow:0 0 34px rgba(198,255,61,.4)}
+  .lede{max-inline-size:66ch;margin:0 0 1rem;font-size:1.05rem;color:var(--ink);opacity:.94}
+  .lede kbd{font-family:var(--mono);font-size:.8em;padding:.06em .38em;border:1px solid var(--line2);border-bottom-width:2px;border-radius:5px;background:var(--panel)}
+  .cta{display:flex;flex-wrap:wrap;gap:.6rem;margin:0 0 .8rem}
+  .btn{display:inline-flex;align-items:center;gap:.4rem;min-height:48px;padding:.55rem 1.05rem;border-radius:999px;border:1px solid var(--line2);background:rgba(255,255,255,.03);color:var(--ink);font:650 .95rem var(--sans);text-decoration:none;cursor:pointer}
+  .btn:hover{border-color:var(--cyan);box-shadow:0 0 24px -10px var(--cyan)}
+  .btn.primary{background:var(--lime);color:#06080a;border-color:transparent;font-weight:780;box-shadow:0 0 42px -12px rgba(198,255,61,.6)}
+  .btn.primary:hover{background:#d7ff5e;border-color:transparent}
+  .hint{color:var(--muted);font-size:.86rem;margin:0}
+  .hint a{color:var(--cyan)}
+
+  .viewer{margin-top:1.6rem;display:grid;gap:1rem;grid-template-columns:1fr}
+  @media (min-width:980px){.viewer{grid-template-columns:minmax(0,1.55fr) minmax(280px,.8fr);align-items:start}}
+  .shots{border:1px solid var(--line);border-radius:16px;background:var(--panel);overflow:hidden}
+  .tabs{display:flex;flex-wrap:wrap;gap:.35rem;padding:.6rem .7rem;border-bottom:1px solid var(--line)}
+  .tabs button{min-height:44px;padding:.3rem .8rem;border-radius:999px;border:1px solid var(--line2);background:none;color:var(--ink);font:600 .82rem var(--sans);cursor:pointer}
+  .tabs button[aria-pressed="true"]{background:var(--lime);color:#06080a;border-color:transparent}
+  .tabs button .k{font-family:var(--mono);font-size:.72em;margin-right:.35em;opacity:.75}
+  .shotwrap{padding:.6rem;background:#08080d}
+  .shotwrap button{display:block;width:100%;padding:0;border:1px solid var(--line);border-radius:10px;overflow:hidden;background:#000;cursor:zoom-in}
+  .shotwrap img{display:block;width:100%;height:auto;max-height:62vh;object-fit:contain}
+  .cap{margin:0;padding:.55rem .8rem .7rem;color:var(--muted);font-size:.82rem}
+  .details{border:1px solid var(--line);border-radius:16px;background:rgba(12,12,19,.8);padding:1rem 1.1rem}
+  .details h2{margin:0 0 .5rem;font-size:1.1rem}
+  .details ul{margin:0;padding-left:1.1rem;display:grid;gap:.45rem;font-size:.9rem;color:var(--ink)}
+  .details li::marker{color:var(--lime)}
+  .details .tags{display:flex;flex-wrap:wrap;gap:.3rem;margin:.8rem 0 0}
+  .tag{font-family:var(--mono);font-size:.66rem;letter-spacing:.08em;text-transform:uppercase;border:1px solid var(--line);border-radius:999px;padding:.18rem .5rem;color:var(--muted)}
+  .tag b{color:var(--ink);font-weight:600}
+
+  section.block{margin-top:2.6rem}
+  h2.bt{margin:0 0 .8rem;font-size:clamp(1.4rem,1.1rem + 1.4vw,2rem);letter-spacing:-.02em}
+  .cards3{display:grid;gap:1rem;grid-template-columns:repeat(auto-fit,minmax(250px,1fr))}
+  .pcard{border:1px solid var(--line);border-radius:16px;padding:1rem 1.1rem;background:linear-gradient(180deg,rgba(255,255,255,.04),rgba(255,255,255,0) 70%),var(--panel);position:relative;overflow:hidden}
+  .pcard::before{content:"";position:absolute;left:0;right:0;top:0;height:3px;background:linear-gradient(90deg,var(--c1),var(--c2))}
+  .pcard h3{margin:.1rem 0 .35rem;font-size:1.02rem}
+  .pcard p{margin:0;color:var(--muted);font-size:.88rem}
+  .pcard:nth-child(1){--c1:#c6ff3d;--c2:#22d3ee}
+  .pcard:nth-child(2){--c1:#ff4ecd;--c2:#9b6cff}
+  .pcard:nth-child(3){--c1:#ff8a1f;--c2:#ff4ecd}
+  .pcard:nth-child(4){--c1:#22d3ee;--c2:#5b8cff}
+
+  .table-wrap{overflow-x:auto;border:1px solid var(--line);border-radius:14px;margin-top:.6rem;background:var(--panel)}
+  table{border-collapse:collapse;width:100%;min-width:620px;font-size:.85rem}
+  th,td{text-align:left;padding:.5rem .75rem;border-bottom:1px solid var(--line);white-space:nowrap}
+  th{font-family:var(--mono);font-size:.68rem;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);font-weight:600}
+  tr:last-child td{border-bottom:0}
+  td.good{color:#9fe870}
+  td.bad{color:#ff9d8a}
+  code,.mono{font-family:var(--mono);font-size:.82em}
+  footer.bar{border-top:1px solid var(--line);color:var(--muted);font-size:.82rem;padding:1.2rem 0 2rem}
+
+  dialog{width:min(96vw,1280px);max-height:95vh;padding:0;border:1px solid var(--line2);border-radius:14px;background:#050507;color:var(--ink)}
+  dialog::backdrop{background:rgba(0,0,0,.82)}
+  .zoom{display:flex;flex-direction:column;max-height:95vh}
+  .zoom-head{display:flex;align-items:center;gap:.6rem;padding:.5rem .7rem;border-bottom:1px solid var(--line)}
+  .zoom-head p{margin:0;font-size:.86rem;color:var(--muted)}
+  .zoom-head .x{margin-left:auto;min-width:44px;min-height:44px;border:1px solid var(--line2);border-radius:9px;background:none;color:var(--ink);font-size:1.1rem;cursor:pointer}
+  .zoom img{display:block;width:100%;height:auto;max-height:calc(95vh - 62px);object-fit:contain;background:#000}
+  @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important;animation:none!important}}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="bar">
+  <div class="wrap bar-in">
+    <p class="brand"><i aria-hidden="true"></i>332321.xyz · homepage prototype · after dark</p>
+    <nav aria-label="Board">
+      <a href="#viewer">Screens</a>
+      <a href="#what">What's in it</a>
+      <a href="#checks">Checks</a>
+      <a href="index.html">Compact v2 →</a>
+      <a href="index-earlier.html">Earlier five →</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap" id="main">
+  <p class="kicker">New direction · pitch black · vibrant · two parts · live spotlight</p>
+  <h1><span>After Dark.</span> The whole site, split in two.</h1>
+  <p class="lede"><strong>Part 01</strong> is the landing page with everything about Aravinth (headline, about, facts, Now draft, connect, privacy). <strong>Part 02</strong> is “What I've done” — all 27 works, presented with a sticky full index, a live random spotlight and motion. Press <kbd>1</kbd>–<kbd>5</kbd> to change the screen, <kbd>Esc</kbd> to close the zoom.</p>
+  <p class="cta">
+    <a class="btn primary" href="6-after-dark.html" target="_blank" rel="noopener">Open the prototype ↗</a>
+    <a class="btn" href="6-after-dark.html#work">Jump to Part 02 — the work</a>
+  </p>
+
+  <div class="viewer" id="viewer">
+    <div class="shots">
+      <div class="tabs" role="group" aria-label="Screens">
+        <button type="button" data-view="landing" aria-pressed="true"><span class="k">1</span>Landing</button>
+        <button type="button" data-view="about" aria-pressed="false"><span class="k">2</span>About + Now</button>
+        <button type="button" data-view="work" aria-pressed="false"><span class="k">3</span>The work</button>
+        <button type="button" data-view="mobile" aria-pressed="false"><span class="k">4</span>Mobile</button>
+        <button type="button" data-view="ta" aria-pressed="false"><span class="k">5</span>தமிழ்</button>
+      </div>
+      <div class="shotwrap">
+        <button type="button" id="zoomBtn" aria-label="Zoom screenshot"><img id="shotImg" src="shots/after-dark-1280-en.png" alt="After Dark prototype — landing, desktop"></button>
+      </div>
+      <p class="cap" id="shotCap">Part 01 — landing: aurora over pitch black, lime-glow headline, live spotlight pill, See the work / Email / GitHub.</p>
+    </div>
+    <aside class="details" aria-label="Prototype details">
+      <h2>What it does</h2>
+      <ul>
+        <li><strong>Pitch black + vibrant:</strong> #050507 base, violet/magenta/cyan aurora, lime CTA, nine room colours.</li>
+        <li><strong>Part 01 → Part 02:</strong> landing with all details, then the work. No theme toggle — dark only, as asked.</li>
+        <li><strong>Sticky full index:</strong> “All 27 works” panel stays fixed beside the cards while you scroll, grouped by 9 rooms, tracks the card in view, marks spotlighted picks.</li>
+        <li><strong>Live spotlight:</strong> picks 1–3 random works, rotates every 5 s, chips link to the cards; Shuffle re-rolls. Stops under <code>prefers-reduced-motion</code>.</li>
+        <li><strong>Motion:</strong> drifting aurora, pointer glow in the hero, 27-name marquee, scroll-reveal rooms, hover lift + arrow nudge, pulsing live dots.</li>
+        <li><strong>Bilingual:</strong> EN / தமிழ் toggle swaps every string (persisted), Tamil system stack, no letter-spacing on Tamil.</li>
+        <li><strong>Kept:</strong> all 27 projects + 9 rooms, About + 3 facts, Now draft strip, Connect, privacy dialog, skip link, focus rings, 44px targets.</li>
+      </ul>
+      <div class="tags">
+        <span class="tag"><b>#050507</b> base</span>
+        <span class="tag"><b>lime</b> #c6ff3d</span>
+        <span class="tag"><b>violet</b> #9b6cff</span>
+        <span class="tag"><b>magenta</b> #ff4ecd</span>
+        <span class="tag"><b>cyan</b> #22d3ee</span>
+        <span class="tag"><b>mirror 27</b> index</span>
+        <span class="tag"><b>file</b> 6-after-dark.html</span>
+      </div>
+    </aside>
+  </div>
+
+  <section class="block" id="what" aria-labelledby="what-t">
+    <h2 class="bt" id="what-t">How the two parts work</h2>
+    <div class="cards3">
+      <article class="pcard"><h3>Part 01 — Landing</h3><p>Hero (h1 with lime “open-source”, lede, motto, CTA row, spotlight pill), 27-name marquee, About + Private/Small/Open facts, Now draft strip, Connect (5 links), footer + privacy dialog.</p></article>
+      <article class="pcard"><h3>Part 02 — The work</h3><p>“What I've done” → the index. Sticky “All 27 works” sidebar with room colours, spotlight bar, 9 room headings, 27 colour-topped cards in a 2-col grid. Payanam's card carries Payanam + On F-Droid buttons.</p></article>
+      <article class="pcard"><h3>Motion &amp; spotlight</h3><p>Aurora drift and pointer glow behind the hero; marquee ticker; IntersectionObserver reveals; hover lift &amp; arrow nudge; DB rail active state. 1–3 random works spotlighted, rotating every 5 s; Shuffle button.</p></article>
+      <article class="pcard"><h3>Guardrails</h3><p>All motion off under <code>prefers-reduced-motion</code> (spotlight stays still, Shuffle still works); one h1; skip link; dialog; 44px controls; no external requests; same real copy.</p></article>
+    </div>
+  </section>
+
+  <section class="block" id="checks" aria-labelledby="checks-t">
+    <h2 class="bt" id="checks-t">Checks (Playwright, Chromium)</h2>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th scope="col">Metric</th><th scope="col">Current page</th><th scope="col">After Dark</th></tr></thead>
+        <tbody>
+          <tr><td>h1 count / heading skips</td><td>1 / 0</td><td class="good">1 / 0</td></tr>
+          <tr><td>Overflow at 360 (EN / TA)</td><td>0 / 0</td><td class="good">0 / 0</td></tr>
+          <tr><td>Contrast failures (sampled text)</td><td>0</td><td class="good">0</td></tr>
+          <tr><td>First email link at 1280 EN / TA</td><td class="bad">4,309px / 5,229px</td><td class="good">661px / 684px</td></tr>
+          <tr><td>First email link at 360 TA</td><td class="bad">6,722px</td><td class="good">669px (first screen)</td></tr>
+          <tr><td>Tamil h1 height at 1280</td><td class="bad">773px</td><td class="good">271px</td></tr>
+          <tr><td>External requests / page errors</td><td>0 / 0</td><td class="good">0 / 0</td></tr>
+          <tr><td>Spotlight rotates (5 s) / stops under reduced motion</td><td>—</td><td class="good">yes / yes</td></tr>
+          <tr><td>Language toggle persists · dialog opens &amp; closes</td><td>yes</td><td class="good">yes</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="hint">Sub-24px links found only inside sentences (WCAG 2.5.8 inline exception). Sticky index verified at top: 74px while scrolling; rail links, anchors and active states tested. New labels (See the work, The work, All 27 works, In the spotlight, Shuffle, &amp; the Tamil drafts) are draft copy awaiting Aravinth's wording.</p>
+  </section>
+</main>
+
+<footer class="bar">
+  <div class="wrap">
+    <p>Prototype: <span class="mono">docs/variants/6-after-dark.html</span> · shots in <span class="mono">docs/variants/shots/after-dark-*</span> · research in <span class="mono">docs/research/</span>. <a href="index-earlier.html" style="color:var(--cyan)">First-round directions →</a></p>
+  </div>
+</footer>
+
+<dialog id="zoom" aria-labelledby="zoom-cap">
+  <div class="zoom">
+    <div class="zoom-head"><p id="zoom-cap">Landing</p><button type="button" class="x" id="zoomClose" aria-label="Close zoom">×</button></div>
+    <img id="zoomImg" alt="">
+  </div>
+</dialog>
+
+<script>
+(function () {
+  var views = {
+    landing: { src: "shots/after-dark-1280-en.png", alt: "After Dark prototype — landing, desktop, English", cap: "Part 01 — landing: aurora over pitch black, lime-glow headline, live spotlight pill, See the work / Email / GitHub." },
+    about: { src: "shots/after-dark-about-1280.png", alt: "After Dark prototype — About and Now strip, desktop, English", cap: "Part 01 — About + Private/Small/Open facts + the draft Now strip." },
+    work: { src: "shots/after-dark-work-1280.png", alt: "After Dark prototype — Part 02 the work with sticky index and spotlight, desktop, English", cap: "Part 02 — sticky “All 27 works” index, live spotlight chips + Shuffle, room headings, colour-topped cards." },
+    mobile: { src: "shots/after-dark-390-en.png", alt: "After Dark prototype — mobile landing, 390px, English", cap: "Mobile 390 — two-row header, full-width hero, CTA and Email in the first screen." },
+    ta: { src: "shots/after-dark-1280-ta.png", alt: "After Dark prototype — desktop, Tamil", cap: "தமிழ் at 1280 — the same layout with the Tamil stack (h1 271px tall, was 773px on the current page)." }
+  };
+  var keys = ["landing", "about", "work", "mobile", "ta"];
+  var img = document.getElementById("shotImg");
+  var cap = document.getElementById("shotCap");
+  var tabs = Array.prototype.slice.call(document.querySelectorAll(".tabs button"));
+  function show(id) {
+    var v = views[id]; if (!v) return;
+    img.src = v.src; img.alt = v.alt; cap.textContent = v.cap;
+    tabs.forEach(function (t) { t.setAttribute("aria-pressed", t.dataset.view === id ? "true" : "false"); });
+  }
+  tabs.forEach(function (t) { t.addEventListener("click", function () { show(t.dataset.view); }); });
+
+  var dlg = document.getElementById("zoom");
+  var zoomImg = document.getElementById("zoomImg");
+  var zoomCap = document.getElementById("zoom-cap");
+  function openZoom() {
+    zoomImg.src = img.src; zoomImg.alt = img.alt; zoomCap.textContent = cap.textContent;
+    if (typeof dlg.showModal === "function") { if (!dlg.open) dlg.showModal(); } else dlg.setAttribute("open", "");
+  }
+  document.getElementById("zoomBtn").addEventListener("click", openZoom);
+  document.getElementById("zoomClose").addEventListener("click", function () { if (typeof dlg.close === "function") dlg.close(); else dlg.removeAttribute("open"); });
+  dlg.addEventListener("click", function (e) { if (e.target === dlg) { if (typeof dlg.close === "function") dlg.close(); } });
+
+  document.addEventListener("keydown", function (e) {
+    if (e.metaKey || e.ctrlKey || e.altKey) return;
+    var tag = (e.target && e.target.tagName || "").toLowerCase();
+    if (tag === "input" || tag === "textarea" || tag === "select") return;
+    if (e.key === "Escape") { if (dlg.open || dlg.hasAttribute("open")) { if (typeof dlg.close === "function") dlg.close(); else dlg.removeAttribute("open"); e.preventDefault(); } return; }
+    if (dlg.open || dlg.hasAttribute("open")) return;
+    if (/^[1-5]$/.test(e.key)) { show(keys[Number(e.key) - 1]); e.preventDefault(); }
+  });
+})();
+</script>
+</body>
+</html>

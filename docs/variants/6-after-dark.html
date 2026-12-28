@@ -1,0 +1,882 @@
+<!doctype html>
+<html lang="en" data-lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Aravinth Earth — after dark</title>
+<meta name="description" content="Privacy-first apps, browser tools and small games — no accounts, no tracking, no lock-in.">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#050507">
+<link rel="icon" href="data:,">
+<script>document.documentElement.classList.add('js');</script>
+<style>
+  :root{
+    --bg:#050507; --panel:#0b0b12; --panel2:#11111a; --ink:#f5f3ff; --muted:#a8a5c2;
+    --line:rgba(255,255,255,.09); --line2:rgba(255,255,255,.2);
+    --lime:#c6ff3d; --violet:#9b6cff; --magenta:#ff4ecd; --cyan:#22d3ee; --orange:#ff8a1f; --amber:#ffd23f; --rose:#ff4d6d; --blue:#5b8cff;
+    --sans:system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+    --mono:ui-monospace,"SFMono-Regular",Menlo,Consolas,"Liberation Mono",monospace;
+    color-scheme:dark;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth;scroll-padding-top:84px;background:var(--bg)}
+  body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--sans);font-size:16px;line-height:1.58;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility;overflow-x:hidden}
+  ::selection{background:var(--lime);color:#050507}
+  :focus-visible{outline:2px solid var(--cyan);outline-offset:3px;border-radius:6px}
+  a{color:inherit}
+  .skip{position:absolute;left:-9999px;top:0;z-index:200;padding:.7rem 1rem;background:var(--lime);color:#050507;font-weight:700;border-radius:0 0 10px 0}
+  .skip:focus{left:0}
+  .sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+  :lang(ta){font-family:"Tamil Sangam MN","Nirmala UI",Latha,"Noto Sans Tamil","Noto Sans",system-ui,sans-serif;line-height:1.65;letter-spacing:normal}
+  html[lang="ta"] .kicker,html[lang="ta"] .rgrouphead,html[lang="ta"] .croom,html[lang="ta"] .card-top,html[lang="ta"] .rail-head,html[lang="ta"] .spot-k,html[lang="ta"] .badge,html[lang="ta"] .tk,html[lang="ta"] .chips{letter-spacing:normal;text-transform:none}
+
+  /* ---------- header ---------- */
+  .topbar{position:sticky;top:0;z-index:80;background:rgba(5,5,7,.72);backdrop-filter:blur(16px) saturate(1.5);-webkit-backdrop-filter:blur(16px) saturate(1.5);border-bottom:1px solid var(--line)}
+  .topbar-in{max-width:1320px;margin:0 auto;padding:.45rem clamp(1rem,3vw,2.25rem);display:flex;align-items:center;flex-wrap:wrap;gap:.15rem .6rem}
+  .brand{display:inline-flex;align-items:center;gap:.55rem;min-height:44px;text-decoration:none;color:var(--ink);font-weight:780;letter-spacing:-.01em;font-size:1.02rem;margin-right:auto}
+  .brand-dot{width:13px;height:13px;border-radius:50%;background:conic-gradient(from 210deg,#c6ff3d,#22d3ee,#9b6cff,#ff4ecd,#ff8a1f,#c6ff3d);box-shadow:0 0 18px rgba(255,78,205,.75)}
+  .topnav{display:flex;flex-wrap:wrap;gap:.1rem}
+  .topnav a{display:inline-flex;align-items:center;min-height:44px;padding:.3rem .62rem;border-radius:10px;text-decoration:none;color:var(--ink);opacity:.86;font-size:.86rem;font-weight:550}
+  .topnav a:hover{opacity:1;background:rgba(255,255,255,.07)}
+  .langbtn{display:inline-flex;align-items:center;justify-content:center;min-height:44px;min-width:44px;padding:.3rem .85rem;border:1px solid var(--line2);border-radius:999px;background:rgba(255,255,255,.03);color:var(--ink);font:650 .82rem var(--sans);cursor:pointer}
+  .langbtn:hover{border-color:var(--magenta);box-shadow:0 0 22px -8px var(--magenta)}
+  @media (max-width:480px){
+    html{scroll-padding-top:124px}
+    .brand{font-size:.95rem}
+    .topnav{order:3;flex-basis:100%;justify-content:space-between;border-top:1px solid var(--line);padding-top:.15rem}
+    .topnav a{padding:.3rem .5rem}
+  }
+
+  /* ---------- hero ---------- */
+  .hero{position:relative;min-height:calc(100svh - 64px);display:flex;align-items:center;overflow:hidden;isolation:isolate;padding:clamp(2.6rem,8vh,6rem) 0 clamp(2.4rem,6vh,4rem)}
+  .aurora{position:absolute;inset:-10%;z-index:-2;pointer-events:none}
+  .aurora i{position:absolute;border-radius:50%;filter:blur(70px);opacity:.6;mix-blend-mode:screen;animation:drift 18s ease-in-out infinite alternate}
+  .aurora .a1{width:54vmax;height:54vmax;left:-16vmax;top:-20vmax;background:radial-gradient(circle,#6d28d9,transparent 64%)}
+  .aurora .a2{width:46vmax;height:46vmax;right:-16vmax;top:2vmax;background:radial-gradient(circle,#ff1f9e,transparent 64%);animation-duration:24s;animation-delay:-7s}
+  .aurora .a3{width:40vmax;height:40vmax;left:22vmax;bottom:-22vmax;background:radial-gradient(circle,#00d9ff,transparent 64%);animation-duration:28s;animation-delay:-13s}
+  @keyframes drift{0%{transform:translate3d(0,0,0) scale(1)}50%{transform:translate3d(4vmax,3vmax,0) scale(1.14)}100%{transform:translate3d(-3vmax,5vmax,0) scale(.94)}}
+  .pointer{position:absolute;inset:0;z-index:-1;pointer-events:none;opacity:0;transition:opacity .4s ease;background:radial-gradient(420px circle at var(--mx,68%) var(--my,32%),rgba(155,108,255,.24),transparent 68%)}
+  @media (hover:hover) and (pointer:fine){.hero:hover .pointer{opacity:1}}
+  .hero-in{position:relative;width:100%;max-width:1320px;margin:0 auto;padding-inline:clamp(1.25rem,4vw,3.5rem)}
+  .kicker{margin:0 0 .9rem;font-family:var(--mono);font-size:.76rem;letter-spacing:.18em;text-transform:uppercase;color:var(--lime)}
+  .hero h1{margin:0 0 1.1rem;font-size:clamp(2.7rem,1.5rem + 5.4vw,6.1rem);line-height:1.01;letter-spacing:-.038em;font-weight:800;max-inline-size:17ch;text-wrap:balance}
+  .hero h1 .glow{font-style:normal;color:var(--lime);text-shadow:0 0 38px rgba(198,255,61,.45)}
+  :lang(ta) .hero h1{font-size:clamp(1.85rem,1.05rem + 2.5vw,3.5rem);line-height:1.3;letter-spacing:0;max-inline-size:32ch}
+  .lede{margin:0 0 1rem;font-size:clamp(1.02rem,.95rem + .45vw,1.38rem);line-height:1.5;color:var(--ink);max-inline-size:54ch;opacity:.94}
+  .motto{margin:0 0 1.5rem;padding-left:.85rem;border-left:2px solid var(--magenta);color:var(--muted);font-size:.95rem;max-inline-size:46ch}
+  .cta{display:flex;flex-wrap:wrap;gap:.6rem;align-items:center}
+  .btn{display:inline-flex;align-items:center;justify-content:center;gap:.4rem;min-height:48px;padding:.55rem 1.1rem;border-radius:999px;border:1px solid var(--line2);background:rgba(255,255,255,.03);color:var(--ink);font:650 .95rem var(--sans);text-decoration:none;cursor:pointer;transition:transform .16s ease,border-color .16s ease,box-shadow .16s ease,background .16s ease}
+  @media (hover:hover){.btn:hover{transform:translateY(-2px);border-color:var(--cyan);box-shadow:0 0 26px -10px var(--cyan)}}
+  .btn.primary{background:var(--lime);border-color:transparent;color:#06080a;font-weight:780;box-shadow:0 0 42px -12px rgba(198,255,61,.6)}
+  @media (hover:hover){.btn.primary:hover{background:#d7ff5e;box-shadow:0 0 48px -8px rgba(198,255,61,.85);border-color:transparent}}
+  .btn.small{min-height:44px;padding:.4rem .85rem;font-size:.82rem}
+  .spot-pill{display:inline-flex;flex-wrap:wrap;align-items:center;gap:.3rem .5rem;margin:1.4rem 0 0;font-size:.86rem;color:var(--muted);max-inline-size:70ch}
+  .spot-pill .pd{width:8px;height:8px;border-radius:50%;background:var(--lime);box-shadow:0 0 12px var(--lime);animation:blink 1.7s ease-in-out infinite}
+  .spot-pill .pl{font-family:var(--mono);font-size:.68rem;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+  .spot-pill a{color:var(--ink);font-weight:650;text-decoration:none;border-bottom:1px solid var(--line2)}
+  .spot-pill a:hover{color:var(--lime);border-color:var(--lime)}
+  @keyframes blink{50%{opacity:.25}}
+  .scrollcue{position:absolute;left:50%;bottom:1.2rem;transform:translateX(-50%);z-index:2;display:inline-flex;align-items:center;justify-content:center;min-width:44px;min-height:44px;color:var(--muted);text-decoration:none;font-size:1.1rem;border:1px solid var(--line);border-radius:50%;background:rgba(5,5,7,.4)}
+  .scrollcue:hover{color:var(--lime);border-color:var(--lime)}
+
+  /* ---------- ticker ---------- */
+  .ticker{overflow:hidden;border-block:1px solid var(--line);background:#08080d;padding:.68rem 0;position:relative}
+  .tk{display:flex;width:max-content;font-family:var(--mono);font-size:.76rem;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);animation:marq 46s linear infinite;white-space:nowrap}
+  .tk-set{display:flex}
+  .tkitem{display:inline-flex;align-items:center;gap:1.1rem;padding-right:1.1rem}
+  .tkdot{font-size:.7rem}
+  @keyframes marq{to{transform:translateX(-50%)}}
+  @media (hover:hover){.ticker:hover .tk{animation-play-state:paused}}
+
+  /* ---------- sections ---------- */
+  .wrap{max-width:1320px;margin:0 auto;padding:clamp(2.8rem,7vw,5.5rem) clamp(1.25rem,4vw,3.5rem)}
+  .section + .section{border-top:1px solid var(--line)}
+  .section h2{margin:0 0 .9rem;font-size:clamp(1.9rem,1.25rem + 2.4vw,3.1rem);line-height:1.04;letter-spacing:-.025em;font-weight:800;text-wrap:balance}
+  .about-grid{display:grid;gap:1.4rem 3rem;grid-template-columns:1fr}
+  @media (min-width:920px){.about-grid{grid-template-columns:minmax(250px,.75fr) minmax(0,1.3fr)}}
+  .about-body p{margin:0 0 .85rem;font-size:1.05rem;max-inline-size:62ch;color:var(--ink);opacity:.92}
+  .facts{list-style:none;margin:1.6rem 0 0;padding:0;display:grid;gap:.8rem;grid-template-columns:repeat(auto-fit,minmax(210px,1fr))}
+  .fact{position:relative;border:1px solid var(--line);border-radius:16px;padding:1.05rem 1.05rem .95rem;background:linear-gradient(180deg,rgba(255,255,255,.04),rgba(255,255,255,0) 75%),var(--panel);overflow:hidden}
+  .fact::before{content:"";position:absolute;left:0;right:0;top:0;height:3px;background:linear-gradient(90deg,var(--c1),var(--c2))}
+  .fact:nth-child(1){--c1:#c6ff3d;--c2:#22d3ee}
+  .fact:nth-child(2){--c1:#ff4ecd;--c2:#9b6cff}
+  .fact:nth-child(3){--c1:#ff8a1f;--c2:#ff4ecd}
+  .fact dt{font-weight:750;font-size:1.02rem;margin-bottom:.15rem}
+  .fact dd{margin:0;color:var(--muted);font-size:.9rem}
+  .now{display:flex;flex-wrap:wrap;align-items:center;gap:.55rem .8rem;margin-top:1.3rem;padding:.8rem 1rem;border:1px dashed var(--line2);border-radius:14px;background:rgba(34,211,238,.06)}
+  .badge{display:inline-flex;align-items:center;font-family:var(--mono);font-size:.64rem;letter-spacing:.1em;text-transform:uppercase;padding:.18rem .5rem;border-radius:999px;border:1px solid var(--cyan);color:var(--cyan)}
+  .now p{margin:0;font-size:.92rem;color:var(--ink)}
+  .now a{color:var(--cyan)}
+  .connect-list{list-style:none;margin:1.4rem 0 0;padding:0;display:grid;gap:.6rem;grid-template-columns:repeat(auto-fit,minmax(215px,1fr))}
+  .connect-list a{display:flex;flex-direction:column;gap:.12rem;min-height:66px;justify-content:center;padding:.7rem .95rem;border:1px solid var(--line);border-radius:14px;background:var(--panel);text-decoration:none;color:var(--ink);transition:border-color .16s ease,transform .16s ease,box-shadow .16s ease}
+  @media (hover:hover){.connect-list a:hover{border-color:var(--cyan);transform:translateY(-2px);box-shadow:0 0 28px -14px var(--cyan)}}
+  .connect-list .cname{font-weight:700;font-size:1rem}
+  .connect-list .cdetail{font-family:var(--mono);font-size:.72rem;color:var(--muted);overflow-wrap:anywhere}
+
+  /* ---------- work ---------- */
+  .work{background:linear-gradient(180deg,#07070b 0%,#050507 30%)}
+  .work-head{max-width:1320px;margin:0 auto;padding:clamp(2.8rem,7vw,5.5rem) clamp(1.25rem,4vw,3.5rem) 1.1rem}
+  .work-intro{margin:.4rem 0 0;color:var(--muted);max-inline-size:62ch;font-size:1rem}
+  .work-grid{max-width:1320px;margin:0 auto;padding:0 clamp(1.25rem,4vw,3.5rem) clamp(2.5rem,7vw,5rem);display:grid;gap:1.1rem}
+  @media (min-width:980px){.work-grid{grid-template-columns:298px minmax(0,1fr);align-items:start}}
+  .rail{position:sticky;top:74px;max-height:calc(100svh - 92px);display:flex;flex-direction:column;border:1px solid var(--line);border-radius:16px;background:rgba(11,11,18,.94);overflow:hidden}
+  @media (max-width:979px){.rail{position:static;max-height:44svh}}
+  .rail-head{display:flex;justify-content:space-between;align-items:center;padding:.65rem .9rem;border-bottom:1px solid var(--line);font-family:var(--mono);font-size:.68rem;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+  .rail-scroll{overflow:auto;padding:.4rem .4rem .55rem;scrollbar-width:thin;scrollbar-color:var(--line2) transparent}
+  .rgroup{padding-top:.25rem}
+  .rgroup + .rgroup{margin-top:.3rem;border-top:1px dashed var(--line);padding-top:.4rem}
+  .rgrouphead{display:flex;align-items:center;gap:.45rem;padding:.25rem .45rem;font-family:var(--mono);font-size:.66rem;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+  .rdot{width:8px;height:8px;border-radius:50%;background:var(--c);box-shadow:0 0 10px var(--c);flex:none}
+  .rnum{color:var(--muted);opacity:.7}
+  .rcount{margin-left:auto;opacity:.75}
+  .rlink{display:flex;align-items:center;gap:.5rem;min-height:30px;padding:.18rem .45rem;border-radius:8px;color:var(--ink);text-decoration:none;font-size:.8rem;line-height:1.25}
+  .rlink .rn{font-family:var(--mono);font-size:.64rem;color:var(--muted);min-width:1.5em}
+  .rlink:hover{background:rgba(255,255,255,.07)}
+  .rlink.active{background:rgba(255,255,255,.09);box-shadow:inset 2px 0 0 var(--c)}
+  .rlink.is-spot .rname{color:var(--ink);font-weight:650}
+  .rlink.is-spot::after{content:"✦";margin-left:auto;color:var(--amber);font-size:.7rem}
+  @media (max-width:979px){.rlink{min-height:44px;font-size:.85rem}}
+  .spotbar{display:flex;align-items:center;justify-content:space-between;gap:.7rem;flex-wrap:wrap;border:1px solid var(--line);border-radius:16px;padding:.7rem .95rem;background:linear-gradient(110deg,rgba(155,108,255,.22),rgba(255,78,205,.1) 48%,rgba(34,211,238,.12))}
+  .spot-k{display:flex;align-items:center;gap:.5rem;margin:0;font-family:var(--mono);font-size:.68rem;letter-spacing:.12em;text-transform:uppercase;color:var(--ink)}
+  .spotdot{width:9px;height:9px;border-radius:50%;background:var(--lime);box-shadow:0 0 14px var(--lime);animation:blink 1.6s ease-in-out infinite}
+  .spot-picks{margin:.15rem 0 0;font-weight:750;font-size:1.02rem}
+  .spot-picks a{display:inline-flex;align-items:center;min-height:44px;padding:0 .8rem;margin:.2rem .35rem .2rem 0;border:1px solid var(--cyan);border-radius:999px;background:rgba(255,255,255,.05);color:var(--ink);font-size:.9rem;text-decoration:none}
+  .spot-picks a:hover{color:var(--lime);border-color:var(--lime)}
+  .spot-sep{color:var(--muted);margin:0 .22rem}
+  .spot-empty{color:var(--muted);font-weight:500}
+  .spot-actions{display:flex;align-items:center;gap:.5rem}
+  .room{margin-top:2.1rem}
+  .room-head{display:flex;align-items:baseline;gap:.65rem;flex-wrap:wrap;margin-bottom:.85rem}
+  .room-num{font-family:var(--mono);font-size:.72rem;color:var(--c);border:1px solid var(--c);padding:.05rem .38rem;border-radius:6px}
+  .room-head h3{margin:0;font-size:1.34rem;letter-spacing:-.01em;font-weight:780}
+  .room-count{font-family:var(--mono);font-size:.72rem;color:var(--muted)}
+  .room-line{flex-basis:100%;margin:.1rem 0 0;color:var(--muted);font-size:.88rem;max-inline-size:66ch}
+  .cards{display:grid;gap:.85rem;grid-template-columns:1fr}
+  @media (min-width:760px){.cards{grid-template-columns:1fr 1fr}}
+  .card{position:relative;border:1px solid var(--line);border-radius:18px;background:linear-gradient(180deg,rgba(255,255,255,.045),rgba(255,255,255,0) 70%),var(--panel);overflow:hidden;transition:border-color .2s ease,box-shadow .2s ease,transform .2s ease}
+  .card::before{content:"";position:absolute;left:0;right:0;top:0;height:3px;background:linear-gradient(90deg,var(--c),transparent 75%);opacity:.9}
+  @media (hover:hover){.card:hover{border-color:var(--c);box-shadow:0 0 36px -12px var(--c);transform:translateY(-3px)}}
+  .card.is-spot{border-color:var(--c);box-shadow:0 0 0 1px var(--c),0 0 48px -12px var(--c)}
+  .cardlink{display:flex;flex-direction:column;gap:.3rem;height:100%;min-height:152px;padding:1rem 1.1rem 1rem;text-decoration:none;color:var(--ink)}
+  .card-inner{padding:1rem 1.1rem 1.05rem}
+  .card-top{display:flex;align-items:center;gap:.55rem;font-family:var(--mono);font-size:.66rem;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);padding-right:6.2rem}
+  .cnum{color:var(--c)}
+  .cname{margin:.25rem 0 .1rem;font-size:1.28rem;font-weight:780;letter-spacing:-.015em;line-height:1.15}
+  .cdesc{margin:0;color:var(--muted);font-size:.88rem;max-inline-size:48ch}
+  .carrow{margin-top:auto;padding-top:.5rem;font-size:1.1rem;color:var(--c);display:inline-block;transition:transform .18s ease}
+  .cardlink:hover .carrow,.cardlink:focus-visible .carrow{transform:translate(3px,-3px)}
+  .card-actions{display:flex;flex-wrap:wrap;gap:.45rem;margin:.7rem 0 0}
+  .spot-tag{position:absolute;top:.78rem;right:.8rem;display:none;font-family:var(--mono);font-size:.56rem;letter-spacing:.09em;text-transform:uppercase;background:var(--c);color:#06070a;padding:.16rem .42rem;border-radius:999px;font-weight:750;white-space:nowrap}
+  .card.is-spot .spot-tag{display:inline-block}
+
+  /* ---------- footer ---------- */
+  .foot{border-top:1px solid var(--line);background:#07070b}
+  .foot-in{max-width:1320px;margin:0 auto;padding:1.6rem clamp(1.25rem,4vw,3.5rem) 2rem;display:flex;flex-wrap:wrap;gap:1rem 2rem;align-items:flex-start;justify-content:space-between}
+  .foot-brand{font-weight:780;margin:0 0 .2rem}
+  .foot p{margin:.15rem 0;color:var(--muted);font-size:.84rem}
+  .foot .fine{max-inline-size:60ch}
+  .foot-links{display:flex;flex-wrap:wrap;gap:.4rem;align-items:center}
+  .foot-links a,.foot-links button{display:inline-flex;align-items:center;min-height:44px;padding:.3rem .7rem;border:1px solid var(--line);border-radius:999px;background:none;color:var(--ink);font:inherit;font-size:.82rem;text-decoration:none;cursor:pointer}
+  .foot-links a:hover,.foot-links button:hover{border-color:var(--cyan)}
+
+  /* ---------- dialog ---------- */
+  dialog{width:min(94vw,640px);max-height:88vh;padding:0;border:1px solid var(--line2);border-radius:18px;background:var(--panel);color:var(--ink)}
+  dialog::backdrop{background:rgba(0,0,0,.7)}
+  .dlg{display:flex;flex-direction:column;max-height:88vh}
+  .dlg-head{display:flex;align-items:center;justify-content:space-between;gap:1rem;padding:.8rem 1rem;border-bottom:1px solid var(--line)}
+  .dlg-head h2{margin:0;font-size:1.1rem}
+  .x{min-width:44px;min-height:44px;border:1px solid var(--line2);border-radius:10px;background:none;color:var(--ink);font-size:1.15rem;cursor:pointer}
+  .xl{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+  .dlg-body{padding:.9rem 1rem 1.1rem;overflow:auto;font-size:.9rem;color:var(--muted)}
+  .dlg-body h3{margin:1rem 0 .25rem;font-size:.95rem;color:var(--ink)}
+  .dlg-body h3:first-child{margin-top:0}
+  .dlg-body p{margin:.2rem 0}
+  .dlg-body a{color:var(--cyan)}
+
+  /* ---------- motion ---------- */
+  .js .reveal{opacity:0;transform:translateY(12px)}
+  .js .reveal.in{opacity:1;transform:none;transition:opacity .7s cubic-bezier(.2,.7,.2,1),transform .7s cubic-bezier(.2,.7,.2,1)}
+  .js .card.reveal.in{transition-delay:var(--d,0ms)}
+  @media (prefers-reduced-motion:reduce){
+    html{scroll-behavior:auto}
+    *,*::before,*::after{animation:none !important;transition:none !important}
+    .aurora i{transform:none}
+    .tk{animation:none;width:auto;overflow-x:auto}
+    .js .reveal{opacity:1 !important;transform:none !important}
+    .btn:hover,.card:hover,.connect-list a:hover{transform:none !important}
+  }
+  @media (max-width:520px){
+    .hero{min-height:0;padding:2rem 0 2.2rem}
+    .hero h1{max-inline-size:100%}
+    .cardlink{min-height:0}
+    .cards{grid-template-columns:1fr}
+    .spot-pill{margin-top:1.1rem}
+    .motto{margin-bottom:1.05rem}
+    .scrollcue{display:none}
+  }
+  @media (max-width:520px) and (max-width:520px){
+    :lang(ta) .hero h1{font-size:clamp(1.55rem,1.2rem + 1.4vw,2.05rem);line-height:1.28}
+  }
+</style>
+</head>
+<body>
+<a class="skip" href="#main" data-en="Skip to content" data-ta="உள்ளடக்கத்திற்குச் செல்">Skip to content</a>
+
+<header class="topbar">
+  <div class="topbar-in">
+    <a class="brand" href="#top"><span class="brand-dot" aria-hidden="true"></span><span>Aravinth Earth</span></a>
+    <nav class="topnav" aria-label="Primary">
+      <a href="#about" data-en="About" data-ta="பற்றி">About</a>
+      <a href="#work" data-en="The work" data-ta="படைப்புகள்">The work</a>
+      <a href="#connect" data-en="Connect" data-ta="தொடர்பு">Connect</a>
+    </nav>
+    <button class="langbtn" id="langBtn" type="button" lang="ta" data-aria-en="Switch language to Tamil" data-aria-ta="மொழியை ஆங்கிலத்திற்கு மாற்று" aria-label="Switch language to Tamil">தமிழ்</button>
+  </div>
+</header>
+
+<main id="main">
+  <section class="hero" id="top" aria-labelledby="hero-title">
+    <div class="aurora" aria-hidden="true"><i class="a1"></i><i class="a2"></i><i class="a3"></i></div>
+    <div class="pointer" aria-hidden="true"></div>
+    <div class="hero-in">
+      <p class="kicker" data-en="Aravinth · apps · tools · games" data-ta="செயலிகள் · கருவிகள் · விளையாட்டுகள்">Aravinth · apps · tools · games</p>
+      <h1 id="hero-title" data-en="I'm Aravinth. I build what I need, then &lt;em class=&quot;glow&quot;&gt;open-source&lt;/em&gt; it." data-ta="நான் அரவிந்த். எனக்குத் தேவையானதை உருவாக்கி, &lt;em class=&quot;glow&quot;&gt;ஓப்பன் சோர்ஸ்&lt;/em&gt; ஆக வெளியிடுகிறேன்.">I'm Aravinth. I build what I need, then <em class="glow">open-source</em> it.</h1>
+      <p class="lede" data-en="Privacy-first apps, browser tools and small games — no accounts, no tracking, no lock-in." data-ta="தனியுரிமைக்கு முன்னுரிமை தரும் செயலிகள், உலாவிக் கருவிகள், சிறிய விளையாட்டுகள் — கணக்கு இல்லை, கண்காணிப்பு இல்லை, பூட்டு இல்லை.">Privacy-first apps, browser tools and small games — no accounts, no tracking, no lock-in.</p>
+      <p class="motto" data-en="“I ask why until the question itself is suspect.”" data-ta="“கேள்வியே சந்தேகமாகும் வரை ஏன் என்று கேட்கிறேன்.”">“I ask why until the question itself is suspect.”</p>
+      <p class="cta">
+        <a class="btn primary" href="#work"><span data-en="See the work" data-ta="படைப்புகளைப் பார்">See the work</span> <span aria-hidden="true">↓</span></a>
+        <a class="btn" href="mailto:aravinth@332321.xyz">Email <span aria-hidden="true">→</span></a>
+        <a class="btn" href="https://github.com/Aravinth-Earth">GitHub <span aria-hidden="true">↗</span></a>
+      </p>
+      <p class="spot-pill"><span class="pd" aria-hidden="true"></span><span class="pl" data-en="In the spotlight" data-ta="சிறப்புக் கவனத்தில்">In the spotlight</span><span id="heroSpot" class="spot-empty">…</span></p>
+    </div>
+    <a class="scrollcue" href="#about" aria-label="Scroll to About" data-aria-en="Scroll to About" data-aria-ta="பற்றி பகுதிக்கு உருட்டு">↓</a>
+  </section>
+
+  <div class="ticker" aria-hidden="true"><div class="tk"><span class="tk-set"><span class="tkitem"><span class="tkname">Payanam</span><span class="tkdot" style="color:#c6ff3d" aria-hidden="true">✦</span></span><span class="tkitem"><span class="tkname">Bookmarks</span><span class="tkdot" style="color:#9b6cff" aria-hidden="true">✦</span></span><span class="tkitem"><span class="tkname">Splitter</span><span class="tkdot" style="color:#9b6cff" aria-hidden="true">✦</span></span><span class="tkitem"><span class="tkname">News</span><span class="tkdot" style="color:#ff4ecd" aria-hidden="true">✦</span></span><span class="tkitem"><span class="tkname">TN Assembly Map</span><span class="tkdot" style="color:#ff4ecd" aria-hidden="true">✦</span></span><span class="tkitem"><span class="tkname">Estimation</span><span class="tkdot" style="color:#22d3ee" aria-hidden="true">✦</span></span><span class="tkitem"><span class="tkname">QA Playground</span><span class="tkdot" style="color:#22d3ee" aria-hidden="true">✦</span></span><span class="tkitem"><span class="tkname">Low Tide</span><span class="tkdot" style="color:#2dd4bf" aria-hidden="true">✦</span></span><span class="tkitem"><span class="tkname">Sweep</span><span class="tkdot" style="color:#ff8a1f" aria-hidden="true">✦</span></span><span class="tkitem"><span class="tkname">Math</span><span class="tkdot" style="color:#ff8a1f" aria-hidden="true">✦</span></span><span class="tkitem"><span class="tkname">Life on Earth</span><span class="tkdot" style="color:#ff8a1f" aria-hidden="true">✦</span></span><span class="tkitem"><span class="tkname">Simon</span><span class="tkdot" style="color:#ff8a1f" aria-hidden="true">✦</span></span><span class="tkitem"><span class="tkname">Pulli</span><span class="tkdot" style="color:#ff8a1f" aria-hidden="true">✦</span></span><span class="tkitem"><span class="tkname">Secret Share</span><span class="tkdot" style="color:#ff4d6d" aria-hidden="true">✦</span></span><span class="tkitem"><span class="tkname">Password Generator</span><span class="tkdot" style="color:#ff4d6d" aria-hidden="true">✦</span></span><span class="tkitem"><span class="tkname">Calculator</span><span class="tkdot" style="color:#ffd23f" aria-hidden="true">✦</span></span><span class="tkitem"><span class="tkname">Reverse Plan</span><span class="tkdot" style="color:#ffd23f" aria-hidden="true">✦</span></span><span class="tkitem"><span class="tkname">Time</span><span class="tkdot" style="color:#ffd23f" aria-hidden="true">✦</span></span><span class="tkitem"><span class="tkname">Today's Date</span><span class="tkdot" style="color:#ffd23f" aria-hidden="true">✦</span></span><span class="tkitem"><span class="tkname">Don't Get Stuck</span><span class="tkdot" style="color:#ffd23f" aria-hidden="true">✦</span></span><span class="tkitem"><span class="tkname">Random Number</span><span class="tkdot" style="color:#ffd23f" aria-hidden="true">✦</span></span><span class="tkitem"><span class="tkname">QR Code</span><span class="tkdot" style="color:#ffd23f" aria-hidden="true">✦</span></span><span class="tkitem"><span class="tkname">Splitter Local</span><span class="tkdot" style="color:#ffd23f" aria-hidden="true">✦</span></span><span class="tkitem"><span class="tkname">Daily Planner</span><span class="tkdot" style="color:#ffd23f" aria-hidden="true">✦</span></span><span class="tkitem"><span class="tkname">Stock Portfolio Split</span><span class="tkdot" style="color:#ffd23f" aria-hidden="true">✦</span></span><span class="tkitem"><span class="tkname">Teach Me</span><span class="tkdot" style="color:#ffd23f" aria-hidden="true">✦</span></span><span class="tkitem"><span class="tkname">Timestamp</span><span class="tkdot" style="color:#5b8cff" aria-hidden="true">✦</span></span></span><span class="tk-set"><span class="tkitem"><span class="tkname">Payanam</span><span class="tkdot" style="color:#c6ff3d" aria-hidden="true">✦</span></span><span class="tkitem"><span class="tkname">Bookmarks</span><span class="tkdot" style="color:#9b6cff" aria-hidden="true">✦</span></span><span class="tkitem"><span class="tkname">Splitter</span><span class="tkdot" style="color:#9b6cff" aria-hidden="true">✦</span></span><span class="tkitem"><span class="tkname">News</span><span class="tkdot" style="color:#ff4ecd" aria-hidden="true">✦</span></span><span class="tkitem"><span class="tkname">TN Assembly Map</span><span class="tkdot" style="color:#ff4ecd" aria-hidden="true">✦</span></span><span class="tkitem"><span class="tkname">Estimation</span><span class="tkdot" style="color:#22d3ee" aria-hidden="true">✦</span></span><span class="tkitem"><span class="tkname">QA Playground</span><span class="tkdot" style="color:#22d3ee" aria-hidden="true">✦</span></span><span class="tkitem"><span class="tkname">Low Tide</span><span class="tkdot" style="color:#2dd4bf" aria-hidden="true">✦</span></span><span class="tkitem"><span class="tkname">Sweep</span><span class="tkdot" style="color:#ff8a1f" aria-hidden="true">✦</span></span><span class="tkitem"><span class="tkname">Math</span><span class="tkdot" style="color:#ff8a1f" aria-hidden="true">✦</span></span><span class="tkitem"><span class="tkname">Life on Earth</span><span class="tkdot" style="color:#ff8a1f" aria-hidden="true">✦</span></span><span class="tkitem"><span class="tkname">Simon</span><span class="tkdot" style="color:#ff8a1f" aria-hidden="true">✦</span></span><span class="tkitem"><span class="tkname">Pulli</span><span class="tkdot" style="color:#ff8a1f" aria-hidden="true">✦</span></span><span class="tkitem"><span class="tkname">Secret Share</span><span class="tkdot" style="color:#ff4d6d" aria-hidden="true">✦</span></span><span class="tkitem"><span class="tkname">Password Generator</span><span class="tkdot" style="color:#ff4d6d" aria-hidden="true">✦</span></span><span class="tkitem"><span class="tkname">Calculator</span><span class="tkdot" style="color:#ffd23f" aria-hidden="true">✦</span></span><span class="tkitem"><span class="tkname">Reverse Plan</span><span class="tkdot" style="color:#ffd23f" aria-hidden="true">✦</span></span><span class="tkitem"><span class="tkname">Time</span><span class="tkdot" style="color:#ffd23f" aria-hidden="true">✦</span></span><span class="tkitem"><span class="tkname">Today's Date</span><span class="tkdot" style="color:#ffd23f" aria-hidden="true">✦</span></span><span class="tkitem"><span class="tkname">Don't Get Stuck</span><span class="tkdot" style="color:#ffd23f" aria-hidden="true">✦</span></span><span class="tkitem"><span class="tkname">Random Number</span><span class="tkdot" style="color:#ffd23f" aria-hidden="true">✦</span></span><span class="tkitem"><span class="tkname">QR Code</span><span class="tkdot" style="color:#ffd23f" aria-hidden="true">✦</span></span><span class="tkitem"><span class="tkname">Splitter Local</span><span class="tkdot" style="color:#ffd23f" aria-hidden="true">✦</span></span><span class="tkitem"><span class="tkname">Daily Planner</span><span class="tkdot" style="color:#ffd23f" aria-hidden="true">✦</span></span><span class="tkitem"><span class="tkname">Stock Portfolio Split</span><span class="tkdot" style="color:#ffd23f" aria-hidden="true">✦</span></span><span class="tkitem"><span class="tkname">Teach Me</span><span class="tkdot" style="color:#ffd23f" aria-hidden="true">✦</span></span><span class="tkitem"><span class="tkname">Timestamp</span><span class="tkdot" style="color:#5b8cff" aria-hidden="true">✦</span></span></span></div></div>
+
+  <section class="section wrap" id="about" aria-labelledby="about-title">
+    <p class="kicker">01 — About</p>
+    <div class="about-grid">
+      <div class="about-lead"><h2 id="about-title" data-en="The tools I wanted to exist." data-ta="நான் விரும்பிய கருவிகள்.">The tools I wanted to exist.</h2></div>
+      <div class="about-body">
+            <p data-en="Most of what is here began as a problem I had myself: a journal that would not leave my phone, a bill splitter that did not ask for an account. I build the tool I want, use it, and put it up here." data-ta="இங்குள்ள பெரும்பாலானவை என் சொந்தப் பிரச்சினைகளிலிருந்தே தொடங்கின: போனை விட்டு வெளியேறாத ஒரு நாட்குறிப்பு, கணக்கு கேட்காத ஒரு பில் பங்கீடு. எனக்குத் தேவையான கருவியை உருவாக்கி, பயன்படுத்தி, இங்கே வைக்கிறேன்.">Most of what is here began as a problem I had myself: a journal that would not leave my phone, a bill splitter that did not ask for an account. I build the tool I want, use it, and put it up here.</p>
+            <p data-en="The stack doesn't matter; test it, then ship it. When something turns out useful I open-source it, so anyone can pick it up and combine it with their own pieces." data-ta="ஸ்டாக் எதுவானாலும் சரி; சோதித்து, பிறகு வெளியிடு. ஏதாவது பயனுள்ளதாக மாறினால் அதை ஓப்பன் சோர்ஸ் ஆக்குகிறேன் — யாரும் எடுத்து, தங்கள் துண்டுகளுடன் இணைத்துக் கொள்ளலாம்.">The stack doesn't matter; test it, then ship it. When something turns out useful I open-source it, so anyone can pick it up and combine it with their own pieces.</p>
+      </div>
+    </div>
+    <ul class="facts">
+      <div class="fact"><dt data-en="Private" data-ta="தனியுரிமை">Private</dt><dd data-en="No account to create. Data stays on your device — sealed in the browser or encrypted on the phone." data-ta="கணக்கு உருவாக்க வேண்டாம். தரவு உங்கள் சாதனத்திலேயே இருக்கும் — உலாவியில் பூட்டப்பட்டதாக அல்லது போனில் மறையாக்கப்பட்டதாக.">No account to create. Data stays on your device — sealed in the browser or encrypted on the phone.</dd></div>
+      <div class="fact"><dt data-en="Small" data-ta="சிறியது">Small</dt><dd data-en="One job per page, standard options first. Test it, then ship it." data-ta="ஒரு பக்கத்திற்கு ஒரு வேலை; முதலில் நிலையான வழிகள். சோதித்து, பிறகு வெளியிடு.">One job per page, standard options first. Test it, then ship it.</dd></div>
+      <div class="fact"><dt data-en="Open" data-ta="திறந்தது">Open</dt><dd data-en="Open-source: take a piece, change it, combine it — no lock-in." data-ta="ஓப்பன் சோர்ஸ்: ஒரு துண்டை எடு, மாற்று, இணைத்துக் கொள் — பூட்டு இல்லை.">Open-source: take a piece, change it, combine it — no lock-in.</dd></div>
+    </ul>
+    <div class="now">
+      <span class="kicker" style="margin:0" data-en="Now" data-ta="இப்போது">Now</span>
+      <span class="badge" data-en="Draft copy" data-ta="வரைவு உரை">Draft copy</span>
+      <p><a href="https://payanam.332321.xyz/">Payanam</a> — <span data-en="Tasks, habits and journaling, encrypted on the phone." data-ta="பணிகள், பழக்கங்கள், நாட்குறிப்பு — மொபைலிலேயே மறையாக்கப்பட்டவை.">Tasks, habits and journaling, encrypted on the phone.</span> <a href="https://f-droid.org/packages/io.payanam/" data-en="On F-Droid" data-ta="F-Droid-இல்">On F-Droid <span aria-hidden="true">↗</span></a></p>
+    </div>
+  </section>
+
+  <section class="section wrap" id="connect" aria-labelledby="connect-title">
+    <p class="kicker" data-en="Elsewhere" data-ta="வேறு இடங்கள்">Elsewhere</p>
+    <h2 id="connect-title" data-en="Where to find me." data-ta="என்னை எங்கே காணலாம்.">Where to find me.</h2>
+    <ul class="connect-list">
+      <li><a href="https://github.com/Aravinth-Earth"><span class="cname">GitHub</span><span class="cdetail">github.com/Aravinth-Earth</span></a></li>
+      <li><a href="https://gitlab.com/Aravinth-Earth"><span class="cname">GitLab</span><span class="cdetail">gitlab.com/Aravinth-Earth</span></a></li>
+      <li><a href="https://linkedin.com/in/aravinth-shanmugam"><span class="cname">LinkedIn</span><span class="cdetail">linkedin.com/in/aravinth-shanmugam</span></a></li>
+      <li><a href="https://x.com/aravinth_earth"><span class="cname">X</span><span class="cdetail">x.com/aravinth_earth</span></a></li>
+      <li><a href="mailto:aravinth@332321.xyz"><span class="cname">Email</span><span class="cdetail">aravinth@332321.xyz</span></a></li>
+    </ul>
+  </section>
+
+  <section class="work" id="work" aria-labelledby="work-title">
+    <div class="work-head">
+      <p class="kicker">02 — What I've done</p>
+      <h2 id="work-title" data-en="The index" data-ta="பட்டியல்">The index</h2>
+      <p class="work-intro" data-en="One Android app, ten web products and sixteen browser tools — 27 projects, grouped into nine rooms." data-ta="ஒரு Android செயலி, பத்து இணையத் தயாரிப்புகள், பதினாறு உலாவிக் கருவிகள் — 27 திட்டங்கள், ஒன்பது அறைகளாக.">One Android app, ten web products and sixteen browser tools — 27 projects, grouped into nine rooms.</p>
+    </div>
+    <div class="work-grid">
+      <aside class="rail" aria-label="All work — jump to a project">
+        <div class="rail-head"><span data-en="All 27 works" data-ta="27 படைப்புகள்">All 27 works</span><span>27</span></div>
+        <div class="rail-scroll" id="railScroll">
+      <div class="rgroup" style="--c:#c6ff3d">
+        <div class="rgrouphead"><span class="rdot" aria-hidden="true"></span><span data-en="App" data-ta="செயலி">App</span><span class="rnum">I</span><span class="rcount">1</span></div>
+        <a class="rlink" href="#w-01" data-no="01"><span class="rn">01</span><span class="rname">Payanam</span></a>
+      </div>
+      <div class="rgroup" style="--c:#9b6cff">
+        <div class="rgrouphead"><span class="rdot" aria-hidden="true"></span><span data-en="Privacy" data-ta="தனியுரிமை">Privacy</span><span class="rnum">II</span><span class="rcount">2</span></div>
+        <a class="rlink" href="#w-02" data-no="02"><span class="rn">02</span><span class="rname">Bookmarks</span></a>
+        <a class="rlink" href="#w-04" data-no="04"><span class="rn">04</span><span class="rname">Splitter</span></a>
+      </div>
+      <div class="rgroup" style="--c:#ff4ecd">
+        <div class="rgrouphead"><span class="rdot" aria-hidden="true"></span><span data-en="Media" data-ta="ஊடகம்">Media</span><span class="rnum">III</span><span class="rcount">2</span></div>
+        <a class="rlink" href="#w-03" data-no="03"><span class="rn">03</span><span class="rname">News</span></a>
+        <a class="rlink" href="#w-10" data-no="10"><span class="rn">10</span><span class="rname">TN Assembly Map</span></a>
+      </div>
+      <div class="rgroup" style="--c:#22d3ee">
+        <div class="rgrouphead"><span class="rdot" aria-hidden="true"></span><span data-en="Work" data-ta="பணி">Work</span><span class="rnum">IV</span><span class="rcount">2</span></div>
+        <a class="rlink" href="#w-05" data-no="05"><span class="rn">05</span><span class="rname">Estimation</span></a>
+        <a class="rlink" href="#w-11" data-no="11"><span class="rn">11</span><span class="rname">QA Playground</span></a>
+      </div>
+      <div class="rgroup" style="--c:#2dd4bf">
+        <div class="rgrouphead"><span class="rdot" aria-hidden="true"></span><span data-en="Calm" data-ta="அமைதி">Calm</span><span class="rnum">V</span><span class="rcount">1</span></div>
+        <a class="rlink" href="#w-06" data-no="06"><span class="rn">06</span><span class="rname">Low Tide</span></a>
+      </div>
+      <div class="rgroup" style="--c:#ff8a1f">
+        <div class="rgrouphead"><span class="rdot" aria-hidden="true"></span><span data-en="Play" data-ta="விளையாட்டு">Play</span><span class="rnum">VI</span><span class="rcount">5</span></div>
+        <a class="rlink" href="#w-07" data-no="07"><span class="rn">07</span><span class="rname">Sweep</span></a>
+        <a class="rlink" href="#w-08" data-no="08"><span class="rn">08</span><span class="rname">Math</span></a>
+        <a class="rlink" href="#w-09" data-no="09"><span class="rn">09</span><span class="rname">Life on Earth</span></a>
+        <a class="rlink" href="#w-14" data-no="14"><span class="rn">14</span><span class="rname">Simon</span></a>
+        <a class="rlink" href="#w-27" data-no="27"><span class="rn">27</span><span class="rname">Pulli</span></a>
+      </div>
+      <div class="rgroup" style="--c:#ff4d6d">
+        <div class="rgrouphead"><span class="rdot" aria-hidden="true"></span><span data-en="Security" data-ta="பாதுகாப்பு">Security</span><span class="rnum">VII</span><span class="rcount">2</span></div>
+        <a class="rlink" href="#w-12" data-no="12"><span class="rn">12</span><span class="rname">Secret Share</span></a>
+        <a class="rlink" href="#w-13" data-no="13"><span class="rn">13</span><span class="rname">Password Generator</span></a>
+      </div>
+      <div class="rgroup" style="--c:#ffd23f">
+        <div class="rgrouphead"><span class="rdot" aria-hidden="true"></span><span data-en="Everyday" data-ta="அன்றாடம்">Everyday</span><span class="rnum">VIII</span><span class="rcount">11</span></div>
+        <a class="rlink" href="#w-15" data-no="15"><span class="rn">15</span><span class="rname">Calculator</span></a>
+        <a class="rlink" href="#w-16" data-no="16"><span class="rn">16</span><span class="rname">Reverse Plan</span></a>
+        <a class="rlink" href="#w-17" data-no="17"><span class="rn">17</span><span class="rname">Time</span></a>
+        <a class="rlink" href="#w-19" data-no="19"><span class="rn">19</span><span class="rname">Today's Date</span></a>
+        <a class="rlink" href="#w-20" data-no="20"><span class="rn">20</span><span class="rname">Don't Get Stuck</span></a>
+        <a class="rlink" href="#w-21" data-no="21"><span class="rn">21</span><span class="rname">Random Number</span></a>
+        <a class="rlink" href="#w-22" data-no="22"><span class="rn">22</span><span class="rname">QR Code</span></a>
+        <a class="rlink" href="#w-23" data-no="23"><span class="rn">23</span><span class="rname">Splitter Local</span></a>
+        <a class="rlink" href="#w-24" data-no="24"><span class="rn">24</span><span class="rname">Daily Planner</span></a>
+        <a class="rlink" href="#w-25" data-no="25"><span class="rn">25</span><span class="rname">Stock Portfolio Split</span></a>
+        <a class="rlink" href="#w-26" data-no="26"><span class="rn">26</span><span class="rname">Teach Me</span></a>
+      </div>
+      <div class="rgroup" style="--c:#5b8cff">
+        <div class="rgrouphead"><span class="rdot" aria-hidden="true"></span><span data-en="Developer" data-ta="டெவலப்பர்">Developer</span><span class="rnum">IX</span><span class="rcount">1</span></div>
+        <a class="rlink" href="#w-18" data-no="18"><span class="rn">18</span><span class="rname">Timestamp</span></a>
+      </div>
+        </div>
+      </aside>
+      <div class="work-main">
+        <div class="spotbar" role="group" aria-labelledby="spotbar-k">
+          <div>
+            <p class="spot-k" id="spotbar-k"><span class="spotdot" aria-hidden="true"></span><span data-en="In the spotlight" data-ta="சிறப்புக் கவனத்தில்">In the spotlight</span></p>
+            <p class="spot-picks" id="spotPicks"><span class="spot-empty">…</span></p>
+          </div>
+          <div class="spot-actions">
+            <button class="btn small" id="shuffleBtn" type="button"><span data-en="Shuffle" data-ta="வேறு தேர்வு">Shuffle</span> <span aria-hidden="true">⟳</span></button>
+          </div>
+        </div>
+        <p class="sr-only" id="spotStatus" role="status" aria-live="polite"></p>
+    <section class="room reveal" id="room-app" aria-labelledby="rh-room-app" style="--c:#c6ff3d">
+      <div class="room-head">
+        <span class="room-num" aria-hidden="true">I</span>
+        <h3 id="rh-room-app" data-en="App" data-ta="செயலி">App</h3>
+        <span class="room-count">1</span>
+        <p class="room-line" data-en="The one Android app — tasks, habits and journaling, encrypted on the phone." data-ta="ஒரே ஒரு Android செயலி — பணிகள், பழக்கங்கள், நாட்குறிப்பு; மொபைலிலேயே மறையாக்கப்பட்டவை.">The one Android app — tasks, habits and journaling, encrypted on the phone.</p>
+      </div>
+      <div class="cards">
+        <article class="card card--flagship" id="w-01" data-no="01" data-name="Payanam" style="--c:#c6ff3d">
+          <div class="card-inner">
+            <div class="card-top"><span class="cnum">01</span><span class="croom" data-en="App" data-ta="செயலி">App</span></div>
+            <h4 class="cname">Payanam</h4>
+            <p class="cdesc" data-en="Tasks, habits and journaling, encrypted on the phone." data-ta="பணிகள், பழக்கங்கள், நாட்குறிப்பு — மொபைலிலேயே மறையாக்கப்பட்டவை.">Tasks, habits and journaling, encrypted on the phone.</p>
+            <p class="card-actions"><a class="btn small" href="https://payanam.332321.xyz/">Payanam <span aria-hidden="true">↗</span></a><a class="btn small" href="https://f-droid.org/packages/io.payanam/">On F-Droid <span aria-hidden="true">↗</span></a></p>
+          </div>
+          <span class="spot-tag" data-en="In the spotlight" data-ta="சிறப்புக் கவனத்தில்">In the spotlight</span>
+        </article>
+      </div>
+    </section>
+    <section class="room reveal" id="room-privacy" aria-labelledby="rh-room-privacy" style="--c:#9b6cff">
+      <div class="room-head">
+        <span class="room-num" aria-hidden="true">II</span>
+        <h3 id="rh-room-privacy" data-en="Privacy" data-ta="தனியுரிமை">Privacy</h3>
+        <span class="room-count">2</span>
+        <p class="room-line" data-en="Two tools that keep your data sealed in your own browser." data-ta="உங்கள் தரவை உங்கள் உலாவியிலேயே பூட்டி வைக்கும் இரண்டு கருவிகள்.">Two tools that keep your data sealed in your own browser.</p>
+      </div>
+      <div class="cards">
+        <article class="card" id="w-02" data-no="02" data-name="Bookmarks" style="--c:#9b6cff">
+          <a class="cardlink" href="https://bookmarks.332321.xyz/">
+            <span class="card-top"><span class="cnum">02</span><span class="croom" data-en="Privacy" data-ta="தனியுரிமை">Privacy</span></span>
+            <h4 class="cname">Bookmarks</h4>
+            <p class="cdesc" data-en="A vault sealed in your browser." data-ta="உங்கள் உலாவியிலேயே பூட்டப்பட்ட ஒரு பெட்டகம்.">A vault sealed in your browser.</p>
+            <span class="carrow" aria-hidden="true">↗</span>
+          </a>
+          <span class="spot-tag" data-en="In the spotlight" data-ta="சிறப்புக் கவனத்தில்">In the spotlight</span>
+        </article>
+        <article class="card" id="w-04" data-no="04" data-name="Splitter" style="--c:#9b6cff">
+          <a class="cardlink" href="https://expense-splitter.332321.xyz/">
+            <span class="card-top"><span class="cnum">04</span><span class="croom" data-en="Privacy" data-ta="தனியுரிமை">Privacy</span></span>
+            <h4 class="cname">Splitter</h4>
+            <p class="cdesc" data-en="Shared expenses, sealed in the browser." data-ta="பகிரப்பட்ட செலவுகள், உலாவியிலேயே பூட்டப்பட்டவை.">Shared expenses, sealed in the browser.</p>
+            <span class="carrow" aria-hidden="true">↗</span>
+          </a>
+          <span class="spot-tag" data-en="In the spotlight" data-ta="சிறப்புக் கவனத்தில்">In the spotlight</span>
+        </article>
+      </div>
+    </section>
+    <section class="room reveal" id="room-media" aria-labelledby="rh-room-media" style="--c:#ff4ecd">
+      <div class="room-head">
+        <span class="room-num" aria-hidden="true">III</span>
+        <h3 id="rh-room-media" data-en="Media" data-ta="ஊடகம்">Media</h3>
+        <span class="room-count">2</span>
+        <p class="room-line" data-en="Tamil news, live — and 74 years of Tamil Nadu governments mapped to constituencies." data-ta="தமிழ் செய்திகள் நேரலையில் — 74 ஆண்டுகால தமிழ்நாடு அரசுகள் தொகுதிகளுடன் வரைபடமாக.">Tamil news, live — and 74 years of Tamil Nadu governments mapped to constituencies.</p>
+      </div>
+      <div class="cards">
+        <article class="card" id="w-03" data-no="03" data-name="News" style="--c:#ff4ecd">
+          <a class="cardlink" href="https://news.332321.xyz/">
+            <span class="card-top"><span class="cnum">03</span><span class="croom" data-en="Media" data-ta="ஊடகம்">Media</span></span>
+            <h4 class="cname">News</h4>
+            <p class="cdesc" data-en="Tamil news streams, live." data-ta="தமிழ் செய்தி நேரலைகள்.">Tamil news streams, live.</p>
+            <span class="carrow" aria-hidden="true">↗</span>
+          </a>
+          <span class="spot-tag" data-en="In the spotlight" data-ta="சிறப்புக் கவனத்தில்">In the spotlight</span>
+        </article>
+        <article class="card" id="w-10" data-no="10" data-name="TN Assembly Map" style="--c:#ff4ecd">
+          <a class="cardlink" href="https://tn.332321.xyz/">
+            <span class="card-top"><span class="cnum">10</span><span class="croom" data-en="Media" data-ta="ஊடகம்">Media</span></span>
+            <h4 class="cname">TN Assembly Map</h4>
+            <p class="cdesc" data-en="74 years of Tamil Nadu governments, ministers mapped to constituencies." data-ta="74 ஆண்டுகால தமிழ்நாடு அரசுகள்; அமைச்சர்கள் தொகுதிகளுடன் வரைபடமாக.">74 years of Tamil Nadu governments, ministers mapped to constituencies.</p>
+            <span class="carrow" aria-hidden="true">↗</span>
+          </a>
+          <span class="spot-tag" data-en="In the spotlight" data-ta="சிறப்புக் கவனத்தில்">In the spotlight</span>
+        </article>
+      </div>
+    </section>
+    <section class="room reveal" id="room-work" aria-labelledby="rh-room-work" style="--c:#22d3ee">
+      <div class="room-head">
+        <span class="room-num" aria-hidden="true">IV</span>
+        <h3 id="rh-room-work" data-en="Work" data-ta="பணி">Work</h3>
+        <span class="room-count">2</span>
+        <p class="room-line" data-en="Two tools for the people who build and test software." data-ta="மென்பொருள் உருவாக்குபவர்களுக்கும் சோதிப்பவர்களுக்கும் இரண்டு கருவிகள்.">Two tools for the people who build and test software.</p>
+      </div>
+      <div class="cards">
+        <article class="card" id="w-05" data-no="05" data-name="Estimation" style="--c:#22d3ee">
+          <a class="cardlink" href="https://estimate.332321.xyz/">
+            <span class="card-top"><span class="cnum">05</span><span class="croom" data-en="Work" data-ta="பணி">Work</span></span>
+            <h4 class="cname">Estimation</h4>
+            <p class="cdesc" data-en="Planning poker for dev and QA." data-ta="டெவலப்பருக்கும் QA-க்கும் பிளானிங் போக்கர்.">Planning poker for dev and QA.</p>
+            <span class="carrow" aria-hidden="true">↗</span>
+          </a>
+          <span class="spot-tag" data-en="In the spotlight" data-ta="சிறப்புக் கவனத்தில்">In the spotlight</span>
+        </article>
+        <article class="card" id="w-11" data-no="11" data-name="QA Playground" style="--c:#22d3ee">
+          <a class="cardlink" href="https://qa.332321.xyz/">
+            <span class="card-top"><span class="cnum">11</span><span class="croom" data-en="Work" data-ta="பணி">Work</span></span>
+            <h4 class="cname">QA Playground</h4>
+            <p class="cdesc" data-en="Fifteen pages of odd widgets to practise test automation." data-ta="சோதனை ஆட்டோமேஷன் பயிற்சிக்கு 15 விசித்திர விட்ஜெட் பக்கங்கள்.">Fifteen pages of odd widgets to practise test automation.</p>
+            <span class="carrow" aria-hidden="true">↗</span>
+          </a>
+          <span class="spot-tag" data-en="In the spotlight" data-ta="சிறப்புக் கவனத்தில்">In the spotlight</span>
+        </article>
+      </div>
+    </section>
+    <section class="room reveal" id="room-calm" aria-labelledby="rh-room-calm" style="--c:#2dd4bf">
+      <div class="room-head">
+        <span class="room-num" aria-hidden="true">V</span>
+        <h3 id="rh-room-calm" data-en="Calm" data-ta="அமைதி">Calm</h3>
+        <span class="room-count">1</span>
+        <p class="room-line" data-en="One quiet place for loud days." data-ta="சத்தமான நாட்களுக்கு ஒரு அமைதியான இடம்.">One quiet place for loud days.</p>
+      </div>
+      <div class="cards">
+        <article class="card" id="w-06" data-no="06" data-name="Low Tide" style="--c:#2dd4bf">
+          <a class="cardlink" href="https://neithal.332321.xyz/">
+            <span class="card-top"><span class="cnum">06</span><span class="croom" data-en="Calm" data-ta="அமைதி">Calm</span></span>
+            <h4 class="cname">Low Tide</h4>
+            <p class="cdesc" data-en="A quiet place for loud days." data-ta="சத்தமான நாட்களுக்கு ஒரு அமைதியான இடம்.">A quiet place for loud days.</p>
+            <span class="carrow" aria-hidden="true">↗</span>
+          </a>
+          <span class="spot-tag" data-en="In the spotlight" data-ta="சிறப்புக் கவனத்தில்">In the spotlight</span>
+        </article>
+      </div>
+    </section>
+    <section class="room reveal" id="room-play" aria-labelledby="rh-room-play" style="--c:#ff8a1f">
+      <div class="room-head">
+        <span class="room-num" aria-hidden="true">VI</span>
+        <h3 id="rh-room-play" data-en="Play" data-ta="விளையாட்டு">Play</h3>
+        <span class="room-count">5</span>
+        <p class="room-line" data-en="Small games and one interactive art piece." data-ta="சிறிய விளையாட்டுகளும் ஒரு ஊடாடும் கலைப்படைப்பும்.">Small games and one interactive art piece.</p>
+      </div>
+      <div class="cards">
+        <article class="card" id="w-07" data-no="07" data-name="Sweep" style="--c:#ff8a1f">
+          <a class="cardlink" href="https://calm.332321.xyz/">
+            <span class="card-top"><span class="cnum">07</span><span class="croom" data-en="Play" data-ta="விளையாட்டு">Play</span></span>
+            <h4 class="cname">Sweep</h4>
+            <p class="cdesc" data-en="A calm attention game — find the target on the grid." data-ta="அமைதியான கவன விளையாட்டு — கட்டத்தில் இலக்கைக் கண்டுபிடி.">A calm attention game — find the target on the grid.</p>
+            <span class="carrow" aria-hidden="true">↗</span>
+          </a>
+          <span class="spot-tag" data-en="In the spotlight" data-ta="சிறப்புக் கவனத்தில்">In the spotlight</span>
+        </article>
+        <article class="card" id="w-08" data-no="08" data-name="Math" style="--c:#ff8a1f">
+          <a class="cardlink" href="https://math.332321.xyz/">
+            <span class="card-top"><span class="cnum">08</span><span class="croom" data-en="Play" data-ta="விளையாட்டு">Play</span></span>
+            <h4 class="cname">Math</h4>
+            <p class="cdesc" data-en="Practice arithmetic at your own pace." data-ta="உங்கள் வேகத்தில் கணக்கைப் பயிற்சி செய்.">Practice arithmetic at your own pace.</p>
+            <span class="carrow" aria-hidden="true">↗</span>
+          </a>
+          <span class="spot-tag" data-en="In the spotlight" data-ta="சிறப்புக் கவனத்தில்">In the spotlight</span>
+        </article>
+        <article class="card" id="w-09" data-no="09" data-name="Life on Earth" style="--c:#ff8a1f">
+          <a class="cardlink" href="https://life.332321.xyz/">
+            <span class="card-top"><span class="cnum">09</span><span class="croom" data-en="Play" data-ta="விளையாட்டு">Play</span></span>
+            <h4 class="cname">Life on Earth</h4>
+            <p class="cdesc" data-en="An interactive art piece: drifting shapes, quotes, forest sound." data-ta="ஊடாடும் கலைப்படைப்பு: மிதக்கும் வடிவங்கள், மேற்கோள்கள், காட்டின் ஒலி.">An interactive art piece: drifting shapes, quotes, forest sound.</p>
+            <span class="carrow" aria-hidden="true">↗</span>
+          </a>
+          <span class="spot-tag" data-en="In the spotlight" data-ta="சிறப்புக் கவனத்தில்">In the spotlight</span>
+        </article>
+        <article class="card" id="w-14" data-no="14" data-name="Simon" style="--c:#ff8a1f">
+          <a class="cardlink" href="https://tools.332321.xyz/simon-game/">
+            <span class="card-top"><span class="cnum">14</span><span class="croom" data-en="Play" data-ta="விளையாட்டு">Play</span></span>
+            <h4 class="cname">Simon</h4>
+            <p class="cdesc" data-en="Four pads, one growing sequence, best run kept on the device." data-ta="நான்கு தட்டுகள், வளரும் ஒரு வரிசை; சிறந்த ஸ்கோர் சாதனத்திலேயே.">Four pads, one growing sequence, best run kept on the device.</p>
+            <span class="carrow" aria-hidden="true">↗</span>
+          </a>
+          <span class="spot-tag" data-en="In the spotlight" data-ta="சிறப்புக் கவனத்தில்">In the spotlight</span>
+        </article>
+        <article class="card" id="w-27" data-no="27" data-name="Pulli" style="--c:#ff8a1f">
+          <a class="cardlink" href="https://tools.332321.xyz/pulli/">
+            <span class="card-top"><span class="cnum">27</span><span class="croom" data-en="Play" data-ta="விளையாட்டு">Play</span></span>
+            <h4 class="cname">Pulli</h4>
+            <p class="cdesc" data-en="Loop a line around dots; the sheet fills." data-ta="புள்ளிகளைச் சுற்றி கோட்டை வளை; தாள் நிரம்பும்.">Loop a line around dots; the sheet fills.</p>
+            <span class="carrow" aria-hidden="true">↗</span>
+          </a>
+          <span class="spot-tag" data-en="In the spotlight" data-ta="சிறப்புக் கவனத்தில்">In the spotlight</span>
+        </article>
+      </div>
+    </section>
+    <section class="room reveal" id="room-security" aria-labelledby="rh-room-security" style="--c:#ff4d6d">
+      <div class="room-head">
+        <span class="room-num" aria-hidden="true">VII</span>
+        <h3 id="rh-room-security" data-en="Security" data-ta="பாதுகாப்பு">Security</h3>
+        <span class="room-count">2</span>
+        <p class="room-line" data-en="Encryption that stays in the page." data-ta="பக்கத்திற்குள்ளேயே இருக்கும் மறையாக்கம்.">Encryption that stays in the page.</p>
+      </div>
+      <div class="cards">
+        <article class="card" id="w-12" data-no="12" data-name="Secret Share" style="--c:#ff4d6d">
+          <a class="cardlink" href="https://tools.332321.xyz/secret-share/">
+            <span class="card-top"><span class="cnum">12</span><span class="croom" data-en="Security" data-ta="பாதுகாப்பு">Security</span></span>
+            <h4 class="cname">Secret Share</h4>
+            <p class="cdesc" data-en="AES-GCM and PBKDF2 in the page; the key never leaves it." data-ta="AES-GCM, PBKDF2 பக்கத்திற்குள்ளேயே; விசை அதை விட்டு வெளியேறாது.">AES-GCM and PBKDF2 in the page; the key never leaves it.</p>
+            <span class="carrow" aria-hidden="true">↗</span>
+          </a>
+          <span class="spot-tag" data-en="In the spotlight" data-ta="சிறப்புக் கவனத்தில்">In the spotlight</span>
+        </article>
+        <article class="card" id="w-13" data-no="13" data-name="Password Generator" style="--c:#ff4d6d">
+          <a class="cardlink" href="https://tools.332321.xyz/password-generator/">
+            <span class="card-top"><span class="cnum">13</span><span class="croom" data-en="Security" data-ta="பாதுகாப்பு">Security</span></span>
+            <h4 class="cname">Password Generator</h4>
+            <p class="cdesc" data-en="Entropy and passphrases, with the crack time shown rather than estimated by feel." data-ta="என்ட்ரோபி, கடவுச்சொற்றொடர்கள்; உடைக்கும் நேரம் ஊகத்தால் அல்ல, காட்டப்படுகிறது.">Entropy and passphrases, with the crack time shown rather than estimated by feel.</p>
+            <span class="carrow" aria-hidden="true">↗</span>
+          </a>
+          <span class="spot-tag" data-en="In the spotlight" data-ta="சிறப்புக் கவனத்தில்">In the spotlight</span>
+        </article>
+      </div>
+    </section>
+    <section class="room reveal" id="room-everyday" aria-labelledby="rh-room-everyday" style="--c:#ffd23f">
+      <div class="room-head">
+        <span class="room-num" aria-hidden="true">VIII</span>
+        <h3 id="rh-room-everyday" data-en="Everyday" data-ta="அன்றாடம்">Everyday</h3>
+        <span class="room-count">11</span>
+        <p class="room-line" data-en="Eleven everyday utilities — arithmetic, time, dates, QR codes, planners and bills." data-ta="பதினொரு அன்றாடக் கருவிகள் — கணக்கு, நேரம், தேதிகள், QR குறியீடுகள், திட்ட அட்டவணை, பில்.">Eleven everyday utilities — arithmetic, time, dates, QR codes, planners and bills.</p>
+      </div>
+      <div class="cards">
+        <article class="card" id="w-15" data-no="15" data-name="Calculator" style="--c:#ffd23f">
+          <a class="cardlink" href="https://tools.332321.xyz/calculator/">
+            <span class="card-top"><span class="cnum">15</span><span class="croom" data-en="Everyday" data-ta="அன்றாடம்">Everyday</span></span>
+            <h4 class="cname">Calculator</h4>
+            <p class="cdesc" data-en="Quick arithmetic, nothing else." data-ta="விரைவுக் கணக்கு, வேறு எதுவும் இல்லை.">Quick arithmetic, nothing else.</p>
+            <span class="carrow" aria-hidden="true">↗</span>
+          </a>
+          <span class="spot-tag" data-en="In the spotlight" data-ta="சிறப்புக் கவனத்தில்">In the spotlight</span>
+        </article>
+        <article class="card" id="w-16" data-no="16" data-name="Reverse Plan" style="--c:#ffd23f">
+          <a class="cardlink" href="https://tools.332321.xyz/reverse-planning/">
+            <span class="card-top"><span class="cnum">16</span><span class="croom" data-en="Everyday" data-ta="அன்றாடம்">Everyday</span></span>
+            <h4 class="cname">Reverse Plan</h4>
+            <p class="cdesc" data-en="Work backwards from a date." data-ta="ஒரு தேதியிலிருந்து பின்னோக்கிக் கணக்கிடு.">Work backwards from a date.</p>
+            <span class="carrow" aria-hidden="true">↗</span>
+          </a>
+          <span class="spot-tag" data-en="In the spotlight" data-ta="சிறப்புக் கவனத்தில்">In the spotlight</span>
+        </article>
+        <article class="card" id="w-17" data-no="17" data-name="Time" style="--c:#ffd23f">
+          <a class="cardlink" href="https://tools.332321.xyz/time/">
+            <span class="card-top"><span class="cnum">17</span><span class="croom" data-en="Everyday" data-ta="அன்றாடம்">Everyday</span></span>
+            <h4 class="cname">Time</h4>
+            <p class="cdesc" data-en="Clock, countdown, timer and stopwatch, together." data-ta="கடிகாரம், கவுண்டவுன், டைமர் மற்றும் ஸ்டாப்வாட்ச் — அனைத்தும் ஒரே இடத்தில்.">Clock, countdown, timer and stopwatch, together.</p>
+            <span class="carrow" aria-hidden="true">↗</span>
+          </a>
+          <span class="spot-tag" data-en="In the spotlight" data-ta="சிறப்புக் கவனத்தில்">In the spotlight</span>
+        </article>
+        <article class="card" id="w-19" data-no="19" data-name="Today's Date" style="--c:#ffd23f">
+          <a class="cardlink" href="https://tools.332321.xyz/today-date/">
+            <span class="card-top"><span class="cnum">19</span><span class="croom" data-en="Everyday" data-ta="அன்றாடம்">Everyday</span></span>
+            <h4 class="cname">Today's Date</h4>
+            <p class="cdesc" data-en="English and Tamil calendar." data-ta="ஆங்கில, தமிழ் நாட்காட்டிகள்.">English and Tamil calendar.</p>
+            <span class="carrow" aria-hidden="true">↗</span>
+          </a>
+          <span class="spot-tag" data-en="In the spotlight" data-ta="சிறப்புக் கவனத்தில்">In the spotlight</span>
+        </article>
+        <article class="card" id="w-20" data-no="20" data-name="Don't Get Stuck" style="--c:#ffd23f">
+          <a class="cardlink" href="https://tools.332321.xyz/decision-helper/">
+            <span class="card-top"><span class="cnum">20</span><span class="croom" data-en="Everyday" data-ta="அன்றாடம்">Everyday</span></span>
+            <h4 class="cname">Don't Get Stuck</h4>
+            <p class="cdesc" data-en="Weigh a stalled decision." data-ta="நின்றுபோன ஒரு முடிவை ஆராய்ந்து பார்.">Weigh a stalled decision.</p>
+            <span class="carrow" aria-hidden="true">↗</span>
+          </a>
+          <span class="spot-tag" data-en="In the spotlight" data-ta="சிறப்புக் கவனத்தில்">In the spotlight</span>
+        </article>
+        <article class="card" id="w-21" data-no="21" data-name="Random Number" style="--c:#ffd23f">
+          <a class="cardlink" href="https://tools.332321.xyz/random-number/">
+            <span class="card-top"><span class="cnum">21</span><span class="croom" data-en="Everyday" data-ta="அன்றாடம்">Everyday</span></span>
+            <h4 class="cname">Random Number</h4>
+            <p class="cdesc" data-en="One number, and dice, honestly." data-ta="ஒரு எண், பகடைகள் — நேர்மையாக.">One number, and dice, honestly.</p>
+            <span class="carrow" aria-hidden="true">↗</span>
+          </a>
+          <span class="spot-tag" data-en="In the spotlight" data-ta="சிறப்புக் கவனத்தில்">In the spotlight</span>
+        </article>
+        <article class="card" id="w-22" data-no="22" data-name="QR Code" style="--c:#ffd23f">
+          <a class="cardlink" href="https://tools.332321.xyz/qr-generator/">
+            <span class="card-top"><span class="cnum">22</span><span class="croom" data-en="Everyday" data-ta="அன்றாடம்">Everyday</span></span>
+            <h4 class="cname">QR Code</h4>
+            <p class="cdesc" data-en="Links, text and contact cards, offline." data-ta="இணைப்புகள், உரை, தொடர்பு அட்டைகள் — இணையமின்றி.">Links, text and contact cards, offline.</p>
+            <span class="carrow" aria-hidden="true">↗</span>
+          </a>
+          <span class="spot-tag" data-en="In the spotlight" data-ta="சிறப்புக் கவனத்தில்">In the spotlight</span>
+        </article>
+        <article class="card" id="w-23" data-no="23" data-name="Splitter Local" style="--c:#ffd23f">
+          <a class="cardlink" href="https://tools.332321.xyz/splitter-local/">
+            <span class="card-top"><span class="cnum">23</span><span class="croom" data-en="Everyday" data-ta="அன்றாடம்">Everyday</span></span>
+            <h4 class="cname">Splitter Local</h4>
+            <p class="cdesc" data-en="Split a bill with no account and no server." data-ta="கணக்கும் தேவையில்லை, சர்வரும் தேவையில்லை; பில் பங்கிடு.">Split a bill with no account and no server.</p>
+            <span class="carrow" aria-hidden="true">↗</span>
+          </a>
+          <span class="spot-tag" data-en="In the spotlight" data-ta="சிறப்புக் கவனத்தில்">In the spotlight</span>
+        </article>
+        <article class="card" id="w-24" data-no="24" data-name="Daily Planner" style="--c:#ffd23f">
+          <a class="cardlink" href="https://tools.332321.xyz/daily-planner/">
+            <span class="card-top"><span class="cnum">24</span><span class="croom" data-en="Everyday" data-ta="அன்றாடம்">Everyday</span></span>
+            <h4 class="cname">Daily Planner</h4>
+            <p class="cdesc" data-en="A local task table, kept in your browser." data-ta="உங்கள் உலாவியில் வைக்கப்படும் உள்ளூர் பணி அட்டவணை.">A local task table, kept in your browser.</p>
+            <span class="carrow" aria-hidden="true">↗</span>
+          </a>
+          <span class="spot-tag" data-en="In the spotlight" data-ta="சிறப்புக் கவனத்தில்">In the spotlight</span>
+        </article>
+        <article class="card" id="w-25" data-no="25" data-name="Stock Portfolio Split" style="--c:#ffd23f">
+          <a class="cardlink" href="https://tools.332321.xyz/stock-portfolio-split/">
+            <span class="card-top"><span class="cnum">25</span><span class="croom" data-en="Everyday" data-ta="அன்றாடம்">Everyday</span></span>
+            <h4 class="cname">Stock Portfolio Split</h4>
+            <p class="cdesc" data-en="Holdings and allocation, split visually." data-ta="இருப்புகளும் ஒதுக்கீடும், பார்வைக்குப் பிரிக்கப்பட்டவை.">Holdings and allocation, split visually.</p>
+            <span class="carrow" aria-hidden="true">↗</span>
+          </a>
+          <span class="spot-tag" data-en="In the spotlight" data-ta="சிறப்புக் கவனத்தில்">In the spotlight</span>
+        </article>
+        <article class="card" id="w-26" data-no="26" data-name="Teach Me" style="--c:#ffd23f">
+          <a class="cardlink" href="https://tools.332321.xyz/teach-me/">
+            <span class="card-top"><span class="cnum">26</span><span class="croom" data-en="Everyday" data-ta="அன்றாடம்">Everyday</span></span>
+            <h4 class="cname">Teach Me</h4>
+            <p class="cdesc" data-en="Ask a free AI chat to teach you something new." data-ta="இலவச AI உரையாடலிடம் புதிதாக ஒன்றைக் கற்றுத் தருமாறு கேள்.">Ask a free AI chat to teach you something new.</p>
+            <span class="carrow" aria-hidden="true">↗</span>
+          </a>
+          <span class="spot-tag" data-en="In the spotlight" data-ta="சிறப்புக் கவனத்தில்">In the spotlight</span>
+        </article>
+      </div>
+    </section>
+    <section class="room reveal" id="room-developer" aria-labelledby="rh-room-developer" style="--c:#5b8cff">
+      <div class="room-head">
+        <span class="room-num" aria-hidden="true">IX</span>
+        <h3 id="rh-room-developer" data-en="Developer" data-ta="டெவலப்பர்">Developer</h3>
+        <span class="room-count">1</span>
+        <p class="room-line" data-en="One timestamp formatter, for compact, ISO or a pattern you type." data-ta="ஒரு நேரமுத்திரை வடிவமைப்பான் — சுருக்கமானது, ISO, அல்லது நீங்கள் தட்டச்சு செய்யும் வடிவம்.">One timestamp formatter, for compact, ISO or a pattern you type.</p>
+      </div>
+      <div class="cards">
+        <article class="card" id="w-18" data-no="18" data-name="Timestamp" style="--c:#5b8cff">
+          <a class="cardlink" href="https://tools.332321.xyz/timestamp/">
+            <span class="card-top"><span class="cnum">18</span><span class="croom" data-en="Developer" data-ta="டெவலப்பர்">Developer</span></span>
+            <h4 class="cname">Timestamp</h4>
+            <p class="cdesc" data-en="Compact, ISO, or a pattern you type." data-ta="சுருக்கமானது, ISO, அல்லது நீங்கள் தட்டச்சு செய்யும் வடிவம்.">Compact, ISO, or a pattern you type.</p>
+            <span class="carrow" aria-hidden="true">↗</span>
+          </a>
+          <span class="spot-tag" data-en="In the spotlight" data-ta="சிறப்புக் கவனத்தில்">In the spotlight</span>
+        </article>
+      </div>
+    </section>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="foot">
+  <div class="foot-in">
+    <div>
+      <p class="foot-brand">Aravinth Earth</p>
+      <p data-en="Builder of tools, games &amp; privacy-first software." data-ta="கருவிகள், விளையாட்டுகள், தனியுரிமைக்கு முன்னுரிமை தரும் மென்பொருள்களை உருவாக்குபவர்.">Builder of tools, games & privacy-first software.</p>
+      <p class="fine" data-en="No cookies · No cross-site tracking · No third-party fonts · Anonymous usage counts, first-party only" data-ta="குக்கீகள் இல்லை. தளங்களுக்கு இடையே கண்காணிப்பு இல்லை. மூன்றாம் தரப்பு எழுத்துருக்கள் இல்லை. அநாமதேய பயன்பாட்டு எண்ணிக்கைகள் இந்தத் தளத்தின் சொந்த எண்ணிக்கை மட்டுமே.">No cookies · No cross-site tracking · No third-party fonts · Anonymous usage counts, first-party only</p>
+    </div>
+    <div class="foot-links">
+      <a href="#top" data-en="Back to top" data-ta="மேலே செல்">Back to top <span aria-hidden="true">↑</span></a>
+      <button type="button" id="privacyOpen" data-en="About &amp; Privacy" data-ta="இது பற்றி மற்றும் தனியுரிமை">About & Privacy</button>
+    </div>
+  </div>
+</footer>
+
+<dialog id="privacy" aria-labelledby="privacy-title">
+  <div class="dlg">
+    <div class="dlg-head">
+      <h2 id="privacy-title" data-en="About &amp; Privacy" data-ta="இது பற்றி மற்றும் தனியுரிமை">About &amp; Privacy</h2>
+      <button class="x" type="button" id="dlgClose" data-aria-en="Close" data-aria-ta="மூடு" aria-label="Close">×</button>
+    </div>
+    <div class="dlg-body">
+      <h3 data-en="What this page does with your data" data-ta="இந்தப் பக்கம் உங்கள் தரவை என்ன செய்கிறது">What this page does with your data</h3>
+      <h3 data-en="Stored on your device" data-ta="உங்கள் சாதனத்தில் சேமிக்கப்படுபவை">Stored on your device</h3>
+      <p data-en="Your language choice — English or தமிழ், in localStorage (key &quot;site-lang&quot;)." data-ta="உங்கள் மொழித் தேர்வு — ஆங்கிலம் அல்லது தமிழ், localStorage-ல் (விசை &quot;site-lang&quot;).">Your language choice — English or தமிழ், in localStorage (key &quot;site-lang&quot;).</p>
+      <h3 data-en="Sent off your device" data-ta="உங்கள் சாதனத்திலிருந்து வெளியே அனுப்பப்படுபவை">Sent off your device</h3>
+      <p data-en="Anonymous usage counts only — sent to this site's own counter; nothing goes to third parties." data-ta="அநாமதேய பயன்பாட்டு எண்ணிக்கைகள் மட்டுமே — இந்தத் தளத்தின் சொந்தக் கணக்கிற்கு; மூன்றாம் தரப்புக்கு எதுவும் போவதில்லை.">Anonymous usage counts only — sent to this site's own counter; nothing goes to third parties.</p>
+      <h3 data-en="Third-party resources" data-ta="மூன்றாம் தரப்பு வளங்கள்">Third-party resources</h3>
+      <p data-en="None. This page loads no third-party resources." data-ta="எதுவும் இல்லை. இந்தப் பக்கம் மூன்றாம் தரப்பு வளங்களை ஏற்றுவதில்லை.">None. This page loads no third-party resources.</p>
+      <p data-en="Theme and language choices stay in this browser and follow you here. Clearing your browser's site data resets both to your system preference." data-ta="தோற்றமும் மொழியும் இந்த உலாவியிலேயே இருக்கும். உலாவியின் தளத் தரவை அழித்தால் இரண்டும் சிஸ்டம் விருப்பத்திற்கே திரும்பும்.">Theme and language choices stay in this browser and follow you here. Clearing your browser's site data resets both to your system preference.</p>
+      <h3 data-en="Source &amp; Issues" data-ta="மூலமும் சிக்கல்களும்">Source &amp; Issues</h3>
+      <p><a href="https://github.com/Aravinth-Earth/Aravinth-Earth" data-en="Source" data-ta="மூலம்">Source</a> · <a href="https://github.com/Aravinth-Earth/Aravinth-Earth/issues/new" data-en="Report an issue" data-ta="சிக்கலைத் தெரிவி">Report an issue</a></p>
+      <p><span data-en="Contact:" data-ta="தொடர்பு:">Contact:</span> <a href="mailto:aravinth@332321.xyz">aravinth@332321.xyz</a></p>
+    </div>
+  </div>
+</dialog>
+
+<script>
+(function () {
+  var root = document.documentElement;
+
+  /* ---------- language ---------- */
+  var langBtn = document.getElementById("langBtn");
+  function has(obj, k) { return Object.prototype.hasOwnProperty.call(obj, k); }
+  function applyLang(lang) {
+    root.lang = lang;
+    root.dataset.lang = lang;
+    document.querySelectorAll("[data-en]").forEach(function (el) {
+      var v = lang === "ta" ? el.getAttribute("data-ta") : el.getAttribute("data-en");
+      if (v != null) el.innerHTML = v;
+    });
+    document.querySelectorAll("[data-aria-en]").forEach(function (el) {
+      var v = lang === "ta" ? el.getAttribute("data-aria-ta") : el.getAttribute("data-aria-en");
+      if (v != null) el.setAttribute("aria-label", v);
+    });
+    langBtn.textContent = lang === "ta" ? "English" : "தமிழ்";
+    langBtn.lang = lang === "ta" ? "en" : "ta";
+    langBtn.setAttribute("aria-label", lang === "ta" ? "Switch language to English" : "Switch language to Tamil");
+    try { localStorage.setItem("site-lang", lang); } catch (e) {}
+    renderSpot();
+  }
+  langBtn.addEventListener("click", function () {
+    applyLang(root.lang === "ta" ? "en" : "ta");
+  });
+
+  /* ---------- spotlight (random 1-3 works, live) ---------- */
+  var cards = Array.prototype.slice.call(document.querySelectorAll(".card"));
+  var items = cards.map(function (card) { return { no: card.dataset.no, id: card.id, name: card.dataset.name }; });
+  var spotPicks = document.getElementById("spotPicks");
+  var heroSpot = document.getElementById("heroSpot");
+  var spotStatus = document.getElementById("spotStatus");
+  var shuffleBtn = document.getElementById("shuffleBtn");
+  var picked = [];
+  var mq = window.matchMedia ? window.matchMedia("(prefers-reduced-motion: reduce)") : { matches: false, addEventListener: null };
+
+  function shuffleInPlace(a) {
+    for (var i = a.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)); var t = a[i]; a[i] = a[j]; a[j] = t; }
+    return a;
+  }
+  function pickSpot() {
+    var pool = shuffleInPlace(items.slice());
+    var n = 1 + Math.floor(Math.random() * 3);
+    picked = pool.slice(0, Math.min(n, pool.length));
+  }
+  function renderSpot() {
+    cards.forEach(function (c) { c.classList.toggle("is-spot", picked.some(function (p) { return p.id === c.id; })); });
+    document.querySelectorAll(".rlink").forEach(function (a) {
+      a.classList.toggle("is-spot", picked.some(function (p) { return p.no === a.dataset.no; }));
+    });
+    if (!spotPicks) return;
+    if (!picked.length) { spotPicks.innerHTML = '<span class="spot-empty">…</span>'; return; }
+    var html = picked.map(function (p) {
+      return '<a href="#' + p.id + '">' + p.name.replace(/&/g, "&amp;").replace(/</g, "&lt;") + "</a>";
+    }).join('<span class="spot-sep" aria-hidden="true">·</span>');
+    spotPicks.innerHTML = html;
+    heroSpot.innerHTML = html;
+  }
+  function spin() { pickSpot(); renderSpot(); }
+  var timer = null;
+  function startAuto() {
+    if (timer) { clearInterval(timer); timer = null; }
+    if (!mq.matches) {
+      timer = setInterval(function () { if (document.visibilityState !== "hidden") spin(); }, 5000);
+    }
+  }
+  shuffleBtn.addEventListener("click", function () {
+    spin();
+    spotStatus.textContent = root.lang === "ta" ? "சிறப்புத் தேர்வுகள் புதுப்பிக்கப்பட்டன" : "Spotlight picks updated";
+    startAuto();
+  });
+  if (mq.addEventListener) mq.addEventListener("change", startAuto);
+  else if (mq.addListener) mq.addListener(startAuto);
+
+  /* ---------- initial language (before spotlight render) ---------- */
+  var saved = null;
+  try { saved = localStorage.getItem("site-lang"); } catch (e) {}
+  var initial = saved === "ta" || saved === "en" ? saved : ((navigator.language || "").toLowerCase().indexOf("ta") === 0 ? "ta" : "en");
+  spin();
+  applyLang(initial);
+  startAuto();
+
+  /* ---------- scroll reveal ---------- */
+  var reveals = Array.prototype.slice.call(document.querySelectorAll(".reveal"));
+  if ("IntersectionObserver" in window && !mq.matches) {
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (en) {
+        if (en.isIntersecting) { en.target.classList.add("in"); io.unobserve(en.target); }
+      });
+    }, { rootMargin: "0px 0px -8% 0px", threshold: 0.08 });
+    reveals.forEach(function (el) { io.observe(el); });
+  } else {
+    reveals.forEach(function (el) { el.classList.add("in"); });
+  }
+
+  /* ---------- active rail link ---------- */
+  if ("IntersectionObserver" in window) {
+    var railLinks = {};
+    document.querySelectorAll(".rlink").forEach(function (a) { railLinks[a.dataset.no] = a; });
+    var activeIo = new IntersectionObserver(function (entries) {
+      entries.forEach(function (en) {
+        if (en.isIntersecting) {
+          document.querySelectorAll(".rlink.active").forEach(function (a) { a.classList.remove("active"); a.removeAttribute("aria-current"); });
+          var a = railLinks[en.target.dataset.no];
+          if (a) { a.classList.add("active"); a.setAttribute("aria-current", "true"); }
+        }
+      });
+    }, { rootMargin: "-38% 0px -55% 0px", threshold: 0 });
+    cards.forEach(function (c) { activeIo.observe(c); });
+  }
+
+  /* ---------- pointer glow ---------- */
+  var hero = document.querySelector(".hero");
+  if (hero && window.matchMedia && window.matchMedia("(hover: hover) and (pointer: fine)").matches && !mq.matches) {
+    hero.addEventListener("pointermove", function (e) {
+      var r = hero.getBoundingClientRect();
+      hero.style.setProperty("--mx", (e.clientX - r.left) + "px");
+      hero.style.setProperty("--my", (e.clientY - r.top) + "px");
+    });
+  }
+
+  /* ---------- privacy dialog ---------- */
+  var dlg = document.getElementById("privacy");
+  var openBtn = document.getElementById("privacyOpen");
+  var closeBtn = document.getElementById("dlgClose");
+  function openDlg() {
+    if (typeof dlg.showModal === "function") { if (!dlg.open) dlg.showModal(); } else { dlg.setAttribute("open", ""); }
+  }
+  function closeDlg() {
+    if (typeof dlg.close === "function") { if (dlg.open) dlg.close(); } else { dlg.removeAttribute("open"); }
+  }
+  openBtn.addEventListener("click", openDlg);
+  closeBtn.addEventListener("click", closeDlg);
+  dlg.addEventListener("click", function (e) { if (e.target === dlg) closeDlg(); });
+  dlg.addEventListener("close", function () { openBtn.focus(); });
+})();
+</script>
+</body>
+</html>

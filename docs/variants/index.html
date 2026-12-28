@@ -1,0 +1,253 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>After Dark v2 (rev 6) — Compact · homepage prototype review</title>
+<meta name="description" content="Review board for the compact After Dark homepage prototype, rev 6: the strip keeps moving on touch/mobile too; tap pauses and previews.">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#050507">
+<link rel="icon" href="data:,">
+<style>
+  :root{
+    --bg:#050507; --panel:#0c0c13; --ink:#f5f3ff; --muted:#a8a5c2; --line:rgba(255,255,255,.1); --line2:rgba(255,255,255,.22);
+    --lime:#c6ff3d; --violet:#9b6cff; --magenta:#ff4ecd; --cyan:#22d3ee; --orange:#ff8a1f;
+    --sans:system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+    --mono:ui-monospace,"SFMono-Regular",Menlo,Consolas,monospace;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth;background:var(--bg)}
+  body{margin:0;background:radial-gradient(1100px 600px at 85% -10%,rgba(155,108,255,.16),transparent 60%),radial-gradient(900px 500px at -10% 15%,rgba(255,78,205,.09),transparent 60%),var(--bg);color:var(--ink);font-family:var(--sans);font-size:16px;line-height:1.55;-webkit-font-smoothing:antialiased}
+  a{color:inherit}
+  ::selection{background:var(--lime);color:#050507}
+  :focus-visible{outline:2px solid var(--cyan);outline-offset:3px;border-radius:6px}
+  .skip{position:absolute;left:-9999px;top:0;z-index:200;padding:.7rem 1rem;background:var(--lime);color:#050507;font-weight:700}
+  .skip:focus{left:0}
+  .wrap{width:min(100% - 2rem,1280px);margin-inline:auto}
+  header.bar{border-bottom:1px solid var(--line);background:rgba(5,5,7,.75);backdrop-filter:blur(14px);position:sticky;top:0;z-index:60}
+  .bar-in{display:flex;align-items:center;gap:.4rem 1rem;flex-wrap:wrap;padding-block:.5rem}
+  .brand{display:flex;align-items:center;gap:.55rem;margin:0;font-family:var(--mono);font-size:.74rem;letter-spacing:.06em;color:var(--muted);text-transform:uppercase}
+  .brand i{width:12px;height:12px;border-radius:50%;background:conic-gradient(from 210deg,#c6ff3d,#22d3ee,#9b6cff,#ff4ecd,#ff8a1f,#c6ff3d);box-shadow:0 0 14px rgba(255,78,205,.8)}
+  .bar nav{margin-left:auto;display:flex;gap:.2rem;flex-wrap:wrap}
+  .bar nav a{display:inline-flex;align-items:center;min-height:44px;padding:.3rem .7rem;border-radius:9px;text-decoration:none;font-size:.86rem;opacity:.9}
+  .bar nav a:hover{background:rgba(255,255,255,.07)}
+  main{padding:clamp(2rem,5vw,3.6rem) 0 3rem}
+  .kicker{margin:0 0 .5rem;font-family:var(--mono);font-size:.74rem;letter-spacing:.16em;text-transform:uppercase;color:var(--lime)}
+  h1{margin:0 0 .7rem;font-size:clamp(2.2rem,1.4rem + 3.3vw,4rem);line-height:1;letter-spacing:-.035em;font-weight:800;text-wrap:balance}
+  h1 span{color:var(--lime);text-shadow:0 0 34px rgba(198,255,61,.4)}
+  .lede{max-inline-size:74ch;margin:0 0 1rem;font-size:1.05rem;color:var(--ink);opacity:.94}
+  .lede kbd{font-family:var(--mono);font-size:.8em;padding:.06em .38em;border:1px solid var(--line2);border-bottom-width:2px;border-radius:5px;background:var(--panel)}
+  .cta{display:flex;flex-wrap:wrap;gap:.6rem;margin:0 0 1.4rem}
+  .btn{display:inline-flex;align-items:center;gap:.4rem;min-height:48px;padding:.55rem 1.05rem;border-radius:999px;border:1px solid var(--line2);background:rgba(255,255,255,.03);color:var(--ink);font:650 .95rem var(--sans);text-decoration:none;cursor:pointer}
+  .btn:hover{border-color:var(--cyan);box-shadow:0 0 24px -10px var(--cyan)}
+  .btn.primary{background:var(--lime);color:#06080a;border-color:transparent;font-weight:780;box-shadow:0 0 42px -12px rgba(198,255,61,.6)}
+  .btn.primary:hover{background:#d7ff5e;border-color:transparent}
+
+  .viewer{display:grid;gap:1rem;grid-template-columns:1fr}
+  @media (min-width:980px){.viewer{grid-template-columns:minmax(0,1.55fr) minmax(290px,.8fr);align-items:start}}
+  .shots{border:1px solid var(--line);border-radius:16px;background:var(--panel);overflow:hidden}
+  .tabs{display:flex;flex-wrap:wrap;gap:.35rem;padding:.6rem .7rem;border-bottom:1px solid var(--line)}
+  .tabs button{min-height:44px;padding:.3rem .75rem;border-radius:999px;border:1px solid var(--line2);background:none;color:var(--ink);font:600 .82rem var(--sans);cursor:pointer}
+  .tabs button[aria-pressed="true"]{background:var(--lime);color:#06080a;border-color:transparent}
+  .tabs button .k{font-family:var(--mono);font-size:.72em;margin-right:.35em;opacity:.75}
+  .shotwrap{padding:.6rem;background:#08080d}
+  .shotwrap button{display:block;width:100%;padding:0;border:1px solid var(--line);border-radius:10px;overflow:hidden;background:#000;cursor:zoom-in}
+  .shotwrap img{display:block;width:100%;height:auto;max-height:60vh;object-fit:contain}
+  .cap{margin:0;padding:.55rem .8rem .7rem;color:var(--muted);font-size:.82rem}
+  .details{border:1px solid var(--line);border-radius:16px;background:rgba(12,12,19,.8);padding:1rem 1.1rem}
+  .details h2{margin:0 0 .5rem;font-size:1.1rem}
+  .details ul{margin:0;padding-left:1.1rem;display:grid;gap:.45rem;font-size:.86rem;color:var(--ink)}
+  .details li::marker{color:var(--lime)}
+  .details .tags{display:flex;flex-wrap:wrap;gap:.3rem;margin:.8rem 0 0}
+  .tag{font-family:var(--mono);font-size:.64rem;letter-spacing:.08em;text-transform:uppercase;border:1px solid var(--line);border-radius:999px;padding:.18rem .5rem;color:var(--muted)}
+  .tag b{color:var(--ink);font-weight:600}
+  .openq{margin-top:.9rem;padding:.6rem .75rem;border:1px dashed var(--line2);border-radius:12px;color:var(--muted);font-size:.82rem}
+  .openq strong{color:var(--ink)}
+
+  section.block{margin-top:2.6rem}
+  h2.bt{margin:0 0 .8rem;font-size:clamp(1.4rem,1.1rem + 1.4vw,2rem);letter-spacing:-.02em}
+  .cards3{display:grid;gap:1rem;grid-template-columns:repeat(auto-fit,minmax(250px,1fr))}
+  .pcard{border:1px solid var(--line);border-radius:16px;padding:1rem 1.1rem;background:linear-gradient(180deg,rgba(255,255,255,.04),rgba(255,255,255,0) 70%),var(--panel);position:relative;overflow:hidden}
+  .pcard::before{content:"";position:absolute;left:0;right:0;top:0;height:3px;background:linear-gradient(90deg,var(--c1),var(--c2))}
+  .pcard h3{margin:.1rem 0 .35rem;font-size:1.02rem}
+  .pcard p{margin:0;color:var(--muted);font-size:.88rem}
+  .pcard:nth-child(1){--c1:#c6ff3d;--c2:#22d3ee}
+  .pcard:nth-child(2){--c1:#ff4ecd;--c2:#9b6cff}
+  .pcard:nth-child(3){--c1:#ff8a1f;--c2:#ff4ecd}
+  .pcard:nth-child(4){--c1:#22d3ee;--c2:#5b8cff}
+
+  .table-wrap{overflow-x:auto;border:1px solid var(--line);border-radius:14px;margin-top:.6rem;background:var(--panel)}
+  table{border-collapse:collapse;width:100%;min-width:700px;font-size:.85rem}
+  th,td{text-align:left;padding:.5rem .75rem;border-bottom:1px solid var(--line);white-space:nowrap}
+  th{font-family:var(--mono);font-size:.68rem;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);font-weight:600}
+  tr:last-child td{border-bottom:0}
+  td.good{color:#9fe870}
+  td.bad{color:#ff9d8a}
+  code,.mono{font-family:var(--mono);font-size:.82em}
+  .hint{color:var(--muted);font-size:.84rem;margin:.6rem 0 0}
+  footer.bar{border-top:1px solid var(--line);color:var(--muted);font-size:.82rem;padding:1.2rem 0 2rem}
+
+  dialog{width:min(96vw,1280px);max-height:95vh;padding:0;border:1px solid var(--line2);border-radius:14px;background:#050507;color:var(--ink)}
+  dialog::backdrop{background:rgba(0,0,0,.82)}
+  .zoom{display:flex;flex-direction:column;max-height:95vh}
+  .zoom-head{display:flex;align-items:center;gap:.6rem;padding:.5rem .7rem;border-bottom:1px solid var(--line)}
+  .zoom-head p{margin:0;font-size:.86rem;color:var(--muted)}
+  .zoom-head .x{margin-left:auto;min-width:44px;min-height:44px;border:1px solid var(--line2);border-radius:9px;background:none;color:var(--ink);font-size:1.1rem;cursor:pointer}
+  .zoom img{display:block;width:100%;height:auto;max-height:calc(95vh - 62px);object-fit:contain;background:#000}
+  @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important;animation:none!important}}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="bar">
+  <div class="wrap bar-in">
+    <p class="brand"><i aria-hidden="true"></i>332321.xyz · after dark v2 · compact · rev 6</p>
+    <nav aria-label="Board">
+      <a href="#screens">Screens</a>
+      <a href="#changes">What changed</a>
+      <a href="#checks">Checks</a>
+      <a href="after-dark-v1.html">v1 board</a>
+      <a href="index-earlier.html">Earlier five →</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap" id="main">
+  <p class="kicker">v2 · compact · rev 6 — after your page notes</p>
+  <h1><span>After Dark v2.</span> One screen of you, the strip at the bottom.</h1>
+  <p class="lede">Rev 5 closes the review notes: <strong>no arrow glyphs</strong> on the contact pills or the showcase link — the hover/focus state already marks them as buttons. The page is now <strong>one composed screen at any size</strong>: a fluid type scale and 92vw content width from 360 to a 3840-wide monitor, hero vertically centred, strip pinned to the bottom. The header carries the <strong>site's own logo</strong> (the existing favicon.svg) instead of the gradient dot, and the strip's marquee rides a composited layer so the icons stop shimmering. Rev 6: the strip <strong>keeps moving on touch / mobile preview</strong> — the old <code>(hover: none)</code> static fallback is gone; a tap pauses the strip and opens the work card, a second tap on the same name opens it, a tap elsewhere closes the card and resumes the strip. Press <kbd>1</kbd>–<kbd>6</kbd> to switch screens, <kbd>Esc</kbd> closes the zoom.</p>
+  <p class="cta">
+    <a class="btn primary" href="7-after-dark-compact.html" target="_blank" rel="noopener">Open the compact prototype ↗</a>
+    <a class="btn" href="6-after-dark.html" target="_blank" rel="noopener">Open v1 (kept alongside) ↗</a>
+  </p>
+
+  <div class="viewer" id="screens">
+    <div class="shots">
+      <div class="tabs" role="group" aria-label="Screens">
+        <button type="button" data-view="landing" aria-pressed="true"><span class="k">1</span>Landing</button>
+        <button type="button" data-view="hover" aria-pressed="false"><span class="k">2</span>Hover card</button>
+        <button type="button" data-view="touch" aria-pressed="false"><span class="k">3</span>Touch tap card</button>
+        <button type="button" data-view="mobile" aria-pressed="false"><span class="k">4</span>Mobile 390</button>
+        <button type="button" data-view="wide" aria-pressed="false"><span class="k">5</span>4K · 3840</button>
+        <button type="button" data-view="ta" aria-pressed="false"><span class="k">6</span>தமிழ்</button>
+      </div>
+      <div class="shotwrap">
+        <button type="button" id="zoomBtn" aria-label="Zoom screenshot"><img id="shotImg" src="shots/after-dark-compact-1280-en.png" alt="After Dark compact prototype — full page, desktop"></button>
+      </div>
+      <p class="cap" id="shotCap">1280×900 — one screen: header with the site logo, headline, contact pills (no arrows), Random showcase, strip pinned at the bottom.</p>
+    </div>
+    <aside class="details" aria-label="Prototype details">
+      <h2>What changed this round</h2>
+      <ul>
+        <li><strong>Touch marquee (rev 6):</strong> the strip auto-moves on phones and in browser mobile previews too. Tapping a name pauses it and opens the card; tapping the same name again opens the project (new tab, same-tab fallback); tapping elsewhere dismisses the card and the strip resumes.</li>
+        <li><strong>Arrows removed:</strong> the X · GitHub · GitLab · Email · LinkedIn pills and the Random showcase link are text only; hover/focus and cursor carry the affordance.</li>
+        <li><strong>Logo:</strong> the header brand now shows the site's existing mark (favicon.svg from Aravinth-Earth) — gradient dot gone — and the browser tab favicon is the same file.</li>
+        <li><strong>Responsive scale:</strong> root font 16 → 23.4px (clamp), content up to 92vw / 3400px, h1 43 → 234px. Layout fills the viewport at every size: header top, hero vertically centred, strip at the bottom; mobile scrolls when it doesn't fit.</li>
+        <li><strong>Strip jitter fix:</strong> marquee animates <code>translate3d</code> on a <code>will-change: transform</code> layer; every icon is its own <code>translateZ(0)</code> layer, so icons no longer shimmer against the text.</li>
+        <li><strong>Still here:</strong> strip at the bottom, contacts in the hero, no Elsewhere / footer / privacy dialog, 21 real repo icons + 6 monogram fallbacks, one random showcase (9 s, fade), hover/focus cards, EN/தமிழ், dark only.</li>
+      </ul>
+      <div class="openq"><strong>Open questions:</strong> (1) the highlight for the high-effort works (Payanam, Bookmarks, …) — no hard-coded pick left; a <code>featured</code> list or an auto rule can be added once you choose. (2) Dedicated icons for the 6 without one — add one to those repos and drop it in <code>docs/variants/icons/</code>.</div>
+      <div class="tags">
+        <span class="tag"><b>HTML</b> 35 KB</span>
+        <span class="tag"><b>fit</b> 360 → 3840</span>
+        <span class="tag"><b>logo</b> site favicon.svg</span>
+        <span class="tag"><b>file</b> 7-after-dark-compact.html</span>
+      </div>
+    </aside>
+  </div>
+
+  <section class="block" id="changes" aria-labelledby="changes-t">
+    <h2 class="bt" id="changes-t">How the page reads now</h2>
+    <div class="cards3">
+      <article class="pcard"><h3>One composed screen</h3><p>Body is a flex column at 100svh: header top, hero centred in the leftover height, strip at the bottom. Root font scales 16 → 23.4px, content 92vw up to 3400px, h1 43 → 234px — checked at 360, 390, 768, 1024, 1280, 1440, 1920, 2560 and 3840.</p></article>
+      <article class="pcard"><h3>Header</h3><p>Site logo (favicon.svg) + “Aravinth Earth” + Tamil/English toggle. The gradient dot is gone; the browser favicon uses the same file.</p></article>
+      <article class="pcard"><h3>Buttons &amp; showcase</h3><p>Five contact pills in the order X · GitHub · GitLab · Email · LinkedIn — text only, no arrows. “Random showcase” shows one work (fades every 9 s), link text only. Hover raises the border + glow; 3rem min height.</p></article>
+      <article class="pcard"><h3>Bottom strip</h3><p>27 works, shuffled, repo icon + name, 1.5rem icons, 3.6rem rows scaling with root. Marquee on its own composited layer (translate3d + will-change) so icons don't shimmer. Hover/focus pauses + opens the card. On touch it keeps moving: tap pauses + card, second tap opens, tap elsewhere resumes.</p></article>
+    </div>
+  </section>
+
+  <section class="block" id="checks" aria-labelledby="checks-t">
+    <h2 class="bt" id="checks-t">Checks (Playwright, Chromium)</h2>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th scope="col">Metric</th><th scope="col">Current page</th><th scope="col">v1</th><th scope="col">v2 rev 4</th></tr></thead>
+        <tbody>
+          <tr><td>Document height at 1280 (EN)</td><td>4,744px</td><td>5,838px</td><td class="good">900px — one screen</td></tr>
+          <tr><td>First email link at 1280 EN / TA</td><td class="bad">4,309 / 5,229px</td><td class="good">661 / 684px</td><td class="good">582 / 597px</td></tr>
+          <tr><td>First email link at 360 TA</td><td class="bad">6,722px</td><td class="good">669px</td><td class="good">573px</td></tr>
+          <tr><td>Tamil h1 height at 1280</td><td class="bad">773px</td><td class="good">271px</td><td class="good">278px</td></tr>
+          <tr><td>Horizontal overflow (360 → 3840, EN &amp; TA)</td><td>0</td><td>0</td><td class="good">0 at all 9 widths</td></tr>
+          <tr><td>Contrast failures · external requests · JS errors</td><td>0 · 0 · 0</td><td>0 · 0 · 0</td><td class="good">0 · 0 · 0</td></tr>
+          <tr><td>Sub-24px tap targets (non-inline)</td><td>0</td><td>0</td><td class="good">0</td></tr>
+          <tr><td>Arrow glyphs in buttons / showcase link</td><td>—</td><td>↗ on each</td><td class="good">0 (removed)</td></tr>
+          <tr><td>Header mark</td><td>wordmark only</td><td>gradient dot</td><td class="good">site logo (favicon.svg)</td></tr>
+          <tr><td>h1 font at 1280 / 1920 / 3840</td><td>—</td><td>—</td><td class="good">92px / 129px / 234px</td></tr>
+          <tr><td>Strip position</td><td>—</td><td>middle (Part 02)</td><td class="good">last element, pinned bottom of viewport</td></tr>
+          <tr><td>Strip marquee layer</td><td>—</td><td>translateX</td><td class="good">translate3d + will-change + icon translateZ(0)</td></tr>
+          <tr><td>Strip icons</td><td>—</td><td>monograms</td><td class="good">21 repo icons loaded (42/42 imgs) + 6 monograms</td></tr>
+          <tr><td>Hover pauses &amp; card with icon · click opens new tab</td><td>—</td><td>pause only</td><td class="good">yes · yes · yes</td></tr>
+          <tr><td>Touch / mobile preview: marquee running · tap 1 card (pauses) · tap 2 opens</td><td>—</td><td>—</td><td class="good">yes · yes · yes (popup verified, 4/4)</td></tr>
+          <tr><td>Reduced motion: showcase static · marquee off</td><td>—</td><td>yes</td><td class="good">yes</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="hint">Widths checked: 360×780, 390×844, 768×1024, 1024×768, 1280×900, 1440×900, 1920×1080, 2560×1440, 3840×2160; EN en-US, TA ta-IN; touch context hasTouch + isMobile (hover: none) — the marquee runs there too (`animation: marq`), only `prefers-reduced-motion` stops it. Root font 16px→23.4px, content max 92vw/3400px. Icons: 21 files in <span class="mono">docs/variants/icons/</span> incl. <span class="mono">site-logo.svg</span> (the site's own favicon.svg); fallback monograms for News, TN Assembly Map, QA Playground, Low Tide, Math, Life on Earth. New Tamil label “Random showcase” (சீரற்ற காட்சி) is draft.</p>
+  </section>
+</main>
+
+<footer class="bar">
+  <div class="wrap">
+    <p>Prototype: <span class="mono">docs/variants/7-after-dark-compact.html</span> · icons: <span class="mono">docs/variants/icons/</span> · v1: <span class="mono">6-after-dark.html</span> · <a href="after-dark-v1.html" style="color:var(--cyan)">v1 board</a> · <a href="index-earlier.html" style="color:var(--cyan)">first-round directions</a></p>
+  </div>
+</footer>
+
+<dialog id="zoom" aria-labelledby="zoom-cap">
+  <div class="zoom">
+    <div class="zoom-head"><p id="zoom-cap">Landing</p><button type="button" class="x" id="zoomClose" aria-label="Close zoom">×</button></div>
+    <img id="zoomImg" alt="">
+  </div>
+</dialog>
+
+<script>
+(function () {
+  var views = {
+    landing: { src: "shots/after-dark-compact-1280-en.png", alt: "Compact prototype — 1280 desktop, English", cap: "1280×900 — one screen: header with the site logo, headline, contact pills (no arrows), Random showcase, strip pinned at the bottom." },
+    hover: { src: "shots/after-dark-compact-strip-hover-1280.png", alt: "Compact prototype — hover card over the bottom strip", cap: "Hover (or keyboard focus) pauses the strip and opens the card: repo icon · name · type · one-liner, no arrow." },
+    touch: { src: "shots/after-dark-compact-tap-390.png", alt: "Compact prototype — touch tap card on mobile", cap: "Touch, 390px: strip is swipeable, first tap opens the card, second tap on the same name opens the project." },
+    mobile: { src: "shots/after-dark-compact-390-en.png", alt: "Compact prototype — mobile, 390px", cap: "Mobile 390 — header (site logo + தமிழ்), headline, contacts, showcase, strip at the bottom." },
+    wide: { src: "shots/after-dark-compact-3840-en.png", alt: "Compact prototype — 3840×2160 desktop", cap: "3840×2160 — fluid type (root 23.4px, h1 234px) and 92vw content keep the same composition on a 48-inch monitor." },
+    ta: { src: "shots/after-dark-compact-1280-ta.png", alt: "Compact prototype — desktop, Tamil", cap: "தமிழ் at 1280 — every label switches to Tamil; h1 stays 278px tall." }
+  };
+  var keys = ["landing", "hover", "touch", "mobile", "wide", "ta"];
+  var img = document.getElementById("shotImg");
+  var cap = document.getElementById("shotCap");
+  var tabs = Array.prototype.slice.call(document.querySelectorAll(".tabs button"));
+  function show(id) {
+    var v = views[id]; if (!v) return;
+    img.src = v.src; img.alt = v.alt; cap.textContent = v.cap;
+    tabs.forEach(function (t) { t.setAttribute("aria-pressed", t.dataset.view === id ? "true" : "false"); });
+  }
+  tabs.forEach(function (t) { t.addEventListener("click", function () { show(t.dataset.view); }); });
+
+  var dlg = document.getElementById("zoom");
+  var zoomImg = document.getElementById("zoomImg");
+  var zoomCap = document.getElementById("zoom-cap");
+  document.getElementById("zoomBtn").addEventListener("click", function () {
+    zoomImg.src = img.src; zoomImg.alt = img.alt; zoomCap.textContent = cap.textContent;
+    if (typeof dlg.showModal === "function") { if (!dlg.open) dlg.showModal(); } else dlg.setAttribute("open", "");
+  });
+  document.getElementById("zoomClose").addEventListener("click", function () { if (typeof dlg.close === "function") dlg.close(); else dlg.removeAttribute("open"); });
+  dlg.addEventListener("click", function (e) { if (e.target === dlg) { if (typeof dlg.close === "function") dlg.close(); } });
+
+  document.addEventListener("keydown", function (e) {
+    if (e.metaKey || e.ctrlKey || e.altKey) return;
+    var tag = (e.target && e.target.tagName || "").toLowerCase();
+    if (tag === "input" || tag === "textarea" || tag === "select") return;
+    if (e.key === "Escape") { if (dlg.open || dlg.hasAttribute("open")) { if (typeof dlg.close === "function") dlg.close(); else dlg.removeAttribute("open"); e.preventDefault(); } return; }
+    if (dlg.open || dlg.hasAttribute("open")) return;
+    if (/^[1-6]$/.test(e.key)) { show(keys[Number(e.key) - 1]); e.preventDefault(); }
+  });
+})();
+</script>
+</body>
+</html>

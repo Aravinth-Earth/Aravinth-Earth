@@ -1,0 +1,661 @@
+<!doctype html>
+<html lang="en" data-theme="light" data-lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#efe9dc">
+<title>Aravinth Earth — The Index</title>
+<script>
+(function(){try{var t=localStorage.getItem('site-theme');if(t!=='light'&&t!=='dark'){t=(window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches)?'dark':'light';}document.documentElement.dataset.theme=t;var m=document.querySelector('meta[name="theme-color"]');if(m){m.setAttribute('content',t==='dark'?'#0d1a15':'#efe9dc');}}catch(e){document.documentElement.dataset.theme='light';}})();
+(function(){try{var l=localStorage.getItem('site-lang');if(l!=='en'&&l!=='ta'){l=(navigator.language||'').toLowerCase().indexOf('ta')===0?'ta':'en';}document.documentElement.dataset.lang=l;document.documentElement.lang=l;}catch(e){}})();
+</script>
+<style>
+:root{
+  --serif: ui-serif, "Iowan Old Style", "Palatino Linotype", Palatino, "Book Antiqua", Georgia, serif;
+  --sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --bg: #efe9dc;
+  --surface: #e7dfce;
+  --ink: #12241d;
+  --muted: #43554c;
+  --accent: #74551f;
+  --rule: #8c8572;
+  --rule-soft: #c3b9a4;
+  --focus: #74551f;
+  --header-h: 56px;
+  --pad: clamp(1rem, 1rem + 2.5vw, 2.75rem);
+  --maxw: 1180px;
+}
+:root[data-theme="dark"]{
+  --bg: #0d1a15;
+  --surface: #14251e;
+  --ink: #e9e2d0;
+  --muted: #b8c2b4;
+  --accent: #d3b075;
+  --rule: #627469;
+  --rule-soft: #33453b;
+  --focus: #d3b075;
+}
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-behavior:auto;scroll-padding-top:calc(var(--header-h) + 14px);background:var(--bg)}
+body{
+  margin:0;
+  background:var(--bg);
+  color:var(--ink);
+  font-family:var(--serif);
+  font-size:1rem;
+  line-height:1.6;
+  overflow-wrap:break-word;
+  -webkit-text-size-adjust:100%;
+}
+:lang(ta){
+  font-family:"Tamil Sangam MN","Nirmala UI",Latha,"Noto Sans Tamil",sans-serif;
+  line-height:1.65;
+  letter-spacing:normal;
+}
+:lang(ta) *{letter-spacing:normal}
+p,h1,h2,h3,dl,dd,blockquote,ol,ul{margin:0}
+a{color:var(--ink);text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.18em;text-decoration-color:var(--rule)}
+a:hover{color:var(--accent);text-decoration-color:var(--accent)}
+:focus-visible{outline:2px solid var(--focus);outline-offset:3px;border-radius:2px}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+svg{display:block}
+.wrap{width:100%;max-width:var(--maxw);margin-inline:auto;padding-inline:var(--pad)}
+.skip{
+  position:absolute;left:.75rem;top:-100px;z-index:100;
+  background:var(--ink);color:var(--bg);padding:.65rem 1rem;
+  font-family:var(--sans);font-size:.9rem;text-decoration:none;
+  border:2px solid var(--focus);
+}
+.skip:focus{top:.5rem;color:var(--bg)}
+.eyebrow,.kicker,.meta,.nav a,.ctrl,.room-count,.entry-no,.draft-tag,.jump-label{
+  font-family:var(--sans);
+  font-size:.72rem;
+  letter-spacing:.12em;
+  text-transform:uppercase;
+  font-weight:600;
+}
+:lang(ta) .eyebrow,:lang(ta) .kicker,:lang(ta) .meta,:lang(ta) .nav a,:lang(ta) .ctrl,
+:lang(ta) .room-count,:lang(ta) .entry-no,:lang(ta) .draft-tag,:lang(ta) .jump-label{
+  text-transform:none;letter-spacing:normal;font-size:.82rem;
+}
+.accent{color:var(--accent);font-style:italic}
+:lang(ta) .accent{font-style:normal}
+
+/* Masthead */
+.masthead{
+  position:sticky;top:0;z-index:50;
+  background:var(--bg);
+  border-bottom:3px double var(--rule);
+}
+.mast-inner{
+  display:flex;align-items:center;justify-content:space-between;gap:.75rem;
+  min-height:var(--header-h);
+}
+.wordmark{
+  font-family:var(--serif);font-size:1.06rem;font-weight:600;
+  text-decoration:none;white-space:nowrap;
+}
+.wordmark:hover{color:var(--accent)}
+.nav{display:flex;align-items:center;gap:.15rem}
+.nav a{
+  display:inline-flex;align-items:center;min-height:44px;padding:0 .6rem;
+  text-decoration:none;border-bottom:2px solid transparent;
+}
+.nav a:hover{color:var(--accent);border-bottom-color:var(--accent)}
+.controls{display:flex;align-items:center;gap:.35rem}
+.ctrl{
+  display:inline-flex;align-items:center;justify-content:center;
+  min-height:44px;min-width:44px;padding:0 .55rem;
+  border:1px solid var(--rule);color:var(--ink);text-decoration:none;
+}
+.ctrl:hover{color:var(--accent);border-color:var(--accent)}
+.lang-ctrl{min-width:116px}
+.lang-here{color:var(--accent);font-weight:700}
+.lang-dot{color:var(--muted);padding-inline:.25em}
+.lang-next{color:var(--ink)}
+.icon-moon,.icon-sun{width:18px;height:18px}
+:root[data-theme="light"] .icon-sun{display:none}
+:root[data-theme="dark"] .icon-moon{display:none}
+
+/* Front matter — 7/5 asymmetric editorial grid */
+.frontmatter{
+  display:grid;grid-template-columns:7fr 5fr;
+  gap:clamp(1.5rem,3vw,3.25rem);
+  padding-block:clamp(1.6rem,3vw,3rem) clamp(1.5rem,2.6vw,2.5rem);
+}
+.fm-left{min-width:0}
+.catalogue{color:var(--muted);margin-bottom:.9rem}
+h1{
+  font-size:clamp(2.1rem,1.4rem + 2.8vw,3.9rem);
+  line-height:1.05;
+  font-weight:600;
+  text-wrap:balance;
+  margin-bottom:1rem;
+  max-width:22ch;
+}
+:lang(ta) h1{
+  font-family:"Tamil Sangam MN","Nirmala UI",Latha,"Noto Sans Tamil",sans-serif;
+  font-size:clamp(1.14rem,.85rem + .9vw,1.92rem);
+  line-height:1.5;
+  max-width:none;
+  font-weight:600;
+}
+.lede{font-size:1.125rem;line-height:1.55;max-width:60ch;margin-bottom:1.1rem}
+.motto{
+  color:var(--muted);font-style:italic;font-size:.96rem;
+  max-width:52ch;padding-left:.9rem;border-left:2px solid var(--rule-soft);
+  margin-bottom:1.35rem;
+}
+:lang(ta) .motto{font-style:normal}
+.actions{display:flex;flex-wrap:wrap;gap:.6rem}
+.btn{
+  display:inline-flex;align-items:center;justify-content:center;
+  min-height:44px;padding:.55rem 1rem;
+  border:1px solid var(--accent);color:var(--accent);
+  font-family:var(--sans);font-size:.84rem;font-weight:600;letter-spacing:.03em;
+  text-decoration:none;
+}
+.btn:hover{background:var(--accent);color:var(--bg)}
+:lang(ta) .btn{font-size:.88rem;letter-spacing:normal}
+.btn-quiet{border-color:var(--rule);color:var(--ink)}
+.btn-quiet:hover{background:var(--surface);color:var(--ink);border-color:var(--ink)}
+.fm-right{
+  min-width:0;
+  border-left:1px solid var(--rule-soft);
+  padding-left:clamp(1.25rem,2.5vw,2.5rem);
+}
+.fm-right h2{font-size:1.4rem;line-height:1.2;font-weight:600;margin-bottom:.85rem}
+.fm-right p{max-width:64ch;margin-bottom:.85rem;font-size:.98rem}
+.facts{border-top:1px solid var(--rule-soft);margin-top:1.15rem}
+.fact{display:grid;grid-template-columns:minmax(5.5rem,7ch) 1fr;gap:.75rem;padding-block:.7rem;border-bottom:1px solid var(--rule-soft)}
+.fact dt{font-family:var(--sans);font-size:.72rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--accent);padding-top:.25rem}
+.fact dd{color:var(--muted);font-size:.92rem;max-width:52ch}
+:lang(ta) .fact dt{text-transform:none;letter-spacing:normal;font-size:.82rem}
+
+/* Now strip — draft */
+.now-strip{
+  border-top:1px solid var(--rule-soft);border-bottom:1px solid var(--rule-soft);
+  background:var(--surface);
+  padding-block:.9rem;
+}
+.now-inner{display:flex;flex-wrap:wrap;align-items:baseline;gap:.6rem 1.1rem}
+.now-label{display:flex;align-items:center;gap:.55rem;flex:0 0 auto}
+.now-word{color:var(--accent);font-weight:700}
+.draft-tag{
+  border:1px dashed var(--accent);color:var(--accent);
+  padding:.14rem .4rem;font-size:.66rem;letter-spacing:.08em;
+}
+:lang(ta) .draft-tag{font-size:.74rem}
+.now-copy{font-size:.98rem;max-width:70ch;flex:1 1 28rem}
+.now-copy a{color:var(--accent)}
+
+/* Payanam plate */
+.plate{
+  border-bottom:3px double var(--rule);
+  padding-block:clamp(1.4rem,2.4vw,2.1rem);
+}
+.plate-grid{display:grid;grid-template-columns:7fr 5fr;gap:clamp(1rem,2.5vw,2.5rem);align-items:end}
+.plate .eyebrow{color:var(--accent);margin-bottom:.5rem}
+.plate h2{font-size:clamp(1.6rem,1.2rem + 1.4vw,2.35rem);line-height:1.12;font-weight:600;margin-bottom:.45rem}
+.plate p{max-width:56ch;color:var(--muted)}
+.plate .actions{justify-content:flex-start}
+
+/* Index */
+.index{padding-block:clamp(1.5rem,2.6vw,2.4rem) 1rem}
+.index-head{border-bottom:1px solid var(--rule);padding-bottom:1.1rem;margin-bottom:1.5rem}
+.index-head h2{font-size:clamp(1.7rem,1.25rem + 1.6vw,2.5rem);line-height:1.12;font-weight:600;margin-bottom:.5rem}
+.index-intro{color:var(--muted);max-width:66ch;margin-bottom:1.1rem}
+.jump-label{color:var(--muted);margin-bottom:.45rem}
+.room-jump{display:flex;flex-wrap:wrap;gap:.35rem}
+.room-jump a{
+  display:inline-flex;align-items:center;gap:.4rem;
+  min-height:44px;padding:.35rem .65rem;
+  border:1px solid var(--rule-soft);text-decoration:none;
+  font-family:var(--sans);font-size:.78rem;
+}
+:lang(ta) .room-jump a{font-size:.84rem}
+.room-jump a:hover{border-color:var(--accent);color:var(--accent)}
+.room-jump .j-num{color:var(--accent);font-weight:700;letter-spacing:.04em}
+:lang(ta) .room-jump .j-num{letter-spacing:normal}
+
+/* Rooms with sticky left rail on desktop */
+.room{
+  display:grid;grid-template-columns:minmax(0,4fr) minmax(0,8fr);
+  gap:clamp(1.25rem,3vw,3rem);
+  border-bottom:1px solid var(--rule-soft);
+  padding-block:clamp(1.25rem,2vw,1.9rem);
+  scroll-margin-top:calc(var(--header-h) + 14px);
+}
+.room-rail{position:sticky;top:calc(var(--header-h) + 18px);align-self:start;min-width:0}
+.room-head{display:flex;align-items:baseline;gap:.65rem;margin-bottom:.5rem}
+.room-num{font-size:1.6rem;font-weight:600;color:var(--accent);line-height:1}
+.room-rail h3{font-size:1.45rem;line-height:1.2;font-weight:600}
+.room-count{color:var(--muted);display:inline-block;margin-bottom:.65rem}
+.room-summary{color:var(--muted);max-width:34ch;font-size:.95rem}
+.entries{list-style:none;padding:0;min-width:0}
+.entry{
+  display:grid;grid-template-columns:2.6rem 1fr 1.2rem;
+  gap:.65rem;align-items:baseline;
+  min-height:58px;padding:.7rem .35rem;
+  border-top:1px solid var(--rule-soft);
+  text-decoration:none;
+}
+.entries li:first-child .entry{border-top:0}
+.entry:hover{color:var(--accent);background:var(--surface)}
+.entry-no{color:var(--muted);font-variant-numeric:tabular-nums;padding-top:.12rem}
+.entry:hover .entry-no{color:var(--accent)}
+.entry-main{min-width:0}
+.entry-name{display:block;font-size:1.06rem;line-height:1.3;font-weight:600;text-decoration:underline;text-decoration-color:var(--rule);text-underline-offset:.18em}
+.entry:hover .entry-name{text-decoration-color:var(--accent)}
+.entry-desc{display:block;color:var(--muted);font-size:.92rem;line-height:1.5;margin-top:.12rem;max-width:64ch}
+.entry-arrow{color:var(--accent);font-size:1rem;justify-self:end;font-family:var(--sans)}
+
+/* Connect */
+.connect{border-top:3px double var(--rule);padding-block:clamp(1.5rem,2.6vw,2.4rem)}
+.connect .eyebrow{color:var(--accent);margin-bottom:.5rem}
+.connect h2{font-size:clamp(1.6rem,1.2rem + 1.4vw,2.35rem);line-height:1.15;font-weight:600;margin-bottom:1.1rem}
+.connect-list{list-style:none;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,15rem),1fr));gap:0 1.5rem}
+.connect-list a{
+  display:flex;flex-direction:column;justify-content:center;
+  min-height:58px;padding:.6rem .2rem;
+  border-bottom:1px solid var(--rule-soft);text-decoration:none;
+}
+.connect-list a:hover{color:var(--accent);border-bottom-color:var(--accent)}
+.connect-name{font-size:1.05rem;font-weight:600;text-decoration:underline;text-decoration-color:var(--rule);text-underline-offset:.18em}
+.connect-list a:hover .connect-name{text-decoration-color:var(--accent)}
+.connect-detail{font-family:var(--sans);font-size:.76rem;color:var(--muted);letter-spacing:.02em;word-break:break-word;margin-top:.1rem}
+:lang(ta) .connect-detail{font-size:.8rem}
+:lang(ta) .connect-name,:lang(ta) .connect-detail{letter-spacing:normal}
+
+/* Colophon footer */
+footer{border-top:3px double var(--rule);padding-block:1.5rem 2rem;margin-top:1rem}
+.foot-top{display:flex;flex-wrap:wrap;align-items:baseline;gap:.4rem 1rem;margin-bottom:.7rem}
+.foot-brand{font-size:1.1rem;font-weight:600}
+.foot-tagline{color:var(--muted);max-width:60ch}
+.fineprint{font-family:var(--sans);font-size:.75rem;color:var(--muted);letter-spacing:.02em;max-width:82ch;margin-bottom:1rem}
+:lang(ta) .fineprint{font-size:.82rem}
+:lang(ta) .fineprint,:lang(ta) .foot-tagline{letter-spacing:normal}
+.foot-actions{display:flex;flex-wrap:wrap;gap:.6rem}
+.foot-actions a,.foot-actions button{
+  display:inline-flex;align-items:center;min-height:44px;padding:.4rem .8rem;
+  border:1px solid var(--rule);font-family:var(--sans);font-size:.78rem;
+  font-weight:600;letter-spacing:.06em;text-decoration:none;
+}
+:lang(ta) .foot-actions a,:lang(ta) .foot-actions button{letter-spacing:normal;font-size:.84rem}
+.foot-actions a:hover,.foot-actions button:hover{color:var(--accent);border-color:var(--accent)}
+
+/* Privacy dialog */
+dialog{
+  max-width:min(92vw,38rem);width:100%;
+  background:var(--bg);color:var(--ink);
+  border:3px double var(--rule);padding:clamp(1.25rem,3vw,2rem);
+  box-shadow:0 12px 40px rgba(0,0,0,.35);
+}
+dialog::backdrop{background:rgba(5,12,9,.68)}
+dialog h2{font-size:1.5rem;line-height:1.2;margin-bottom:.35rem}
+.dialog-sub{color:var(--accent);font-family:var(--sans);font-size:.78rem;letter-spacing:.08em;text-transform:uppercase;margin-bottom:1rem}
+:lang(ta) .dialog-sub{letter-spacing:normal;text-transform:none;font-size:.84rem}
+dialog h3{font-size:1rem;font-family:var(--sans);letter-spacing:.05em;text-transform:uppercase;color:var(--muted);margin-block:.9rem .4rem;border-top:1px solid var(--rule-soft);padding-top:.7rem}
+:lang(ta) dialog h3{letter-spacing:normal;text-transform:none}
+dialog ul{padding-left:1.2rem;margin-bottom:.6rem}
+dialog li{margin-bottom:.5rem;max-width:62ch}
+dialog p{max-width:62ch;margin-bottom:.6rem}
+dialog .dlg-note{color:var(--muted);font-size:.94rem}
+.dlg-foot{display:flex;flex-wrap:wrap;align-items:center;gap:.6rem;margin-top:1.1rem}
+.dlg-foot .btn-quiet{font-family:var(--sans);font-size:.8rem}
+
+@media (max-width:899px){
+  .frontmatter{grid-template-columns:1fr;gap:1.5rem}
+  .fm-right{border-left:0;border-top:1px solid var(--rule-soft);padding-left:0;padding-top:1.25rem}
+  .plate-grid{grid-template-columns:1fr;align-items:start;gap:.85rem}
+  .room{grid-template-columns:1fr;gap:.75rem}
+  .room-rail{position:static}
+  .room-summary{max-width:66ch}
+}
+@media (max-width:700px){
+  :root{--header-h:102px}
+  .mast-inner{flex-wrap:wrap;gap:0;padding-block:.25rem}
+  .wordmark{min-height:44px;display:inline-flex;align-items:center}
+  .nav{order:3;width:100%;justify-content:space-between;border-top:1px solid var(--rule-soft)}
+  .nav a{flex:1;justify-content:center;padding-inline:.25rem;font-size:.7rem}
+  :lang(ta) .nav a{font-size:.8rem}
+  .ctrl{min-width:44px;padding-inline:.4rem}
+  .lang-ctrl{min-width:106px;font-size:.68rem}
+  :lang(ta) .lang-ctrl{font-size:.76rem}
+}
+@media (max-width:400px){
+  .fact{grid-template-columns:1fr;gap:.15rem}
+  .entry{grid-template-columns:2.2rem 1fr 1rem;gap:.45rem;padding-inline:.15rem}
+  .entry-name{font-size:1rem}
+}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
+}
+</style>
+</head>
+<body id="top">
+<a class="skip" href="#main" data-en="Skip to content" data-ta="உள்ளடக்கத்திற்குச் செல்">Skip to content</a>
+<header class="masthead">
+  <div class="wrap mast-inner">
+    <a class="wordmark" href="#top">Aravinth Earth</a>
+    <nav class="nav" aria-label="Primary">
+      <a href="#about" data-en="About" data-ta="பற்றி">About</a>
+      <a href="#index" data-en="Index" data-ta="பட்டியல்">Index</a>
+      <a href="#connect" data-en="Connect" data-ta="தொடர்பு">Connect</a>
+    </nav>
+    <div class="controls">
+      <button id="langToggle" type="button" class="ctrl lang-ctrl" data-en-aria="Switch to தமிழ்" data-ta-aria="Switch to English" aria-label="Switch to தமிழ்">
+        <span class="lang-here">English</span><span class="lang-dot" aria-hidden="true">·</span><span class="lang-next">தமிழ்</span>
+      </button>
+      <button id="themeToggle" type="button" class="ctrl" data-en-aria="Switch to dark theme" data-ta-aria="இருண்ட தோற்றத்திற்கு மாறு" aria-label="Switch to dark theme">
+        <svg class="icon-moon" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5Z"/></svg>
+        <svg class="icon-sun" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.9 4.9l1.4 1.4m11.4 11.4 1.4 1.4M2 12h2m16 0h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+      </button>
+    </div>
+  </div>
+</header>
+
+<main id="main">
+  <section class="frontmatter wrap" id="about" aria-labelledby="hero-title">
+    <div class="fm-left">
+      <p class="kicker catalogue" data-en="Aravinth · apps · tools · games" data-ta="செயலிகள் · கருவிகள் · விளையாட்டுகள்">Aravinth · apps · tools · games</p>
+      <h1 id="hero-title" data-en="I'm Aravinth. I build what I need, then &lt;em class=&quot;accent&quot;&gt;open-source&lt;/em&gt; it." data-ta="நான் அரவிந்த். எனக்குத் தேவையானதை உருவாக்கி, &lt;em class=&quot;accent&quot;&gt;ஓப்பன் சோர்ஸ்&lt;/em&gt; ஆக வெளியிடுகிறேன்.">I'm Aravinth. I build what I need, then <em class="accent">open-source</em> it.</h1>
+      <p class="lede" data-en="Privacy-first apps, browser tools and small games — no accounts, no tracking, no lock-in." data-ta="தனியுரிமைக்கு முன்னுரிமை தரும் செயலிகள், உலாவிக் கருவிகள், சிறிய விளையாட்டுகள் — கணக்கு இல்லை, கண்காணிப்பு இல்லை, பூட்டு இல்லை.">Privacy-first apps, browser tools and small games — no accounts, no tracking, no lock-in.</p>
+      <blockquote class="motto" data-en="“I ask why until the question itself is suspect.”" data-ta="“கேள்வியே சந்தேகமாகும் வரை ஏன் என்று கேட்கிறேன்.”">“I ask why until the question itself is suspect.”</blockquote>
+      <div class="actions">
+        <a class="btn" href="mailto:aravinth@332321.xyz" data-en="Email" data-ta="மின்னஞ்சல்">Email</a>
+        <a class="btn btn-quiet" href="https://github.com/Aravinth-Earth">GitHub</a>
+        <a class="btn btn-quiet" href="#connect" data-en="Connect ↓" data-ta="தொடர்பு ↓">Connect ↓</a>
+      </div>
+    </div>
+    <div class="fm-right">
+      <h2 data-en="The tools I wanted to exist." data-ta="நான் விரும்பிய கருவிகள்.">The tools I wanted to exist.</h2>
+      <p data-en="Most of what is here began as a problem I had myself: a journal that would not leave my phone, a bill splitter that did not ask for an account. I build the tool I want, use it, and put it up here." data-ta="இங்குள்ள பெரும்பாலானவை என் சொந்தப் பிரச்சினைகளிலிருந்தே தொடங்கின: போனை விட்டு வெளியேறாத ஒரு நாட்குறிப்பு, கணக்கு கேட்காத ஒரு பில் பங்கீடு. எனக்குத் தேவையான கருவியை உருவாக்கி, பயன்படுத்தி, இங்கே வைக்கிறேன்.">Most of what is here began as a problem I had myself: a journal that would not leave my phone, a bill splitter that did not ask for an account. I build the tool I want, use it, and put it up here.</p>
+      <p data-en="The stack doesn't matter; test it, then ship it. When something turns out useful I open-source it, so anyone can pick it up and combine it with their own pieces." data-ta="ஸ்டாக் எதுவானாலும் சரி; சோதித்து, பிறகு வெளியிடு. ஏதாவது பயனுள்ளதாக மாறினால் அதை ஓப்பன் சோர்ஸ் ஆக்குகிறேன் — யாரும் எடுத்து, தங்கள் துண்டுகளுடன் இணைத்துக் கொள்ளலாம்.">The stack doesn't matter; test it, then ship it. When something turns out useful I open-source it, so anyone can pick it up and combine it with their own pieces.</p>
+      <dl class="facts">
+        <div class="fact"><dt data-en="Private" data-ta="தனியுரிமை">Private</dt><dd data-en="No account to create. Data stays on your device — sealed in the browser or encrypted on the phone." data-ta="கணக்கு உருவாக்க வேண்டாம். தரவு உங்கள் சாதனத்திலேயே இருக்கும் — உலாவியில் பூட்டப்பட்டதாக அல்லது போனில் மறையாக்கப்பட்டதாக.">No account to create. Data stays on your device — sealed in the browser or encrypted on the phone.</dd></div>
+        <div class="fact"><dt data-en="Small" data-ta="சிறியது">Small</dt><dd data-en="One job per page, standard options first. Test it, then ship it." data-ta="ஒரு பக்கத்திற்கு ஒரு வேலை; முதலில் நிலையான வழிகள். சோதித்து, பிறகு வெளியிடு.">One job per page, standard options first. Test it, then ship it.</dd></div>
+        <div class="fact"><dt data-en="Open" data-ta="திறந்தது">Open</dt><dd data-en="Open-source: take a piece, change it, combine it — no lock-in." data-ta="ஓப்பன் சோர்ஸ்: ஒரு துண்டை எடு, மாற்று, இணைத்துக் கொள் — பூட்டு இல்லை.">Open-source: take a piece, change it, combine it — no lock-in.</dd></div>
+      </dl>
+    </div>
+  </section>
+
+  <section class="now-strip" aria-label="Now" data-en-aria="Now" data-ta-aria="இப்போது">
+    <div class="wrap now-inner">
+      <div class="now-label">
+        <span class="eyebrow now-word" data-en="Now" data-ta="இப்போது">Now</span>
+        <span class="draft-tag" data-en="Draft copy" data-ta="வரைவு உரை">Draft copy</span>
+      </div>
+      <p class="now-copy" data-en="Building &lt;a href=&quot;https://payanam.332321.xyz/&quot;&gt;Payanam&lt;/a&gt; — Tasks, habits and journaling, encrypted on the phone. &lt;a href=&quot;https://f-droid.org/packages/io.payanam/&quot;&gt;On F-Droid ↗&lt;/a&gt;" data-ta="இப்போது: &lt;a href=&quot;https://payanam.332321.xyz/&quot;&gt;Payanam&lt;/a&gt; — பணிகள், பழக்கங்கள், நாட்குறிப்பு — மொபைலிலேயே மறையாக்கப்பட்டவை. &lt;a href=&quot;https://f-droid.org/packages/io.payanam/&quot;&gt;F-Droid-இல் ↗&lt;/a&gt;">Building <a href="https://payanam.332321.xyz/">Payanam</a> — Tasks, habits and journaling, encrypted on the phone. <a href="https://f-droid.org/packages/io.payanam/">On F-Droid ↗</a></p>
+    </div>
+  </section>
+
+  <section class="plate" aria-label="Featured" data-en-aria="Featured" data-ta-aria="சிறப்புத் தேர்வு">
+    <div class="wrap plate-grid">
+      <div>
+        <p class="eyebrow" data-en="Featured" data-ta="சிறப்புத் தேர்வு">Featured</p>
+        <h2>Payanam</h2>
+        <p data-en="Tasks, habits and journaling, encrypted on the phone." data-ta="பணிகள், பழக்கங்கள், நாட்குறிப்பு — மொபைலிலேயே மறையாக்கப்பட்டவை.">Tasks, habits and journaling, encrypted on the phone.</p>
+      </div>
+      <div class="actions">
+        <a class="btn" href="https://payanam.332321.xyz/" data-en="Open Payanam →" data-ta="Open Payanam →">Open Payanam →</a>
+        <a class="btn btn-quiet" href="https://f-droid.org/packages/io.payanam/" data-en="On F-Droid ↗" data-ta="F-Droid-இல் ↗">On F-Droid ↗</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="index wrap" id="index" aria-labelledby="index-title">
+    <div class="index-head">
+      <h2 id="index-title" data-en="The index" data-ta="பட்டியல்">The index</h2>
+      <p class="index-intro" data-en="One Android app, ten web products and sixteen browser tools — 27 projects, grouped into nine rooms." data-ta="ஒரு Android செயலி, பத்து இணையத் தயாரிப்புகள், பதினாறு உலாவிக் கருவிகள் — 27 திட்டங்கள், ஒன்பது அறைகளாக.">One Android app, ten web products and sixteen browser tools — 27 projects, grouped into nine rooms.</p>
+      <p class="jump-label" data-en="Jump to a room" data-ta="அறைக்குச் செல்">Jump to a room</p>
+      <nav class="room-jump" aria-label="Jump to a room" data-en-aria="Jump to a room" data-ta-aria="அறைக்குச் செல்">
+        <a href="#room-app"><span class="j-num" aria-hidden="true">I</span><span data-en="App" data-ta="செயலி">App</span></a>
+        <a href="#room-privacy"><span class="j-num" aria-hidden="true">II</span><span data-en="Privacy" data-ta="தனியுரிமை">Privacy</span></a>
+        <a href="#room-media"><span class="j-num" aria-hidden="true">III</span><span data-en="Media" data-ta="ஊடகம்">Media</span></a>
+        <a href="#room-work"><span class="j-num" aria-hidden="true">IV</span><span data-en="Work" data-ta="பணி">Work</span></a>
+        <a href="#room-calm"><span class="j-num" aria-hidden="true">V</span><span data-en="Calm" data-ta="அமைதி">Calm</span></a>
+        <a href="#room-play"><span class="j-num" aria-hidden="true">VI</span><span data-en="Play" data-ta="விளையாட்டு">Play</span></a>
+        <a href="#room-security"><span class="j-num" aria-hidden="true">VII</span><span data-en="Security" data-ta="பாதுகாப்பு">Security</span></a>
+        <a href="#room-everyday"><span class="j-num" aria-hidden="true">VIII</span><span data-en="Everyday" data-ta="அன்றாடம்">Everyday</span></a>
+        <a href="#room-developer"><span class="j-num" aria-hidden="true">IX</span><span data-en="Developer" data-ta="டெவலப்பர்">Developer</span></a>
+      </nav>
+    </div>
+    <div class="rooms">
+      <section class="room" id="room-app" aria-labelledby="room-app-h">
+        <div class="room-rail">
+          <div class="room-head">
+            <span class="room-num" aria-hidden="true">I</span>
+            <h3 id="room-app-h" data-en="App" data-ta="செயலி">App</h3>
+          </div>
+          <span class="room-count" data-en="1 entry" data-ta="1 பதிவுகள்">1 entry</span>
+          <p class="room-summary" data-en="The one Android app — tasks, habits and journaling, encrypted on the phone." data-ta="ஒரே ஒரு Android செயலி — பணிகள், பழக்கங்கள், நாட்குறிப்பு; மொபைலிலேயே மறையாக்கப்பட்டவை.">The one Android app — tasks, habits and journaling, encrypted on the phone.</p>
+        </div>
+        <ol class="entries">
+          <li><a class="entry" href="https://payanam.332321.xyz/"><span class="entry-no" aria-hidden="true">01</span><span class="entry-main"><span class="entry-name" data-en="Payanam" data-ta="Payanam">Payanam</span><span class="entry-desc" data-en="Tasks, habits and journaling, encrypted on the phone." data-ta="பணிகள், பழக்கங்கள், நாட்குறிப்பு — மொபைலிலேயே மறையாக்கப்பட்டவை.">Tasks, habits and journaling, encrypted on the phone.</span></span><span class="entry-arrow" aria-hidden="true">↗</span></a></li>
+        </ol>
+      </section>
+      <section class="room" id="room-privacy" aria-labelledby="room-privacy-h">
+        <div class="room-rail">
+          <div class="room-head">
+            <span class="room-num" aria-hidden="true">II</span>
+            <h3 id="room-privacy-h" data-en="Privacy" data-ta="தனியுரிமை">Privacy</h3>
+          </div>
+          <span class="room-count" data-en="2 entries" data-ta="2 பதிவுகள்">2 entries</span>
+          <p class="room-summary" data-en="Two tools that keep your data sealed in your own browser." data-ta="உங்கள் தரவை உங்கள் உலாவியிலேயே பூட்டி வைக்கும் இரண்டு கருவிகள்.">Two tools that keep your data sealed in your own browser.</p>
+        </div>
+        <ol class="entries">
+          <li><a class="entry" href="https://bookmarks.332321.xyz/"><span class="entry-no" aria-hidden="true">02</span><span class="entry-main"><span class="entry-name" data-en="Bookmarks" data-ta="Bookmarks">Bookmarks</span><span class="entry-desc" data-en="A vault sealed in your browser." data-ta="உங்கள் உலாவியிலேயே பூட்டப்பட்ட ஒரு பெட்டகம்.">A vault sealed in your browser.</span></span><span class="entry-arrow" aria-hidden="true">↗</span></a></li>
+          <li><a class="entry" href="https://expense-splitter.332321.xyz/"><span class="entry-no" aria-hidden="true">04</span><span class="entry-main"><span class="entry-name" data-en="Splitter" data-ta="Splitter">Splitter</span><span class="entry-desc" data-en="Shared expenses, sealed in the browser." data-ta="பகிரப்பட்ட செலவுகள், உலாவியிலேயே பூட்டப்பட்டவை.">Shared expenses, sealed in the browser.</span></span><span class="entry-arrow" aria-hidden="true">↗</span></a></li>
+        </ol>
+      </section>
+      <section class="room" id="room-media" aria-labelledby="room-media-h">
+        <div class="room-rail">
+          <div class="room-head">
+            <span class="room-num" aria-hidden="true">III</span>
+            <h3 id="room-media-h" data-en="Media" data-ta="ஊடகம்">Media</h3>
+          </div>
+          <span class="room-count" data-en="2 entries" data-ta="2 பதிவுகள்">2 entries</span>
+          <p class="room-summary" data-en="Tamil news, live — and 74 years of Tamil Nadu governments mapped to constituencies." data-ta="தமிழ் செய்திகள் நேரலையில் — 74 ஆண்டுகால தமிழ்நாடு அரசுகள் தொகுதிகளுடன் வரைபடமாக.">Tamil news, live — and 74 years of Tamil Nadu governments mapped to constituencies.</p>
+        </div>
+        <ol class="entries">
+          <li><a class="entry" href="https://news.332321.xyz/"><span class="entry-no" aria-hidden="true">03</span><span class="entry-main"><span class="entry-name" data-en="News" data-ta="News">News</span><span class="entry-desc" data-en="Tamil news streams, live." data-ta="தமிழ் செய்தி நேரலைகள்.">Tamil news streams, live.</span></span><span class="entry-arrow" aria-hidden="true">↗</span></a></li>
+          <li><a class="entry" href="https://tn.332321.xyz/"><span class="entry-no" aria-hidden="true">10</span><span class="entry-main"><span class="entry-name" data-en="TN Assembly Map" data-ta="TN Assembly Map">TN Assembly Map</span><span class="entry-desc" data-en="74 years of Tamil Nadu governments, ministers mapped to constituencies." data-ta="74 ஆண்டுகால தமிழ்நாடு அரசுகள்; அமைச்சர்கள் தொகுதிகளுடன் வரைபடமாக.">74 years of Tamil Nadu governments, ministers mapped to constituencies.</span></span><span class="entry-arrow" aria-hidden="true">↗</span></a></li>
+        </ol>
+      </section>
+      <section class="room" id="room-work" aria-labelledby="room-work-h">
+        <div class="room-rail">
+          <div class="room-head">
+            <span class="room-num" aria-hidden="true">IV</span>
+            <h3 id="room-work-h" data-en="Work" data-ta="பணி">Work</h3>
+          </div>
+          <span class="room-count" data-en="2 entries" data-ta="2 பதிவுகள்">2 entries</span>
+          <p class="room-summary" data-en="Two tools for the people who build and test software." data-ta="மென்பொருள் உருவாக்குபவர்களுக்கும் சோதிப்பவர்களுக்கும் இரண்டு கருவிகள்.">Two tools for the people who build and test software.</p>
+        </div>
+        <ol class="entries">
+          <li><a class="entry" href="https://estimate.332321.xyz/"><span class="entry-no" aria-hidden="true">05</span><span class="entry-main"><span class="entry-name" data-en="Estimation" data-ta="Estimation">Estimation</span><span class="entry-desc" data-en="Planning poker for dev and QA." data-ta="டெவலப்பருக்கும் QA-க்கும் பிளானிங் போக்கர்.">Planning poker for dev and QA.</span></span><span class="entry-arrow" aria-hidden="true">↗</span></a></li>
+          <li><a class="entry" href="https://qa.332321.xyz/"><span class="entry-no" aria-hidden="true">11</span><span class="entry-main"><span class="entry-name" data-en="QA Playground" data-ta="QA Playground">QA Playground</span><span class="entry-desc" data-en="Fifteen pages of odd widgets to practise test automation." data-ta="சோதனை ஆட்டோமேஷன் பயிற்சிக்கு 15 விசித்திர விட்ஜெட் பக்கங்கள்.">Fifteen pages of odd widgets to practise test automation.</span></span><span class="entry-arrow" aria-hidden="true">↗</span></a></li>
+        </ol>
+      </section>
+      <section class="room" id="room-calm" aria-labelledby="room-calm-h">
+        <div class="room-rail">
+          <div class="room-head">
+            <span class="room-num" aria-hidden="true">V</span>
+            <h3 id="room-calm-h" data-en="Calm" data-ta="அமைதி">Calm</h3>
+          </div>
+          <span class="room-count" data-en="1 entry" data-ta="1 பதிவுகள்">1 entry</span>
+          <p class="room-summary" data-en="One quiet place for loud days." data-ta="சத்தமான நாட்களுக்கு ஒரு அமைதியான இடம்.">One quiet place for loud days.</p>
+        </div>
+        <ol class="entries">
+          <li><a class="entry" href="https://neithal.332321.xyz/"><span class="entry-no" aria-hidden="true">06</span><span class="entry-main"><span class="entry-name" data-en="Low Tide" data-ta="Low Tide">Low Tide</span><span class="entry-desc" data-en="A quiet place for loud days." data-ta="சத்தமான நாட்களுக்கு ஒரு அமைதியான இடம்.">A quiet place for loud days.</span></span><span class="entry-arrow" aria-hidden="true">↗</span></a></li>
+        </ol>
+      </section>
+      <section class="room" id="room-play" aria-labelledby="room-play-h">
+        <div class="room-rail">
+          <div class="room-head">
+            <span class="room-num" aria-hidden="true">VI</span>
+            <h3 id="room-play-h" data-en="Play" data-ta="விளையாட்டு">Play</h3>
+          </div>
+          <span class="room-count" data-en="5 entries" data-ta="5 பதிவுகள்">5 entries</span>
+          <p class="room-summary" data-en="Small games and one interactive art piece." data-ta="சிறிய விளையாட்டுகளும் ஒரு ஊடாடும் கலைப்படைப்பும்.">Small games and one interactive art piece.</p>
+        </div>
+        <ol class="entries">
+          <li><a class="entry" href="https://calm.332321.xyz/"><span class="entry-no" aria-hidden="true">07</span><span class="entry-main"><span class="entry-name" data-en="Sweep" data-ta="Sweep">Sweep</span><span class="entry-desc" data-en="A calm attention game — find the target on the grid." data-ta="அமைதியான கவன விளையாட்டு — கட்டத்தில் இலக்கைக் கண்டுபிடி.">A calm attention game — find the target on the grid.</span></span><span class="entry-arrow" aria-hidden="true">↗</span></a></li>
+          <li><a class="entry" href="https://math.332321.xyz/"><span class="entry-no" aria-hidden="true">08</span><span class="entry-main"><span class="entry-name" data-en="Math" data-ta="Math">Math</span><span class="entry-desc" data-en="Practice arithmetic at your own pace." data-ta="உங்கள் வேகத்தில் கணக்கைப் பயிற்சி செய்.">Practice arithmetic at your own pace.</span></span><span class="entry-arrow" aria-hidden="true">↗</span></a></li>
+          <li><a class="entry" href="https://life.332321.xyz/"><span class="entry-no" aria-hidden="true">09</span><span class="entry-main"><span class="entry-name" data-en="Life on Earth" data-ta="Life on Earth">Life on Earth</span><span class="entry-desc" data-en="An interactive art piece: drifting shapes, quotes, forest sound." data-ta="ஊடாடும் கலைப்படைப்பு: மிதக்கும் வடிவங்கள், மேற்கோள்கள், காட்டின் ஒலி.">An interactive art piece: drifting shapes, quotes, forest sound.</span></span><span class="entry-arrow" aria-hidden="true">↗</span></a></li>
+          <li><a class="entry" href="https://tools.332321.xyz/simon-game/"><span class="entry-no" aria-hidden="true">14</span><span class="entry-main"><span class="entry-name" data-en="Simon" data-ta="Simon">Simon</span><span class="entry-desc" data-en="Four pads, one growing sequence, best run kept on the device." data-ta="நான்கு தட்டுகள், வளரும் ஒரு வரிசை; சிறந்த ஸ்கோர் சாதனத்திலேயே.">Four pads, one growing sequence, best run kept on the device.</span></span><span class="entry-arrow" aria-hidden="true">↗</span></a></li>
+          <li><a class="entry" href="https://tools.332321.xyz/pulli/"><span class="entry-no" aria-hidden="true">27</span><span class="entry-main"><span class="entry-name" data-en="Pulli" data-ta="Pulli">Pulli</span><span class="entry-desc" data-en="Loop a line around dots; the sheet fills." data-ta="புள்ளிகளைச் சுற்றி கோட்டை வளை; தாள் நிரம்பும்.">Loop a line around dots; the sheet fills.</span></span><span class="entry-arrow" aria-hidden="true">↗</span></a></li>
+        </ol>
+      </section>
+      <section class="room" id="room-security" aria-labelledby="room-security-h">
+        <div class="room-rail">
+          <div class="room-head">
+            <span class="room-num" aria-hidden="true">VII</span>
+            <h3 id="room-security-h" data-en="Security" data-ta="பாதுகாப்பு">Security</h3>
+          </div>
+          <span class="room-count" data-en="2 entries" data-ta="2 பதிவுகள்">2 entries</span>
+          <p class="room-summary" data-en="Encryption that stays in the page." data-ta="பக்கத்திற்குள்ளேயே இருக்கும் மறையாக்கம்.">Encryption that stays in the page.</p>
+        </div>
+        <ol class="entries">
+          <li><a class="entry" href="https://tools.332321.xyz/secret-share/"><span class="entry-no" aria-hidden="true">12</span><span class="entry-main"><span class="entry-name" data-en="Secret Share" data-ta="Secret Share">Secret Share</span><span class="entry-desc" data-en="AES-GCM and PBKDF2 in the page; the key never leaves it." data-ta="AES-GCM, PBKDF2 பக்கத்திற்குள்ளேயே; விசை அதை விட்டு வெளியேறாது.">AES-GCM and PBKDF2 in the page; the key never leaves it.</span></span><span class="entry-arrow" aria-hidden="true">↗</span></a></li>
+          <li><a class="entry" href="https://tools.332321.xyz/password-generator/"><span class="entry-no" aria-hidden="true">13</span><span class="entry-main"><span class="entry-name" data-en="Password Generator" data-ta="Password Generator">Password Generator</span><span class="entry-desc" data-en="Entropy and passphrases, with the crack time shown rather than estimated by feel." data-ta="என்ட்ரோபி, கடவுச்சொற்றொடர்கள்; உடைக்கும் நேரம் ஊகத்தால் அல்ல, காட்டப்படுகிறது.">Entropy and passphrases, with the crack time shown rather than estimated by feel.</span></span><span class="entry-arrow" aria-hidden="true">↗</span></a></li>
+        </ol>
+      </section>
+      <section class="room" id="room-everyday" aria-labelledby="room-everyday-h">
+        <div class="room-rail">
+          <div class="room-head">
+            <span class="room-num" aria-hidden="true">VIII</span>
+            <h3 id="room-everyday-h" data-en="Everyday" data-ta="அன்றாடம்">Everyday</h3>
+          </div>
+          <span class="room-count" data-en="11 entries" data-ta="11 பதிவுகள்">11 entries</span>
+          <p class="room-summary" data-en="Eleven everyday utilities — arithmetic, time, dates, QR codes, planners and bills." data-ta="பதினொரு அன்றாடக் கருவிகள் — கணக்கு, நேரம், தேதிகள், QR குறியீடுகள், திட்ட அட்டவணை, பில்.">Eleven everyday utilities — arithmetic, time, dates, QR codes, planners and bills.</p>
+        </div>
+        <ol class="entries">
+          <li><a class="entry" href="https://tools.332321.xyz/calculator/"><span class="entry-no" aria-hidden="true">15</span><span class="entry-main"><span class="entry-name" data-en="Calculator" data-ta="Calculator">Calculator</span><span class="entry-desc" data-en="Quick arithmetic, nothing else." data-ta="விரைவுக் கணக்கு, வேறு எதுவும் இல்லை.">Quick arithmetic, nothing else.</span></span><span class="entry-arrow" aria-hidden="true">↗</span></a></li>
+          <li><a class="entry" href="https://tools.332321.xyz/reverse-planning/"><span class="entry-no" aria-hidden="true">16</span><span class="entry-main"><span class="entry-name" data-en="Reverse Plan" data-ta="Reverse Plan">Reverse Plan</span><span class="entry-desc" data-en="Work backwards from a date." data-ta="ஒரு தேதியிலிருந்து பின்னோக்கிக் கணக்கிடு.">Work backwards from a date.</span></span><span class="entry-arrow" aria-hidden="true">↗</span></a></li>
+          <li><a class="entry" href="https://tools.332321.xyz/time/"><span class="entry-no" aria-hidden="true">17</span><span class="entry-main"><span class="entry-name" data-en="Time" data-ta="Time">Time</span><span class="entry-desc" data-en="Clock, countdown, timer and stopwatch, together." data-ta="கடிகாரம், கவுண்டவுன், டைமர் மற்றும் ஸ்டாப்வாட்ச் — அனைத்தும் ஒரே இடத்தில்.">Clock, countdown, timer and stopwatch, together.</span></span><span class="entry-arrow" aria-hidden="true">↗</span></a></li>
+          <li><a class="entry" href="https://tools.332321.xyz/today-date/"><span class="entry-no" aria-hidden="true">19</span><span class="entry-main"><span class="entry-name" data-en="Today's Date" data-ta="Today's Date">Today's Date</span><span class="entry-desc" data-en="English and Tamil calendar." data-ta="ஆங்கில, தமிழ் நாட்காட்டிகள்.">English and Tamil calendar.</span></span><span class="entry-arrow" aria-hidden="true">↗</span></a></li>
+          <li><a class="entry" href="https://tools.332321.xyz/decision-helper/"><span class="entry-no" aria-hidden="true">20</span><span class="entry-main"><span class="entry-name" data-en="Don't Get Stuck" data-ta="Don't Get Stuck">Don't Get Stuck</span><span class="entry-desc" data-en="Weigh a stalled decision." data-ta="நின்றுபோன ஒரு முடிவை ஆராய்ந்து பார்.">Weigh a stalled decision.</span></span><span class="entry-arrow" aria-hidden="true">↗</span></a></li>
+          <li><a class="entry" href="https://tools.332321.xyz/random-number/"><span class="entry-no" aria-hidden="true">21</span><span class="entry-main"><span class="entry-name" data-en="Random Number" data-ta="Random Number">Random Number</span><span class="entry-desc" data-en="One number, and dice, honestly." data-ta="ஒரு எண், பகடைகள் — நேர்மையாக.">One number, and dice, honestly.</span></span><span class="entry-arrow" aria-hidden="true">↗</span></a></li>
+          <li><a class="entry" href="https://tools.332321.xyz/qr-generator/"><span class="entry-no" aria-hidden="true">22</span><span class="entry-main"><span class="entry-name" data-en="QR Code" data-ta="QR Code">QR Code</span><span class="entry-desc" data-en="Links, text and contact cards, offline." data-ta="இணைப்புகள், உரை, தொடர்பு அட்டைகள் — இணையமின்றி.">Links, text and contact cards, offline.</span></span><span class="entry-arrow" aria-hidden="true">↗</span></a></li>
+          <li><a class="entry" href="https://tools.332321.xyz/splitter-local/"><span class="entry-no" aria-hidden="true">23</span><span class="entry-main"><span class="entry-name" data-en="Splitter Local" data-ta="Splitter Local">Splitter Local</span><span class="entry-desc" data-en="Split a bill with no account and no server." data-ta="கணக்கும் தேவையில்லை, சர்வரும் தேவையில்லை; பில் பங்கிடு.">Split a bill with no account and no server.</span></span><span class="entry-arrow" aria-hidden="true">↗</span></a></li>
+          <li><a class="entry" href="https://tools.332321.xyz/daily-planner/"><span class="entry-no" aria-hidden="true">24</span><span class="entry-main"><span class="entry-name" data-en="Daily Planner" data-ta="Daily Planner">Daily Planner</span><span class="entry-desc" data-en="A local task table, kept in your browser." data-ta="உங்கள் உலாவியில் வைக்கப்படும் உள்ளூர் பணி அட்டவணை.">A local task table, kept in your browser.</span></span><span class="entry-arrow" aria-hidden="true">↗</span></a></li>
+          <li><a class="entry" href="https://tools.332321.xyz/stock-portfolio-split/"><span class="entry-no" aria-hidden="true">25</span><span class="entry-main"><span class="entry-name" data-en="Stock Portfolio Split" data-ta="Stock Portfolio Split">Stock Portfolio Split</span><span class="entry-desc" data-en="Holdings and allocation, split visually." data-ta="இருப்புகளும் ஒதுக்கீடும், பார்வைக்குப் பிரிக்கப்பட்டவை.">Holdings and allocation, split visually.</span></span><span class="entry-arrow" aria-hidden="true">↗</span></a></li>
+          <li><a class="entry" href="https://tools.332321.xyz/teach-me/"><span class="entry-no" aria-hidden="true">26</span><span class="entry-main"><span class="entry-name" data-en="Teach Me" data-ta="Teach Me">Teach Me</span><span class="entry-desc" data-en="Ask a free AI chat to teach you something new." data-ta="இலவச AI உரையாடலிடம் புதிதாக ஒன்றைக் கற்றுத் தருமாறு கேள்.">Ask a free AI chat to teach you something new.</span></span><span class="entry-arrow" aria-hidden="true">↗</span></a></li>
+        </ol>
+      </section>
+      <section class="room" id="room-developer" aria-labelledby="room-developer-h">
+        <div class="room-rail">
+          <div class="room-head">
+            <span class="room-num" aria-hidden="true">IX</span>
+            <h3 id="room-developer-h" data-en="Developer" data-ta="டெவலப்பர்">Developer</h3>
+          </div>
+          <span class="room-count" data-en="1 entry" data-ta="1 பதிவுகள்">1 entry</span>
+          <p class="room-summary" data-en="One timestamp formatter, for compact, ISO or a pattern you type." data-ta="ஒரு நேரமுத்திரை வடிவமைப்பான் — சுருக்கமானது, ISO, அல்லது நீங்கள் தட்டச்சு செய்யும் வடிவம்.">One timestamp formatter, for compact, ISO or a pattern you type.</p>
+        </div>
+        <ol class="entries">
+          <li><a class="entry" href="https://tools.332321.xyz/timestamp/"><span class="entry-no" aria-hidden="true">18</span><span class="entry-main"><span class="entry-name" data-en="Timestamp" data-ta="Timestamp">Timestamp</span><span class="entry-desc" data-en="Compact, ISO, or a pattern you type." data-ta="சுருக்கமானது, ISO, அல்லது நீங்கள் தட்டச்சு செய்யும் வடிவம்.">Compact, ISO, or a pattern you type.</span></span><span class="entry-arrow" aria-hidden="true">↗</span></a></li>
+        </ol>
+      </section>
+    </div>
+  </section>
+
+  <section class="connect wrap" id="connect" aria-labelledby="connect-title">
+    <p class="eyebrow" data-en="Elsewhere" data-ta="வேறு இடங்கள்">Elsewhere</p>
+    <h2 id="connect-title" data-en="Where to find me." data-ta="என்னை எங்கே காணலாம்.">Where to find me.</h2>
+    <ul class="connect-list">
+      <li><a href="https://github.com/Aravinth-Earth"><span class="connect-name">GitHub</span><span class="connect-detail">github.com/Aravinth-Earth</span></a></li>
+      <li><a href="https://gitlab.com/Aravinth-Earth"><span class="connect-name">GitLab</span><span class="connect-detail">gitlab.com/Aravinth-Earth</span></a></li>
+      <li><a href="https://linkedin.com/in/aravinth-shanmugam"><span class="connect-name">LinkedIn</span><span class="connect-detail">linkedin.com/in/aravinth-shanmugam</span></a></li>
+      <li><a href="https://x.com/aravinth_earth"><span class="connect-name">X</span><span class="connect-detail">x.com/aravinth_earth</span></a></li>
+      <li><a href="mailto:aravinth@332321.xyz"><span class="connect-name">Email</span><span class="connect-detail">aravinth@332321.xyz</span></a></li>
+    </ul>
+  </section>
+</main>
+
+<footer class="wrap">
+  <div class="foot-top">
+    <p class="foot-brand">Aravinth Earth</p>
+    <p class="foot-tagline" data-en="Builder of tools, games &amp; privacy-first software." data-ta="கருவிகள், விளையாட்டுகள், தனியுரிமைக்கு முன்னுரிமை தரும் மென்பொருள்களை உருவாக்குபவர்.">Builder of tools, games &amp; privacy-first software.</p>
+  </div>
+  <p class="fineprint" data-en="No cookies · No cross-site tracking · No third-party fonts · Anonymous usage counts, first-party only" data-ta="குக்கீகள் இல்லை. தளங்களுக்கு இடையே கண்காணிப்பு இல்லை. மூன்றாம் தரப்பு எழுத்துருக்கள் இல்லை. அநாமதேய பயன்பாட்டு எண்ணிக்கைகள் இந்தத் தளத்தின் சொந்த எண்ணிக்கை மட்டுமே.">No cookies · No cross-site tracking · No third-party fonts · Anonymous usage counts, first-party only</p>
+  <div class="foot-actions">
+    <a href="#top" data-en="Back to top" data-ta="மேலே செல்">Back to top</a>
+    <button id="privacyBtn" type="button" data-en="About &amp; Privacy" data-ta="இதைப் பற்றி மற்றும் தனியுரிமை">About & Privacy</button>
+  </div>
+</footer>
+
+<dialog id="privacyDialog" aria-labelledby="privacy-title">
+  <h2 id="privacy-title" data-en="About &amp; Privacy" data-ta="இதைப் பற்றி மற்றும் தனியுரிமை">About &amp; Privacy</h2>
+  <p class="dialog-sub" data-en="What this page does with your data" data-ta="இந்தப் பக்கம் உங்கள் தரவை என்ன செய்கிறது">What this page does with your data</p>
+  <h3 data-en="Stored on your device" data-ta="உங்கள் சாதனத்தில் சேமிக்கப்படுபவை">Stored on your device</h3>
+  <ul>
+    <li data-en="Your theme choice — The name of the theme you picked, in localStorage (key &quot;site-theme&quot;)." data-ta="உங்கள் தோற்றத் தேர்வு நீங்கள் தேர்ந்தெடுத்த தோற்றத்தின் பெயர், localStorage-ல் &quot;site-theme&quot; விசையில்.">Your theme choice — The name of the theme you picked, in localStorage (key &quot;site-theme&quot;).</li>
+    <li data-en="Your language choice — English or தமிழ், in localStorage (key &quot;site-lang&quot;)." data-ta="உங்கள் மொழித் தேர்வு — ஆங்கிலம் அல்லது தமிழ், localStorage-ல் (விசை &quot;site-lang&quot;).">Your language choice — English or தமிழ், in localStorage (key &quot;site-lang&quot;).</li>
+  </ul>
+  <h3 data-en="Sent off your device" data-ta="உங்கள் சாதனத்திலிருந்து வெளியே அனுப்பப்படுபவை">Sent off your device</h3>
+  <p data-en="Anonymous usage counts only — sent to this site's own counter; nothing goes to third parties." data-ta="அநாமதேய பயன்பாட்டு எண்ணிக்கைகள் மட்டுமே — இந்தத் தளத்தின் சொந்தக் கணக்கிற்கு; மூன்றாம் தரப்புக்கு எதுவும் போவதில்லை.">Anonymous usage counts only — sent to this site's own counter; nothing goes to third parties.</p>
+  <h3 data-en="Third-party resources" data-ta="மூன்றாம் தரப்பு வளங்கள்">Third-party resources</h3>
+  <p data-en="None. This page loads no third-party resources." data-ta="எதுவும் இல்லை. இந்தப் பக்கம் மூன்றாம் தரப்பு வளங்களை ஏற்றுவதில்லை.">None. This page loads no third-party resources.</p>
+  <p class="dlg-note" data-en="Theme and language choices stay in this browser and follow you here. Clearing your browser's site data resets both to your system preference." data-ta="தோற்றமும் மொழியும் இந்த உலாவியிலேயே இருக்கும். உலாவியின் தளத் தரவை அழித்தால் இரண்டும் சிஸ்டம் விருப்பத்திற்கே திரும்பும்.">Theme and language choices stay in this browser and follow you here. Clearing your browser's site data resets both to your system preference.</p>
+  <div class="dlg-foot">
+    <a class="btn btn-quiet" href="https://github.com/Aravinth-Earth" data-en="Source · Source &amp; Issues" data-ta="மூலம் · மூலமும் சிக்கல்களும்">Source · Source & Issues</a>
+    <button id="privacyClose" class="btn btn-quiet" type="button" data-en="Close" data-ta="மூடு">Close</button>
+  </div>
+</dialog>
+
+<script>
+(function(){
+  var root=document.documentElement;
+  var langBtn=document.getElementById('langToggle');
+  var themeBtn=document.getElementById('themeToggle');
+  var here=langBtn.querySelector('.lang-here');
+  var next=langBtn.querySelector('.lang-next');
+  var THEME={light:{en:'Switch to dark theme',ta:'இருண்ட தோற்றத்திற்கு மாறு'},dark:{en:'Switch to light theme',ta:'வெளிர் தோற்றத்திற்கு மாறு'}};
+  var lang=root.dataset.lang==='ta'?'ta':'en';
+  function syncAria(){
+    document.querySelectorAll('[data-en-aria]').forEach(function(el){
+      var v=el.getAttribute(lang==='ta'?'data-ta-aria':'data-en-aria');
+      if(v!==null){el.setAttribute('aria-label',v);}
+    });
+  }
+  function applyLang(l){
+    lang=(l==='ta')?'ta':'en';
+    root.lang=lang;root.dataset.lang=lang;
+    document.querySelectorAll('[data-en]').forEach(function(el){
+      var v=el.getAttribute(lang==='ta'?'data-ta':'data-en');
+      if(v!==null){el.innerHTML=v;}
+    });
+    here.textContent=(lang==='ta')?'தமிழ்':'English';
+    next.textContent=(lang==='ta')?'English':'தமிழ்';
+    syncAria();
+    try{localStorage.setItem('site-lang',lang);}catch(e){}
+  }
+  function syncThemeLabel(){
+    var t=root.dataset.theme==='dark'?'dark':'light';
+    themeBtn.setAttribute('data-en-aria',THEME[t].en);
+    themeBtn.setAttribute('data-ta-aria',THEME[t].ta);
+    syncAria();
+  }
+  langBtn.addEventListener('click',function(){applyLang(lang==='en'?'ta':'en');});
+  themeBtn.addEventListener('click',function(){
+    var t=root.dataset.theme==='dark'?'light':'dark';
+    root.dataset.theme=t;
+    var m=document.querySelector('meta[name="theme-color"]');
+    if(m){m.setAttribute('content',t==='dark'?'#0d1a15':'#efe9dc');}
+    try{localStorage.setItem('site-theme',t);}catch(e){}
+    syncThemeLabel();
+  });
+  var dlg=document.getElementById('privacyDialog');
+  var pbtn=document.getElementById('privacyBtn');
+  pbtn.addEventListener('click',function(){dlg.showModal();});
+  document.getElementById('privacyClose').addEventListener('click',function(){dlg.close();});
+  dlg.addEventListener('click',function(e){if(e.target===dlg){dlg.close();}});
+  dlg.addEventListener('close',function(){pbtn.focus();});
+  applyLang(lang);
+  syncThemeLabel();
+})();
+</script>
+<!-- prototype: 2-the-index.html · direction: The Index · built 2026-12-28 from docs/research/synthesis.md -->
+</body>
+</html>

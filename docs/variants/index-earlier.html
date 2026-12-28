@@ -1,0 +1,388 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Homepage directions — review board (332321.xyz)</title>
+<meta name="description" content="Review board for five prototype directions of the 332321.xyz personal homepage.">
+<meta name="color-scheme" content="dark light">
+<link rel="icon" href="data:,">
+<script>
+(function () {
+  var t = null;
+  try { t = localStorage.getItem("board-theme"); } catch (e) {}
+  if (!t) t = window.matchMedia && window.matchMedia("(prefers-color-scheme: light)").matches ? "light" : "dark";
+  document.documentElement.dataset.theme = t;
+})();
+</script>
+<style>
+  :root {
+    --sans: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    --mono: ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+    --bg: #11130f; --panel: #191c16; --panel-2: #1f231b; --ink: #ebe6d8; --muted: #a8a391;
+    --rule: #343a2c; --rule-strong: #4b5440; --accent: #d3b075; --accent-ink: #17130a; --focus: #e7c98f;
+  }
+  :root[data-theme="light"] {
+    --bg: #f3efe4; --panel: #fbf8f0; --panel-2: #efe9dc; --ink: #1a231c; --muted: #56615a;
+    --rule: #d6d0c0; --rule-strong: #b7af9a; --accent: #7a5a22; --accent-ink: #fbf8f0; --focus: #7a5a22;
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body { margin: 0; background: var(--bg); color: var(--ink); font-family: var(--sans); font-size: 16px; line-height: 1.55; }
+  @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } * { transition: none !important; animation: none !important; } }
+  a { color: inherit; }
+  :focus-visible { outline: 2px solid var(--focus); outline-offset: 3px; border-radius: 4px; }
+  .skip { position: absolute; left: -9999px; top: 0; padding: .6rem .9rem; background: var(--ink); color: var(--bg); z-index: 50; }
+  .skip:focus { left: 1rem; top: 1rem; }
+  .wrap { width: min(100% - 2rem, 1180px); margin-inline: auto; }
+  .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+  header.bar { border-bottom: 1px solid var(--rule); background: var(--bg); }
+  .bar-in { display: flex; align-items: center; justify-content: space-between; gap: 1rem; flex-wrap: wrap; padding-block: .55rem; }
+  .brand { margin: 0; font-family: var(--mono); font-size: .78rem; letter-spacing: .06em; color: var(--muted); }
+  .bar nav { display: flex; align-items: center; gap: .35rem; flex-wrap: wrap; }
+  .bar nav a, .bar nav button { display: inline-flex; align-items: center; min-height: 44px; padding: .4rem .7rem; border: 1px solid transparent; border-radius: 8px; background: none; color: var(--ink); font: inherit; font-size: .85rem; text-decoration: none; cursor: pointer; }
+  .bar nav a { border-bottom-color: var(--rule-strong); border-radius: 0; }
+  .bar nav a:hover, .bar nav button:hover { border-color: var(--rule-strong); }
+  main { padding-block: 2rem 3rem; }
+  .kicker { margin: 0 0 .4rem; font-family: var(--mono); font-size: .74rem; letter-spacing: .14em; text-transform: uppercase; color: var(--accent); }
+  h1 { margin: 0 0 .6rem; font-size: clamp(1.8rem, 1.2rem + 2.4vw, 2.9rem); line-height: 1.08; font-weight: 750; letter-spacing: -.015em; text-wrap: balance; }
+  .intro .lede { max-inline-size: 68ch; margin: 0 0 .7rem; color: var(--ink); font-size: 1.05rem; }
+  kbd { font-family: var(--mono); font-size: .82em; padding: .08em .4em; border: 1px solid var(--rule-strong); border-bottom-width: 2px; border-radius: 5px; background: var(--panel); }
+  .flags { margin: .8rem 0 0; padding: 0; list-style: none; display: grid; gap: .3rem; max-inline-size: 82ch; color: var(--muted); font-size: .9rem; }
+  .flags li::before { content: "— "; color: var(--accent); }
+  h2 { font-size: 1.35rem; margin: 2rem 0 .9rem; letter-spacing: -.01em; }
+  .grid { list-style: none; margin: 0; padding: 0; display: grid; gap: 1rem; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); }
+  .card { display: flex; flex-direction: column; width: 100%; height: 100%; padding: 0; text-align: left; border: 1px solid var(--rule); border-radius: 14px; background: var(--panel); color: inherit; font: inherit; cursor: pointer; overflow: hidden; transition: border-color .15s ease, transform .15s ease; }
+  @media (hover: hover) and (prefers-reduced-motion: no-preference) { .card:hover { border-color: var(--accent); transform: translateY(-2px); } }
+  .card img { display: block; width: 100%; aspect-ratio: 1280 / 900; height: auto; object-fit: cover; border-bottom: 1px solid var(--rule); background: var(--panel-2); }
+  .card-body { display: flex; flex-direction: column; gap: .3rem; padding: .85rem .95rem 1rem; }
+  .card-top { display: flex; align-items: baseline; gap: .55rem; }
+  .num { font-family: var(--mono); font-size: .8rem; color: var(--accent); border: 1px solid var(--rule-strong); border-radius: 6px; padding: 0 .38rem; }
+  .card h3 { margin: 0; font-size: 1.14rem; letter-spacing: -.01em; }
+  .card .feel { margin: 0; color: var(--ink); font-size: .92rem; }
+  .card .best { margin: 0; color: var(--muted); font-size: .86rem; }
+  .chips { display: flex; flex-wrap: wrap; gap: .3rem; margin-top: .35rem; }
+  .chip { font-family: var(--mono); font-size: .68rem; letter-spacing: .04em; text-transform: uppercase; padding: .16rem .45rem; border: 1px solid var(--rule); border-radius: 999px; color: var(--muted); }
+  .swatches { display: inline-flex; gap: 3px; margin-left: auto; }
+  .swatches i { width: 12px; height: 12px; border-radius: 50%; border: 1px solid var(--rule-strong); }
+  section.how { margin-top: 2.4rem; }
+  .how ul { padding-left: 1.2rem; max-inline-size: 78ch; }
+  .how li { margin-bottom: .35rem; }
+  .table-wrap { overflow-x: auto; border: 1px solid var(--rule); border-radius: 12px; margin-top: .6rem; }
+  table { border-collapse: collapse; width: 100%; min-width: 640px; font-size: .86rem; }
+  th, td { text-align: left; padding: .5rem .7rem; border-bottom: 1px solid var(--rule); white-space: nowrap; }
+  th { font-family: var(--mono); font-size: .7rem; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); font-weight: 600; }
+  tr:last-child td { border-bottom: 0; }
+  td.bad { color: #ff9d8a; }
+  td.good { color: #9fd6a7; }
+  [data-theme="light"] td.bad { color: #a12f18; }
+  [data-theme="light"] td.good { color: #1c6b39; }
+  footer.bar { border-top: 1px solid var(--rule); color: var(--muted); font-size: .82rem; padding-block: 1.2rem 2rem; }
+  footer.bar p { margin: .2rem 0; }
+  code, .mono { font-family: var(--mono); font-size: .82em; }
+  dialog { width: min(96vw, 1100px); max-height: 94vh; padding: 0; border: 1px solid var(--rule-strong); border-radius: 16px; background: var(--panel); color: var(--ink); }
+  dialog::backdrop { background: rgba(0, 0, 0, .62); }
+  .dlg { display: flex; flex-direction: column; max-height: 94vh; }
+  .dlg-head { display: flex; align-items: center; gap: .7rem; flex-wrap: wrap; padding: .7rem .9rem; border-bottom: 1px solid var(--rule); }
+  .dlg-head h2 { margin: 0; font-size: 1.15rem; }
+  .dlg-head .spacer { flex: 1; }
+  .x { min-width: 44px; min-height: 44px; border: 1px solid var(--rule-strong); border-radius: 8px; background: none; color: var(--ink); font-size: 1.15rem; cursor: pointer; }
+  .tabs { display: flex; flex-wrap: wrap; gap: .3rem; padding: .55rem .9rem 0; }
+  .tabs button { min-height: 40px; padding: .3rem .7rem; border: 1px solid var(--rule-strong); border-radius: 999px; background: none; color: var(--ink); font: inherit; font-size: .8rem; cursor: pointer; }
+  .tabs button[aria-pressed="true"] { background: var(--ink); color: var(--bg); border-color: var(--ink); }
+  .shot { padding: .6rem .9rem; background: var(--panel-2); }
+  .shot img { display: block; width: 100%; height: auto; max-height: 62vh; object-fit: contain; border-radius: 8px; border: 1px solid var(--rule); background: #000; }
+  .dlg-foot { display: grid; gap: .35rem; padding: .7rem .9rem 1rem; font-size: .9rem; }
+  .dlg-foot p { margin: 0; }
+  .dlg-foot .meta { color: var(--muted); }
+  .dlg-foot a.open { justify-self: start; align-self: start; display: inline-flex; align-items: center; min-height: 44px; padding: .4rem .9rem; border-radius: 8px; background: var(--accent); color: var(--accent-ink); font-weight: 650; text-decoration: none; }
+  .hint { color: var(--muted); font-size: .8rem; }
+  @media (max-width: 560px) { .grid { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body>
+<a class="skip" href="#directions">Skip to the directions</a>
+
+<header class="bar">
+  <div class="wrap bar-in">
+    <p class="brand">332321.xyz · homepage prototype review · 2026-12-28</p>
+    <nav aria-label="Board">
+      <a href="#directions">Directions</a>
+      <a href="#how">What changed</a>
+      <a href="#checks">Checks</a>
+      <button type="button" id="themeBtn" aria-label="Switch board to light theme">Light</button>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap" id="main">
+  <section aria-labelledby="page-title">
+    <p class="kicker">Review board · five directions · same content</p>
+    <h1 id="page-title">Five ways to open the door.</h1>
+    <p class="lede">One homepage job: a person who already knows Aravinth lands here and finds <strong>who he is, what he builds and how to reach him</strong> — fast — then browses 27 projects only if they want to. These are five distinct ways to do that, built from 50 research notes.</p>
+    <ul class="flags">
+      <li><strong>Press <kbd>1</kbd>–<kbd>5</kbd></strong> to inspect a direction, <kbd>0</kbd> for the current page, <kbd>Esc</kbd> to close, <kbd>←</kbd>/<kbd>→</kbd> to move between them.</li>
+      <li>All copy is the real site copy. Two additions are labelled <em>Draft copy</em> inside every prototype: the “Now” strip and four new labels (Tamil drafts need a native check).</li>
+      <li>Payanam is the only featured project — the brief already names it on F-Droid. Nothing else, no stats, no dates are invented.</li>
+      <li>Every prototype is one self-contained HTML file: no external requests, no fonts, no images in the page itself.</li>
+    </ul>
+  </section>
+
+  <section id="directions" aria-labelledby="dir-title">
+    <h2 id="dir-title">The directions</h2>
+    <ol class="grid" id="grid"></ol>
+  </section>
+
+  <section class="how" id="how" aria-labelledby="how-title">
+    <h2 id="how-title">What all five change from the current page</h2>
+    <ul>
+      <li><strong>First screen answers first.</strong> Hero h1 is clamped (1.9–3.2rem instead of a wall of type); the Tamil h1 drops from 773px tall to 112–328px at 1280, and the intro says what this is.</li>
+      <li><strong>Reach-me is one tap away.</strong> Email + GitHub sit in the first viewport (0–730px), and Connect is in nav and footer — the current page puts the first email 5,229px down.</li>
+      <li><strong>One featured thing.</strong> Payanam gets a single plate with Open Payanam and On F-Droid; the other 26 stay quiet list rows.</li>
+      <li><strong>The index stays a list.</strong> 9 rooms, 27 numbered rows, a jump-to-room row of anchors. No cards, no filters/search.</li>
+      <li><strong>A draft “Now” strip</strong> between about and the index — labelled draft until real content exists.</li>
+      <li><strong>Bilingual &amp; themes by default.</strong> EN/தமிழ் toggles every string (endonyms, persisted), theme follows the OS (light fallback), no flash, Tamil system stack with ~1.65 line-height and no letter-spacing.</li>
+      <li><strong>Same accessibility floor:</strong> skip link, one h1, no skipped heading levels, focus-visible ring, 44px controls, reduced-motion, privacy dialog kept.</li>
+    </ul>
+  </section>
+
+  <section class="how" id="checks" aria-labelledby="checks-title">
+    <h2 id="checks-title">Automated checks (Chromium, Playwright)</h2>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr><th scope="col">Page</th><th scope="col">h1 count</th><th scope="col">Overflow 360 (EN / TA)</th><th scope="col">Contrast fails</th><th scope="col">First email link (1280 EN / TA)</th><th scope="col">Document height (1280, EN)</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>Current page</td><td>1</td><td>0 / 0</td><td class="good">0</td><td class="bad">4,309px / 5,229px</td><td>4,744px</td></tr>
+          <tr><td>1 · Front Door</td><td>1</td><td>0 / 0</td><td class="good">0</td><td class="good">361px / 417px</td><td>4,178px</td></tr>
+          <tr><td>2 · The Index</td><td>1</td><td>0 / 0</td><td class="good">0</td><td class="good">449px / 444px</td><td>4,072px</td></tr>
+          <tr><td>3 · Workbench</td><td>1</td><td>0 / 0</td><td class="good">0</td><td class="good">393px / 582px</td><td>3,787px</td></tr>
+          <tr><td>4 · Signal</td><td>1</td><td>0 / 0</td><td class="good">0</td><td class="good">456px / 654px</td><td>5,103px</td></tr>
+          <tr><td>5 · Letter</td><td>1</td><td>0 / 0</td><td class="good">0</td><td class="good">373px / 466px</td><td>4,989px</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="hint">Measured at 1280×900 viewport (EN: <span class="mono">en-US</span>, TA: <span class="mono">ta-IN</span>), 360×780 for overflow. Contrast fails = rendered text under 4.5:1 (3:1 for large) across sampled text nodes. Sub-24px targets found only on inline sentence links (WCAG 2.5.8 inline exception). Zero external requests and zero page errors on every page.</p>
+  </section>
+</main>
+
+<footer class="bar">
+  <div class="wrap">
+    <p>Files: <span class="mono">docs/variants/1-front-door.html</span> … <span class="mono">5-letter.html</span> · screenshots in <span class="mono">docs/variants/shots/</span> · research in <span class="mono">docs/research/</span>.</p>
+    <p>Screenshots show 1280×900 and 390×844 viewports. Full-page behaviour (sticky room rail in The Index, dialogs, toggles) is best seen by opening the prototypes.</p>
+  </div>
+</footer>
+
+<dialog id="viewer" aria-labelledby="viewer-title">
+  <div class="dlg">
+    <div class="dlg-head">
+      <span class="num" id="viewer-num">1</span>
+      <h2 id="viewer-title">Direction</h2>
+      <span class="spacer"></span>
+      <span class="hint"><kbd>←</kbd> <kbd>→</kbd> move · <kbd>Esc</kbd> close</span>
+      <button type="button" class="x" id="viewer-close" aria-label="Close">×</button>
+    </div>
+    <div class="tabs" role="group" aria-label="Screenshot view">
+      <button type="button" data-view="light" aria-pressed="true">Desktop · light</button>
+      <button type="button" data-view="dark" aria-pressed="false">Desktop · dark</button>
+      <button type="button" data-view="ta" aria-pressed="false">Desktop · தமிழ் (dark)</button>
+      <button type="button" data-view="mobile" aria-pressed="false">Mobile 390 · dark</button>
+    </div>
+    <div class="shot"><img id="viewer-img" alt=""></div>
+    <div class="dlg-foot">
+      <p id="viewer-thesis"></p>
+      <p class="meta" id="viewer-meta"></p>
+      <a class="open" id="viewer-open" href="#" target="_blank" rel="noopener">Open prototype ↗</a>
+    </div>
+  </div>
+</dialog>
+
+<script>
+(function () {
+  var items = [
+    {
+      id: "baseline", n: "0", name: "Current page (baseline)", href: "../../index.html",
+      feel: "Deep green + brass, serif poster, 27 rooms.",
+      best: "Reference: where we start today.",
+      thesis: "The current homepage. Its hero fills most of the first screen (Tamil runs ~6 lines), the first email link is ~4,300–5,200px down, and all 27 entries get near-equal weight.",
+      risk: "Pain points from the brief: a known visitor must scroll past a poster and 27 rows to reach contact.",
+      traits: ["serif", "dark green + brass", "poster hero", "9 rooms"],
+      swatches: ["#0d1a15", "#c9a25c", "#efe9dc"],
+      shots: {
+        light: { src: "../research/baseline/top-1280-light-en.png", alt: "Current homepage, desktop light, English" },
+        dark: { src: "../research/baseline/top-1280-dark-en.png", alt: "Current homepage, desktop dark, English" },
+        ta: { src: "../research/baseline/top-1280-dark-ta.png", alt: "Current homepage, desktop dark, Tamil" },
+        mobile: { src: "../research/baseline/top-390-dark-en.png", alt: "Current homepage, mobile dark, English" }
+      }
+    },
+    {
+      id: "front-door", n: "1", name: "Front Door", href: "1-front-door.html",
+      feel: "A 10-second answer card. Warm paper, system sans, friendly.",
+      best: "The brief as stated — “people who already know me”.",
+      thesis: "Identity card first: name, what I build, who for, Email / GitHub / See Payanam actions plus an at-a-glance card (27 projects · 9 rooms · Private / Small / Open). About, the draft Now strip, the Payanam plate, then a compact room index with jump links.",
+      risk: "Can read as a link-in-bio page if the index is under-weighted; watch that the 27 works still feel worth browsing.",
+      traits: ["system sans", "warm paper", "airy hero · compact rows", "friendly"],
+      swatches: ["#f6f1e6", "#1f4d3a", "#7a5a22"],
+      shots: {
+        light: { src: "shots/front-door-1280-light.png", alt: "Front Door prototype, desktop light, English" },
+        dark: { src: "shots/front-door-1280-dark.png", alt: "Front Door prototype, desktop dark, English" },
+        ta: { src: "shots/front-door-1280-dark-ta.png", alt: "Front Door prototype, desktop dark, Tamil" },
+        mobile: { src: "shots/front-door-390-dark.png", alt: "Front Door prototype, mobile dark, English" }
+      }
+    },
+    {
+      id: "the-index", n: "2", name: "The Index", href: "2-the-index.html",
+      feel: "The catalogue as a well-set book. Parchment, old-style serif, 7/5 grid.",
+      best: "Readers who came to browse the 27 works; closest to today's identity.",
+      thesis: "Masthead, then an editorial split: the headline + lede + motto + Email/GitHub on the left (7), About + the three facts on the right (5). Draft Now strip, Payanam plate, then the index in two columns with sticky room numerals on desktop; colophon footer.",
+      risk: "Closest to the current page — the person/contact split has to stay in the hero decision to be felt.",
+      traits: ["serif display + serif body", "parchment + brass", "dense editorial", "literary"],
+      swatches: ["#efe9dc", "#12241d", "#8c6a2f"],
+      shots: {
+        light: { src: "shots/the-index-1280-light.png", alt: "The Index prototype, desktop light, English" },
+        dark: { src: "shots/the-index-1280-dark.png", alt: "The Index prototype, desktop dark, English" },
+        ta: { src: "shots/the-index-1280-dark-ta.png", alt: "The Index prototype, desktop dark, Tamil" },
+        mobile: { src: "shots/the-index-390-dark.png", alt: "The Index prototype, mobile dark, English" }
+      }
+    },
+    {
+      id: "workbench", n: "3", name: "Workbench", href: "3-workbench.html",
+      feel: "A working directory: mono labels, cool grey, compact rows, no decoration.",
+      best: "Developer / QA peers who scan fast and like technical honesty.",
+      thesis: "Top bar, README-style hero (mono line, headline, lede, Email / GitHub / 27 things), About with facts as a definition list, draft Now strip, a “Selected” Payanam block, then the dense 9-room/27-row index and a key–value Connect list.",
+      risk: "Coldest direction — keep the first-person line and lede so a person still shows through the utility.",
+      traits: ["monospace", "cool grey + green", "very dense", "matter-of-fact"],
+      swatches: ["#f4f5f7", "#0b6b53", "#11161c"],
+      shots: {
+        light: { src: "shots/workbench-1280-light.png", alt: "Workbench prototype, desktop light, English" },
+        dark: { src: "shots/workbench-1280-dark.png", alt: "Workbench prototype, desktop dark, English" },
+        ta: { src: "shots/workbench-1280-dark-ta.png", alt: "Workbench prototype, desktop dark, Tamil" },
+        mobile: { src: "shots/workbench-390-dark.png", alt: "Workbench prototype, mobile dark, English" }
+      }
+    },
+    {
+      id: "signal", n: "4", name: "Signal", href: "4-signal.html",
+      feel: "Contemporary bento board: bold sans, big numerals, tangerine accent.",
+      best: "A shareable, screenshot-worthy front page for a mixed peer circle.",
+      thesis: "Five tiles only: a large intro tile (name, headline, lede, Email/GitHub), a Payanam tile, a Connect tile, a 27 / 9 stat tile and the Now draft strip. About, then the full index as compact grouped rows below — never tiles.",
+      risk: "Most trend-dependent direction; DOM order must stay equal to visual order (it does) and the accent must stay out of the 27 rows.",
+      traits: ["bold system sans", "ink + tangerine", "medium · tiles", "confident · current"],
+      swatches: ["#f7f4ef", "#101114", "#e8481a"],
+      shots: {
+        light: { src: "shots/signal-1280-light.png", alt: "Signal prototype, desktop light, English" },
+        dark: { src: "shots/signal-1280-dark.png", alt: "Signal prototype, desktop dark, English" },
+        ta: { src: "shots/signal-1280-dark-ta.png", alt: "Signal prototype, desktop dark, Tamil" },
+        mobile: { src: "shots/signal-390-dark.png", alt: "Signal prototype, mobile dark, English" }
+      }
+    },
+    {
+      id: "letter", n: "5", name: "Letter", href: "5-letter.html",
+      feel: "A note from a friend: one quiet serif column on warm paper.",
+      best: "Family and friends — the known circle at its warmest.",
+      thesis: "One 60ch column, no cards: headline, lede, both About paragraphs, the motto, and an underlined “Write to me: GitHub · GitLab · LinkedIn · X · Email” line right under the opening. Facts as plain lines, draft Now strip, a Payanam sentence, then a plain numbered index.",
+      risk: "Longest scroll and lightest hierarchy — contact is early but the index has no plate emphasis.",
+      traits: ["serif everywhere", "warm oat + teal", "low · single column", "warm · unhurried"],
+      swatches: ["#f4efe4", "#1d4e4a", "#2a2620"],
+      shots: {
+        light: { src: "shots/letter-1280-light.png", alt: "Letter prototype, desktop light, English" },
+        dark: { src: "shots/letter-1280-dark.png", alt: "Letter prototype, desktop dark, English" },
+        ta: { src: "shots/letter-1280-dark-ta.png", alt: "Letter prototype, desktop dark, Tamil" },
+        mobile: { src: "shots/letter-390-dark.png", alt: "Letter prototype, mobile dark, English" }
+      }
+    }
+  ];
+
+  var grid = document.getElementById("grid");
+  grid.innerHTML = items.map(function (it) {
+    return '<li><button type="button" class="card" data-id="' + it.id + '" aria-haspopup="dialog">' +
+      '<img src="' + it.shots.light.src + '" alt="" loading="lazy" width="1280" height="900">' +
+      '<span class="card-body">' +
+        '<span class="card-top"><span class="num">' + it.n + '</span><h3>' + it.name + '</h3>' +
+          '<span class="swatches" aria-hidden="true">' + it.swatches.map(function (c) { return '<i style="background:' + c + '"></i>'; }).join('') + '</span></span>' +
+        '<span class="feel">' + it.feel + '</span>' +
+        '<span class="best"><strong>Best for:</strong> ' + it.best + '</span>' +
+        '<span class="chips">' + it.traits.map(function (t) { return '<span class="chip">' + t + '</span>'; }).join('') + '</span>' +
+      '</span></button></li>';
+  }).join("");
+
+  var dlg = document.getElementById("viewer");
+  var img = document.getElementById("viewer-img");
+  var btnClose = document.getElementById("viewer-close");
+  var tabs = Array.prototype.slice.call(dlg.querySelectorAll(".tabs button"));
+  var current = null, view = "light";
+
+  function render(open) {
+    if (!current) return;
+    document.getElementById("viewer-num").textContent = current.n;
+    document.getElementById("viewer-title").textContent = current.name;
+    document.getElementById("viewer-thesis").textContent = current.thesis;
+    document.getElementById("viewer-meta").textContent = current.risk;
+    var openLink = document.getElementById("viewer-open");
+    openLink.href = current.href;
+    openLink.textContent = current.id === "baseline" ? "Open current page ↗" : "Open prototype ↗";
+    var s = current.shots[view];
+    img.src = s.src; img.alt = s.alt;
+    tabs.forEach(function (t) { t.setAttribute("aria-pressed", t.dataset.view === view ? "true" : "false"); });
+    if (open && typeof dlg.showModal === "function") { if (!dlg.open) dlg.showModal(); }
+    if (open && typeof dlg.showModal !== "function") { dlg.setAttribute("open", ""); }
+  }
+  function openItem(id) {
+    current = items.filter(function (x) { return x.id === id; })[0] || items[0];
+    view = "light";
+    render(true);
+  }
+  grid.addEventListener("click", function (e) {
+    var btn = e.target.closest ? e.target.closest(".card") : null;
+    if (btn) openItem(btn.dataset.id);
+  });
+  tabs.forEach(function (t) {
+    t.addEventListener("click", function () { view = t.dataset.view; render(false); });
+  });
+  function close() {
+    if (typeof dlg.close === "function") dlg.close(); else dlg.removeAttribute("open");
+  }
+  btnClose.addEventListener("click", close);
+  dlg.addEventListener("click", function (e) { if (e.target === dlg) close(); });
+  dlg.addEventListener("close", function () {
+    var btn = grid.querySelector('.card[data-id="' + (current ? current.id : "") + '"]');
+    if (btn) btn.focus();
+  });
+  function step(delta) {
+    if (!current) return;
+    var i = items.indexOf(current);
+    current = items[(i + delta + items.length) % items.length];
+    view = "light";
+    render(false);
+  }
+  document.addEventListener("keydown", function (e) {
+    if (e.metaKey || e.ctrlKey || e.altKey) return;
+    var tag = (e.target && e.target.tagName || "").toLowerCase();
+    if (tag === "input" || tag === "textarea" || tag === "select") return;
+    if (e.key === "Escape") { if (dlg.open || dlg.hasAttribute("open")) { close(); e.preventDefault(); } return; }
+    if (e.key === "ArrowLeft" && dlg.open) { step(-1); e.preventDefault(); return; }
+    if (e.key === "ArrowRight" && dlg.open) { step(1); e.preventDefault(); return; }
+    if (/^[0-5]$/.test(e.key)) {
+      var it = items.filter(function (x) { return x.n === e.key; })[0];
+      if (it) { openItem(it.id); e.preventDefault(); }
+    }
+  });
+
+  // board theme toggle
+  var themeBtn = document.getElementById("themeBtn");
+  function paintThemeBtn() {
+    var light = document.documentElement.dataset.theme === "light";
+    themeBtn.textContent = light ? "Dark" : "Light";
+    themeBtn.setAttribute("aria-label", light ? "Switch board to dark theme" : "Switch board to light theme");
+  }
+  paintThemeBtn();
+  themeBtn.addEventListener("click", function () {
+    var next = document.documentElement.dataset.theme === "light" ? "dark" : "light";
+    document.documentElement.dataset.theme = next;
+    try { localStorage.setItem("board-theme", next); } catch (err) {}
+    paintThemeBtn();
+  });
+})();
+</script>
+</body>
+</html>

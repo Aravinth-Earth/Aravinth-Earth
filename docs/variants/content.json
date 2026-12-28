@@ -1,0 +1,570 @@
+{
+ "hero_html": {
+  "en": "I'm Aravinth. I build what I need, then <em class=\"accent\">open-source</em> it.",
+  "ta": "நான் அரவிந்த். எனக்குத் தேவையானதை உருவாக்கி, <em class=\"accent\">ஓப்பன் சோர்ஸ்</em> ஆக வெளியிடுகிறேன்."
+ },
+ "catalogue_line": {
+  "en": "Aravinth · apps · tools · games",
+  "ta": "செயலிகள் · கருவிகள் · விளையாட்டுகள்"
+ },
+ "lede": {
+  "en": "Privacy-first apps, browser tools and small games — no accounts, no tracking, no lock-in.",
+  "ta": "தனியுரிமைக்கு முன்னுரிமை தரும் செயலிகள், உலாவிக் கருவிகள், சிறிய விளையாட்டுகள் — கணக்கு இல்லை, கண்காணிப்பு இல்லை, பூட்டு இல்லை."
+ },
+ "motto": {
+  "en": "“I ask why until the question itself is suspect.”",
+  "ta": "“கேள்வியே சந்தேகமாகும் வரை ஏன் என்று கேட்கிறேன்.”"
+ },
+ "about_title": {
+  "en": "The tools I wanted to exist.",
+  "ta": "நான் விரும்பிய கருவிகள்."
+ },
+ "about_paragraphs": [
+  {
+   "en": "Most of what is here began as a problem I had myself: a journal that would not leave my phone, a bill splitter that did not ask for an account. I build the tool I want, use it, and put it up here.",
+   "ta": "இங்குள்ள பெரும்பாலானவை என் சொந்தப் பிரச்சினைகளிலிருந்தே தொடங்கின: போனை விட்டு வெளியேறாத ஒரு நாட்குறிப்பு, கணக்கு கேட்காத ஒரு பில் பங்கீடு. எனக்குத் தேவையான கருவியை உருவாக்கி, பயன்படுத்தி, இங்கே வைக்கிறேன்."
+  },
+  {
+   "en": "The stack doesn't matter; test it, then ship it. When something turns out useful I open-source it, so anyone can pick it up and combine it with their own pieces.",
+   "ta": "ஸ்டாக் எதுவானாலும் சரி; சோதித்து, பிறகு வெளியிடு. ஏதாவது பயனுள்ளதாக மாறினால் அதை ஓப்பன் சோர்ஸ் ஆக்குகிறேன் — யாரும் எடுத்து, தங்கள் துண்டுகளுடன் இணைத்துக் கொள்ளலாம்."
+  }
+ ],
+ "facts": [
+  {
+   "term": {
+    "en": "Private",
+    "ta": "தனியுரிமை"
+   },
+   "desc": {
+    "en": "No account to create. Data stays on your device — sealed in the browser or encrypted on the phone.",
+    "ta": "கணக்கு உருவாக்க வேண்டாம். தரவு உங்கள் சாதனத்திலேயே இருக்கும் — உலாவியில் பூட்டப்பட்டதாக அல்லது போனில் மறையாக்கப்பட்டதாக."
+   }
+  },
+  {
+   "term": {
+    "en": "Small",
+    "ta": "சிறியது"
+   },
+   "desc": {
+    "en": "One job per page, standard options first. Test it, then ship it.",
+    "ta": "ஒரு பக்கத்திற்கு ஒரு வேலை; முதலில் நிலையான வழிகள். சோதித்து, பிறகு வெளியிடு."
+   }
+  },
+  {
+   "term": {
+    "en": "Open",
+    "ta": "திறந்தது"
+   },
+   "desc": {
+    "en": "Open-source: take a piece, change it, combine it — no lock-in.",
+    "ta": "ஓப்பன் சோர்ஸ்: ஒரு துண்டை எடு, மாற்று, இணைத்துக் கொள் — பூட்டு இல்லை."
+   }
+  }
+ ],
+ "index_title": {
+  "en": "The index",
+  "ta": "பட்டியல்"
+ },
+ "index_intro": {
+  "en": "One Android app, ten web products and sixteen browser tools — 27 projects, grouped into nine rooms.",
+  "ta": "ஒரு Android செயலி, பத்து இணையத் தயாரிப்புகள், பதினாறு உலாவிக் கருவிகள் — 27 திட்டங்கள், ஒன்பது அறைகளாக."
+ },
+ "connect_title": {
+  "en": "Where to find me.",
+  "ta": "என்னை எங்கே காணலாம்."
+ },
+ "connect_kicker": {
+  "en": "Elsewhere",
+  "ta": "வேறு இடங்கள்"
+ },
+ "connect": [
+  {
+   "url": "https://github.com/Aravinth-Earth",
+   "name": "GitHub",
+   "detail": "github.com/Aravinth-Earth"
+  },
+  {
+   "url": "https://gitlab.com/Aravinth-Earth",
+   "name": "GitLab",
+   "detail": "gitlab.com/Aravinth-Earth"
+  },
+  {
+   "url": "https://linkedin.com/in/aravinth-shanmugam",
+   "name": "LinkedIn",
+   "detail": "linkedin.com/in/aravinth-shanmugam"
+  },
+  {
+   "url": "https://x.com/aravinth_earth",
+   "name": "X",
+   "detail": "x.com/aravinth_earth"
+  },
+  {
+   "url": "mailto:aravinth@332321.xyz",
+   "name": "Email",
+   "detail": "aravinth@332321.xyz"
+  }
+ ],
+ "footer": {
+  "brand": "Aravinth Earth",
+  "tagline": {
+   "en": "Builder of tools, games & privacy-first software.",
+   "ta": "கருவிகள், விளையாட்டுகள், தனியுரிமைக்கு முன்னுரிமை தரும் மென்பொருள்களை உருவாக்குபவர்."
+  },
+  "fineprint": {
+   "en": "No cookies · No cross-site tracking · No third-party fonts · Anonymous usage counts, first-party only",
+   "ta": "குக்கீகள் இல்லை. தளங்களுக்கு இடையே கண்காணிப்பு இல்லை. மூன்றாம் தரப்பு எழுத்துருக்கள் இல்லை. அநாமதேய பயன்பாட்டு எண்ணிக்கைகள் இந்தத் தளத்தின் சொந்த எண்ணிக்கை மட்டுமே."
+  }
+ },
+ "ui": {
+  "skip": {
+   "en": "Skip to content",
+   "ta": "உள்ளடக்கத்திற்குச் செல்"
+  },
+  "about": {
+   "en": "About",
+   "ta": "பற்றி"
+  },
+  "index": {
+   "en": "Index",
+   "ta": "பட்டியல்"
+  },
+  "connect": {
+   "en": "Connect",
+   "ta": "தொடர்பு"
+  },
+  "backToTop": {
+   "en": "Back to top",
+   "ta": "மேலே செல்"
+  },
+  "themeLight": {
+   "en": "Switch to light theme",
+   "ta": "வெளிர் தோற்றத்திற்கு மாறு"
+  },
+  "themeDark": {
+   "en": "Switch to dark theme",
+   "ta": "இருண்ட தோற்றத்திற்கு மாறு"
+  },
+  "privacyBtn": {
+   "en": "About & Privacy",
+   "ta": "இதைப் பற்றி மற்றும் தனியுரிமை"
+  },
+  "close": {
+   "en": "Close",
+   "ta": "மூடு"
+  },
+  "source": {
+   "en": "Source",
+   "ta": "மூலம்"
+  },
+  "reportIssue": {
+   "en": "Report an issue",
+   "ta": "சிக்கலைத் தெரிவி"
+  },
+  "contactLabel": {
+   "en": "Contact:",
+   "ta": "தொடர்பு:"
+  },
+  "email": {
+   "en": "Email",
+   "ta": "மின்னஞ்சல்"
+  },
+  "langTa": {
+   "en": "தமிழ்",
+   "ta": "தமிழ்"
+  },
+  "whatIDo": {
+   "en": "What I do",
+   "ta": "நான் செய்வது"
+  },
+  "howIWork": {
+   "en": "How I work",
+   "ta": "நான் செயல்படும் விதம்"
+  },
+  "whatIWant": {
+   "en": "What I want",
+   "ta": "நான் விரும்புவது"
+  },
+  "nowWord": {
+   "en": "Time",
+   "ta": "நேரம்"
+  },
+  "things": {
+   "en": "27 things",
+   "ta": "27 விஷயங்கள்"
+  },
+  "langEn": {
+   "en": "English",
+   "ta": "English"
+  },
+  "newStringsDraft": {
+   "startHere": {
+    "en": "Start here",
+    "ta": "இங்கே தொடங்குங்கள்"
+   },
+   "featured": {
+    "en": "Featured",
+    "ta": "சிறப்புத் தேர்வு"
+   },
+   "onFdroid": {
+    "en": "On F-Droid",
+    "ta": "F-Droid-இல்"
+   },
+   "now": {
+    "en": "Now",
+    "ta": "இப்போது"
+   },
+   "draft": {
+    "en": "Draft copy",
+    "ta": "வரைவு உரை"
+   },
+   "readme": {
+    "en": "What I do",
+    "ta": "நான் செய்வது"
+   }
+  }
+ },
+ "privacy": {
+  "title": {
+   "en": "About & Privacy",
+   "ta": "இதைப் பற்றி மற்றும் தனியுரிமை"
+  },
+  "whatThisPage": {
+   "en": "What this page does with your data",
+   "ta": "இந்தப் பக்கம் உங்கள் தரவை என்ன செய்கிறது"
+  },
+  "stored": {
+   "en": "Stored on your device",
+   "ta": "உங்கள் சாதனத்தில் சேமிக்கப்படுபவை"
+  },
+  "themeChoice": {
+   "en": "Your theme choice",
+   "ta": "உங்கள் தோற்றத் தேர்வு"
+  },
+  "themeChoiceDetail": {
+   "en": "— The name of the theme you picked, in localStorage (key \"site-theme\").",
+   "ta": "நீங்கள் தேர்ந்தெடுத்த தோற்றத்தின் பெயர், localStorage-ல் \"site-theme\" விசையில்."
+  },
+  "langChoice": {
+   "en": "Your language choice",
+   "ta": "உங்கள் மொழித் தேர்வு"
+  },
+  "langChoiceDetail": {
+   "en": "— English or தமிழ், in localStorage (key \"site-lang\").",
+   "ta": "— ஆங்கிலம் அல்லது தமிழ், localStorage-ல் (விசை \"site-lang\")."
+  },
+  "sentOff": {
+   "en": "Sent off your device",
+   "ta": "உங்கள் சாதனத்திலிருந்து வெளியே அனுப்பப்படுபவை"
+  },
+  "sentOffDetail": {
+   "en": "Anonymous usage counts only — sent to this site's own counter; nothing goes to third parties.",
+   "ta": "அநாமதேய பயன்பாட்டு எண்ணிக்கைகள் மட்டுமே — இந்தத் தளத்தின் சொந்தக் கணக்கிற்கு; மூன்றாம் தரப்புக்கு எதுவும் போவதில்லை."
+  },
+  "thirdParty": {
+   "en": "Third-party resources",
+   "ta": "மூன்றாம் தரப்பு வளங்கள்"
+  },
+  "thirdPartyDetail": {
+   "en": "None. This page loads no third-party resources.",
+   "ta": "எதுவும் இல்லை. இந்தப் பக்கம் மூன்றாம் தரப்பு வளங்களை ஏற்றுவதில்லை."
+  },
+  "note": {
+   "en": "Theme and language choices stay in this browser and follow you here. Clearing your browser's site data resets both to your system preference.",
+   "ta": "தோற்றமும் மொழியும் இந்த உலாவியிலேயே இருக்கும். உலாவியின் தளத் தரவை அழித்தால் இரண்டும் சிஸ்டம் விருப்பத்திற்கே திரும்பும்."
+  },
+  "sourceIssues": {
+   "en": "Source & Issues",
+   "ta": "மூலமும் சிக்கல்களும்"
+  }
+ },
+ "rooms": [
+  {
+   "id": "room-app",
+   "numeral": "I",
+   "name": "App",
+   "name_ta": "செயலி",
+   "count": 1,
+   "summary": "The one Android app — tasks, habits and journaling, encrypted on the phone.",
+   "summary_ta": "ஒரே ஒரு Android செயலி — பணிகள், பழக்கங்கள், நாட்குறிப்பு; மொபைலிலேயே மறையாக்கப்பட்டவை.",
+   "entries": [
+    {
+     "no": "01",
+     "name": "Payanam",
+     "desc": "Tasks, habits and journaling, encrypted on the phone.",
+     "url": "https://payanam.332321.xyz/",
+     "desc_ta": "பணிகள், பழக்கங்கள், நாட்குறிப்பு — மொபைலிலேயே மறையாக்கப்பட்டவை."
+    }
+   ]
+  },
+  {
+   "id": "room-privacy",
+   "numeral": "II",
+   "name": "Privacy",
+   "name_ta": "தனியுரிமை",
+   "count": 2,
+   "summary": "Two tools that keep your data sealed in your own browser.",
+   "summary_ta": "உங்கள் தரவை உங்கள் உலாவியிலேயே பூட்டி வைக்கும் இரண்டு கருவிகள்.",
+   "entries": [
+    {
+     "no": "02",
+     "name": "Bookmarks",
+     "desc": "A vault sealed in your browser.",
+     "url": "https://bookmarks.332321.xyz/",
+     "desc_ta": "உங்கள் உலாவியிலேயே பூட்டப்பட்ட ஒரு பெட்டகம்."
+    },
+    {
+     "no": "04",
+     "name": "Splitter",
+     "desc": "Shared expenses, sealed in the browser.",
+     "url": "https://expense-splitter.332321.xyz/",
+     "desc_ta": "பகிரப்பட்ட செலவுகள், உலாவியிலேயே பூட்டப்பட்டவை."
+    }
+   ]
+  },
+  {
+   "id": "room-media",
+   "numeral": "III",
+   "name": "Media",
+   "name_ta": "ஊடகம்",
+   "count": 2,
+   "summary": "Tamil news, live — and 74 years of Tamil Nadu governments mapped to constituencies.",
+   "summary_ta": "தமிழ் செய்திகள் நேரலையில் — 74 ஆண்டுகால தமிழ்நாடு அரசுகள் தொகுதிகளுடன் வரைபடமாக.",
+   "entries": [
+    {
+     "no": "03",
+     "name": "News",
+     "desc": "Tamil news streams, live.",
+     "url": "https://news.332321.xyz/",
+     "desc_ta": "தமிழ் செய்தி நேரலைகள்."
+    },
+    {
+     "no": "10",
+     "name": "TN Assembly Map",
+     "desc": "74 years of Tamil Nadu governments, ministers mapped to constituencies.",
+     "url": "https://tn.332321.xyz/",
+     "desc_ta": "74 ஆண்டுகால தமிழ்நாடு அரசுகள்; அமைச்சர்கள் தொகுதிகளுடன் வரைபடமாக."
+    }
+   ]
+  },
+  {
+   "id": "room-work",
+   "numeral": "IV",
+   "name": "Work",
+   "name_ta": "பணி",
+   "count": 2,
+   "summary": "Two tools for the people who build and test software.",
+   "summary_ta": "மென்பொருள் உருவாக்குபவர்களுக்கும் சோதிப்பவர்களுக்கும் இரண்டு கருவிகள்.",
+   "entries": [
+    {
+     "no": "05",
+     "name": "Estimation",
+     "desc": "Planning poker for dev and QA.",
+     "url": "https://estimate.332321.xyz/",
+     "desc_ta": "டெவலப்பருக்கும் QA-க்கும் பிளானிங் போக்கர்."
+    },
+    {
+     "no": "11",
+     "name": "QA Playground",
+     "desc": "Fifteen pages of odd widgets to practise test automation.",
+     "url": "https://qa.332321.xyz/",
+     "desc_ta": "சோதனை ஆட்டோமேஷன் பயிற்சிக்கு 15 விசித்திர விட்ஜெட் பக்கங்கள்."
+    }
+   ]
+  },
+  {
+   "id": "room-calm",
+   "numeral": "V",
+   "name": "Calm",
+   "name_ta": "அமைதி",
+   "count": 1,
+   "summary": "One quiet place for loud days.",
+   "summary_ta": "சத்தமான நாட்களுக்கு ஒரு அமைதியான இடம்.",
+   "entries": [
+    {
+     "no": "06",
+     "name": "Low Tide",
+     "desc": "A quiet place for loud days.",
+     "url": "https://neithal.332321.xyz/",
+     "desc_ta": "சத்தமான நாட்களுக்கு ஒரு அமைதியான இடம்."
+    }
+   ]
+  },
+  {
+   "id": "room-play",
+   "numeral": "VI",
+   "name": "Play",
+   "name_ta": "விளையாட்டு",
+   "count": 5,
+   "summary": "Small games and one interactive art piece.",
+   "summary_ta": "சிறிய விளையாட்டுகளும் ஒரு ஊடாடும் கலைப்படைப்பும்.",
+   "entries": [
+    {
+     "no": "07",
+     "name": "Sweep",
+     "desc": "A calm attention game — find the target on the grid.",
+     "url": "https://calm.332321.xyz/",
+     "desc_ta": "அமைதியான கவன விளையாட்டு — கட்டத்தில் இலக்கைக் கண்டுபிடி."
+    },
+    {
+     "no": "08",
+     "name": "Math",
+     "desc": "Practice arithmetic at your own pace.",
+     "url": "https://math.332321.xyz/",
+     "desc_ta": "உங்கள் வேகத்தில் கணக்கைப் பயிற்சி செய்."
+    },
+    {
+     "no": "09",
+     "name": "Life on Earth",
+     "desc": "An interactive art piece: drifting shapes, quotes, forest sound.",
+     "url": "https://life.332321.xyz/",
+     "desc_ta": "ஊடாடும் கலைப்படைப்பு: மிதக்கும் வடிவங்கள், மேற்கோள்கள், காட்டின் ஒலி."
+    },
+    {
+     "no": "14",
+     "name": "Simon",
+     "desc": "Four pads, one growing sequence, best run kept on the device.",
+     "url": "https://tools.332321.xyz/simon-game/",
+     "desc_ta": "நான்கு தட்டுகள், வளரும் ஒரு வரிசை; சிறந்த ஸ்கோர் சாதனத்திலேயே."
+    },
+    {
+     "no": "27",
+     "name": "Pulli",
+     "desc": "Loop a line around dots; the sheet fills.",
+     "url": "https://tools.332321.xyz/pulli/",
+     "desc_ta": "புள்ளிகளைச் சுற்றி கோட்டை வளை; தாள் நிரம்பும்."
+    }
+   ]
+  },
+  {
+   "id": "room-security",
+   "numeral": "VII",
+   "name": "Security",
+   "name_ta": "பாதுகாப்பு",
+   "count": 2,
+   "summary": "Encryption that stays in the page.",
+   "summary_ta": "பக்கத்திற்குள்ளேயே இருக்கும் மறையாக்கம்.",
+   "entries": [
+    {
+     "no": "12",
+     "name": "Secret Share",
+     "desc": "AES-GCM and PBKDF2 in the page; the key never leaves it.",
+     "url": "https://tools.332321.xyz/secret-share/",
+     "desc_ta": "AES-GCM, PBKDF2 பக்கத்திற்குள்ளேயே; விசை அதை விட்டு வெளியேறாது."
+    },
+    {
+     "no": "13",
+     "name": "Password Generator",
+     "desc": "Entropy and passphrases, with the crack time shown rather than estimated by feel.",
+     "url": "https://tools.332321.xyz/password-generator/",
+     "desc_ta": "என்ட்ரோபி, கடவுச்சொற்றொடர்கள்; உடைக்கும் நேரம் ஊகத்தால் அல்ல, காட்டப்படுகிறது."
+    }
+   ]
+  },
+  {
+   "id": "room-everyday",
+   "numeral": "VIII",
+   "name": "Everyday",
+   "name_ta": "அன்றாடம்",
+   "count": 11,
+   "summary": "Eleven everyday utilities — arithmetic, time, dates, QR codes, planners and bills.",
+   "summary_ta": "பதினொரு அன்றாடக் கருவிகள் — கணக்கு, நேரம், தேதிகள், QR குறியீடுகள், திட்ட அட்டவணை, பில்.",
+   "entries": [
+    {
+     "no": "15",
+     "name": "Calculator",
+     "desc": "Quick arithmetic, nothing else.",
+     "url": "https://tools.332321.xyz/calculator/",
+     "desc_ta": "விரைவுக் கணக்கு, வேறு எதுவும் இல்லை."
+    },
+    {
+     "no": "16",
+     "name": "Reverse Plan",
+     "desc": "Work backwards from a date.",
+     "url": "https://tools.332321.xyz/reverse-planning/",
+     "desc_ta": "ஒரு தேதியிலிருந்து பின்னோக்கிக் கணக்கிடு."
+    },
+    {
+     "no": "17",
+     "name": "Time",
+     "desc": "Clock, countdown, timer and stopwatch, together.",
+     "url": "https://tools.332321.xyz/time/",
+     "desc_ta": "கடிகாரம், கவுண்டவுன், டைமர் மற்றும் ஸ்டாப்வாட்ச் — அனைத்தும் ஒரே இடத்தில்."
+    },
+    {
+     "no": "19",
+     "name": "Today's Date",
+     "desc": "English and Tamil calendar.",
+     "url": "https://tools.332321.xyz/today-date/",
+     "desc_ta": "ஆங்கில, தமிழ் நாட்காட்டிகள்."
+    },
+    {
+     "no": "20",
+     "name": "Don't Get Stuck",
+     "desc": "Weigh a stalled decision.",
+     "url": "https://tools.332321.xyz/decision-helper/",
+     "desc_ta": "நின்றுபோன ஒரு முடிவை ஆராய்ந்து பார்."
+    },
+    {
+     "no": "21",
+     "name": "Random Number",
+     "desc": "One number, and dice, honestly.",
+     "url": "https://tools.332321.xyz/random-number/",
+     "desc_ta": "ஒரு எண், பகடைகள் — நேர்மையாக."
+    },
+    {
+     "no": "22",
+     "name": "QR Code",
+     "desc": "Links, text and contact cards, offline.",
+     "url": "https://tools.332321.xyz/qr-generator/",
+     "desc_ta": "இணைப்புகள், உரை, தொடர்பு அட்டைகள் — இணையமின்றி."
+    },
+    {
+     "no": "23",
+     "name": "Splitter Local",
+     "desc": "Split a bill with no account and no server.",
+     "url": "https://tools.332321.xyz/splitter-local/",
+     "desc_ta": "கணக்கும் தேவையில்லை, சர்வரும் தேவையில்லை; பில் பங்கிடு."
+    },
+    {
+     "no": "24",
+     "name": "Daily Planner",
+     "desc": "A local task table, kept in your browser.",
+     "url": "https://tools.332321.xyz/daily-planner/",
+     "desc_ta": "உங்கள் உலாவியில் வைக்கப்படும் உள்ளூர் பணி அட்டவணை."
+    },
+    {
+     "no": "25",
+     "name": "Stock Portfolio Split",
+     "desc": "Holdings and allocation, split visually.",
+     "url": "https://tools.332321.xyz/stock-portfolio-split/",
+     "desc_ta": "இருப்புகளும் ஒதுக்கீடும், பார்வைக்குப் பிரிக்கப்பட்டவை."
+    },
+    {
+     "no": "26",
+     "name": "Teach Me",
+     "desc": "Ask a free AI chat to teach you something new.",
+     "url": "https://tools.332321.xyz/teach-me/",
+     "desc_ta": "இலவச AI உரையாடலிடம் புதிதாக ஒன்றைக் கற்றுத் தருமாறு கேள்."
+    }
+   ]
+  },
+  {
+   "id": "room-developer",
+   "numeral": "IX",
+   "name": "Developer",
+   "name_ta": "டெவலப்பர்",
+   "count": 1,
+   "summary": "One timestamp formatter, for compact, ISO or a pattern you type.",
+   "summary_ta": "ஒரு நேரமுத்திரை வடிவமைப்பான் — சுருக்கமானது, ISO, அல்லது நீங்கள் தட்டச்சு செய்யும் வடிவம்.",
+   "entries": [
+    {
+     "no": "18",
+     "name": "Timestamp",
+     "desc": "Compact, ISO, or a pattern you type.",
+     "url": "https://tools.332321.xyz/timestamp/",
+     "desc_ta": "சுருக்கமானது, ISO, அல்லது நீங்கள் தட்டச்சு செய்யும் வடிவம்."
+    }
+   ]
+  }
+ ]
+}

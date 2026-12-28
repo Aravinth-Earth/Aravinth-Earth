@@ -47,7 +47,10 @@
     <div class="hero-in inner">
       <div class="hero-grid">
         <div class="hero-copy">
-          <h1 id="hero-title" data-en="I &lt;em class=&quot;e1&quot;&gt;experiment&lt;/em&gt; with ideas and tools, then &lt;em class=&quot;e2&quot;&gt;open-source&lt;/em&gt; what reaches a &lt;em class=&quot;e3&quot;&gt;stable&lt;/em&gt; state." data-ta="நான் யோசனைகளையும் கருவிகளையும் &lt;em class=&quot;e1&quot;&gt;சோதித்து&lt;/em&gt;, &lt;em class=&quot;e3&quot;&gt;நிலையான நிலைக்கு&lt;/em&gt; வந்ததை &lt;em class=&quot;e2&quot;&gt;ஓப்பன் சோர்ஸ்&lt;/em&gt; ஆக வெளியிடுகிறேன்.">I <em class="e1">experiment</em> with ideas and tools, then <em class="e2">open-source</em> what reaches a <em class="e3">stable</em> state.</h1>
+          <h1 id="hero-title">
+            <span lang="en">I <em class="e1">experiment</em> with ideas and tools, then <em class="e2">open-source</em> what reaches a <em class="e3">stable</em> state.</span>
+            <span lang="ta">நான் யோசனைகளையும் கருவிகளையும் <em class="e1">சோதித்து</em>, <em class="e3">நிலையான நிலைக்கு</em> வந்ததை <em class="e2">ஓப்பன் சோர்ஸ்</em> ஆக வெளியிடுகிறேன்.</span>
+          </h1>
           <p class="lede" data-en="Privacy-first apps, browser tools and games." data-ta="தனியுரிமைக்கு முன்னுரிமை தரும் செயலிகள், உலாவிக் கருவிகள், விளையாட்டுகள்.">Privacy-first apps, browser tools and games.</p>
           <p class="cta" aria-label="Find me">
             <a class="btn" href="https://x.com/aravinth_earth" target="_blank" rel="noopener">X</a>
@@ -140,7 +143,7 @@
     root.dataset.lang = lang;
     document.querySelectorAll("[data-en]").forEach(function (el) {
       var v = lang === "ta" ? el.getAttribute("data-ta") : el.getAttribute("data-en");
-      if (v != null) el.innerHTML = v;
+      if (v != null) el.textContent = v;
     });
     document.querySelectorAll("[data-aria-en]").forEach(function (el) {
       var v = lang === "ta" ? el.getAttribute("data-aria-ta") : el.getAttribute("data-aria-en");
@@ -184,13 +187,38 @@
     var w = WORKS[+a.dataset.idx]; if (!w) return;
     var ta = curLang() === "ta";
     var cat = ta ? w.rt : w.r, d = ta ? w.dt : w.d;
-    var mark = w.ic
-      ? '<img class="tmark tmark-lg" src="' + w.ic + '" alt="" width="36" height="36">'
-      : '<span class="tmark tmark-mono tmark-lg" style="--c:' + w.c + '" aria-hidden="true">' + (w.m || "") + '</span>';
-    tip.innerHTML = '<div class="tip-head">' + mark +
-      '<div class="tip-t"><strong class="tip-name">' + w.n.replace(/&/g, "&amp;").replace(/</g, "&lt;") + '</strong>' +
-      '<span class="tip-cat" style="color:' + w.c + '">' + cat.replace(/&/g, "&amp;").replace(/</g, "&lt;") + '</span></div></div>' +
-      '<p>' + d.replace(/&/g, "&amp;").replace(/</g, "&lt;") + '</p>';
+    tip.textContent = "";
+    var head = document.createElement("div");
+    head.className = "tip-head";
+    var mark;
+    if (w.ic) {
+      mark = document.createElement("img");
+      mark.className = "tmark tmark-lg";
+      mark.src = w.ic; mark.alt = ""; mark.width = 36; mark.height = 36;
+    } else {
+      mark = document.createElement("span");
+      mark.className = "tmark tmark-mono tmark-lg";
+      mark.style.setProperty("--c", w.c);
+      mark.setAttribute("aria-hidden", "true");
+      mark.textContent = w.m || "";
+    }
+    head.appendChild(mark);
+    var box = document.createElement("div");
+    box.className = "tip-t";
+    var strong = document.createElement("strong");
+    strong.className = "tip-name";
+    strong.textContent = w.n;
+    box.appendChild(strong);
+    var catEl = document.createElement("span");
+    catEl.className = "tip-cat";
+    catEl.style.color = w.c;
+    catEl.textContent = cat;
+    box.appendChild(catEl);
+    head.appendChild(box);
+    tip.appendChild(head);
+    var p = document.createElement("p");
+    p.textContent = d;
+    tip.appendChild(p);
   }
   function placeTip(a) {
     var r = a.getBoundingClientRect();

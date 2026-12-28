@@ -44,6 +44,8 @@
   .pointer{position:absolute;inset:0;z-index:-1;pointer-events:none;opacity:0;transition:opacity .4s ease;background:radial-gradient(26rem circle at var(--mx,68%) var(--my,32%),rgba(155,108,255,.24),transparent 68%)}
   @media (hover:hover) and (pointer:fine){.hero:hover .pointer{opacity:1}}
   .hero-in{position:relative;width:100%}
+  html[lang="en"] #hero-title span[lang="ta"],
+  html[lang="ta"] #hero-title span[lang="en"]{display:none}
   .hero h1 em{font-style:normal}
   .hero h1 .e1{color:var(--lime);text-shadow:0 0 34px rgba(198,255,61,.45)}
   .hero h1 .e2{color:var(--magenta);text-shadow:0 0 34px rgba(255,78,205,.45)}

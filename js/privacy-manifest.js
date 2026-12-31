@@ -97,6 +97,28 @@
             ],
         },
 
+        // ---- The New Year 2027 wish: /new-year/ -------------------------
+        //
+        // One standalone page; the text follows the device language, and the
+        // page loads the site's own page counter (/e.js, reporting to /e).
+        '/new-year/': {
+            name: 'New Year 2027 wish',
+            summary: 'A New Year 2027 greeting, shown in English, or in Tamil on a Tamil device.',
+            stores: [],
+            sends: [
+                {
+                    to: 'this site',
+                    what: 'an anonymous count of this visit (the page path, the language shown, a coarse viewport width band, the primary browser language and the time) to this site\'s own counter, /e.js.',
+                    why: 'so the owner can see how many people opened the wish and on which screens and languages, to design the next one — no cookie, no identifier, and no record tied to you; the request stays on this site\'s own server',
+                    own: true,
+                },
+            ],
+            loads: [],
+            notes: [
+                'The greeting is shown in English, or in Tamil when your browser\'s own language list starts with Tamil. The page stores nothing on your device.',
+                'The pageview counter runs on this site\'s own origin (/e.js, reporting to /e); no third-party company receives it.',
+            ],
+        },
     };
 
     global.SITE_PRIVACY = manifest;

@@ -1,0 +1,111 @@
+/* ==========================================================================
+   new-year.css — New Year 2027 wish page (/new-year/)
+
+   A standalone poster-style page. It deliberately has NO site shell (no
+   theme picker, no about modal) — /new-year/ is in the SKIP list of
+   scripts/apply-shell.js, the same way the home page is.
+
+   Scene layers, back to front:
+     .scene  night sky: gradient, stars, slowly turning kolam mandala, dawn
+             glow and two hill silhouettes at the horizon
+     .fw     full-screen canvas: fireworks (js/new-year.js; max 10 bursts)
+     main    the poster text — greeting, wish, signed name link
+
+   Mobile-first: no fixed widths, tall and short viewports both fit
+   (see the max-height rule), and every animation stops under
+   prefers-reduced-motion.
+   ========================================================================== */
+
+:root {
+    --ink: #fff8ef; --muted: #d9d4ec; --gold: #ffd27a;
+    --display: 'Iowan Old Style','Palatino Linotype',Palatino,Georgia,'Times New Roman',serif;
+    --sans: -apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;
+  }
+  html[lang='ta'] { --display: 'Noto Sans Tamil','Latha','Vijaya','Nirmala UI','Tamil Sangam MN',sans-serif; }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; }
+  body { position: relative; isolation: isolate; overflow-x: hidden; min-height: 100vh; min-height: 100dvh;
+    color: var(--ink); font-family: var(--sans); background: #04050f; -webkit-text-size-adjust: 100%; }
+  .skip { position:absolute; left:0; top:0; z-index:50; padding:.7rem 1rem; font-size:.9rem; font-weight:600;
+    color:#04050f; background:var(--gold); border-radius:0 0 8px 0; text-decoration:none;
+    transform:translateY(-130%); transition:transform .15s; }
+  .skip:focus { transform:none; }
+  a:focus-visible { outline:2px solid var(--gold); outline-offset:3px; border-radius:4px; }
+
+  .scene { position:fixed; inset:0; z-index:-1; overflow:hidden; pointer-events:none;
+    background:
+      radial-gradient(56rem 34rem at 18% -10%, rgba(48,66,168,.5), transparent 62%),
+      radial-gradient(50rem 32rem at 88% 4%, rgba(96,60,180,.36), transparent 62%),
+      linear-gradient(180deg,#060a22 0%,#04050f 46%,#070b1e 100%); }
+  .stars span { position:absolute; width:var(--s,2px); height:var(--s,2px); border-radius:50%;
+    background:#fff; box-shadow:0 0 6px rgba(255,255,255,.8); opacity:.25;
+    animation:twinkle var(--dur,4s) ease-in-out var(--delay,0s) infinite alternate; }
+  @keyframes twinkle { from { opacity:.1; transform:scale(.8); } to { opacity:.95; transform:scale(1.15); } }
+  .kolam { --k: min(118vw, 680px); --k: min(118vw, 680px, 96dvh);
+    position:absolute; top:50%; left:50%; width:var(--k); height:var(--k);
+    margin: calc(var(--k) / -2) 0 0 calc(var(--k) / -2);
+    opacity:.34; animation:spin 160s linear infinite; }
+  .kolam svg { display:block; width:100%; height:100%; }
+  @keyframes spin { to { transform: rotate(360deg); } }
+  .dawn { position:absolute; left:0; right:0; bottom:0; height:46vh;
+    background:
+      radial-gradient(58% 92% at 50% 108%, rgba(255,176,84,.52), transparent 68%),
+      radial-gradient(84% 70% at 50% 118%, rgba(255,120,80,.3), transparent 70%); }
+  .hills { position:absolute; left:0; right:0; bottom:-2px; width:100%; height:clamp(90px,22vh,240px); display:block; }
+  .scene::after { content:''; position:absolute; inset:0;
+    background: radial-gradient(74% 60% at 50% 44%, transparent 30%, rgba(3,4,12,.74) 100%); }
+  .fw { position:fixed; inset:0; width:100%; height:100%; z-index:0; pointer-events:none; }
+
+
+  main { position:relative; z-index:1; display:flex; flex-direction:column; align-items:center; justify-content:center;
+    gap: clamp(.9rem,3.5vw,1.5rem); width:100%; max-width:56rem; min-height:100vh; min-height:100dvh;
+    margin:0 auto; padding: clamp(4.5rem,12vh,6.5rem) clamp(1.15rem,5vw,2.5rem) clamp(2.5rem,9vh,5rem);
+    text-align:center; outline:none; }
+  h1 { margin:0; padding-block:.06em .12em; font-family:var(--display);
+    font-size: clamp(2.5rem,11.5vw,6.2rem); font-weight:700; font-style:italic; line-height:1.14;
+    letter-spacing:-.015em; text-wrap:balance; overflow-wrap:break-word;
+    background:linear-gradient(112deg,#fffdf8 0%,#ffe4a8 26%,#fff 48%,#ffd98c 72%,#fff6e4 100%);
+    background-size:220% 100%; -webkit-background-clip:text; background-clip:text; color:transparent;
+    filter: drop-shadow(0 2px 26px rgba(255,190,90,.3));
+    opacity:0; animation: rise 1s .4s cubic-bezier(.2,.8,.2,1) both, shimmer 10s 1.4s linear infinite; }
+  html[lang='ta'] h1 { font-style:normal; font-weight:800; font-size: clamp(2.15rem,9.5vw,4.9rem);
+    line-height:1.28; letter-spacing:0; }
+  @keyframes shimmer { to { background-position:-220% 0; } }
+  .orn { display:flex; align-items:center; justify-content:center; gap:.85rem; width:min(100%,19rem);
+    color:var(--gold); opacity:0; animation: rise .9s .55s cubic-bezier(.2,.8,.2,1) both; }
+  .orn span { flex:1; height:1px; background:linear-gradient(90deg,transparent,rgba(255,210,122,.75)); }
+  .orn span:last-child { background:linear-gradient(90deg,rgba(255,210,122,.75),transparent); }
+  .orn i { font-style:normal; font-size:.85rem; line-height:1; text-shadow:0 0 14px rgba(255,210,122,.7); }
+  .wish { max-width:30ch; margin:0; font-size: clamp(1.08rem,3.9vw,1.45rem); line-height:1.85;
+    text-wrap:pretty; color:var(--muted);
+    opacity:0; animation: rise .9s .7s cubic-bezier(.2,.8,.2,1) both; }
+  .sign { display:flex; align-items:center; justify-content:center; gap:.45rem;
+    margin: clamp(.2rem,1.6vw,.6rem) 0 0; font-size: clamp(.98rem,3.1vw,1.15rem); font-weight:600;
+    letter-spacing:.16em; color:var(--gold); text-shadow:0 0 18px rgba(255,210,122,.4);
+    opacity:0; animation: rise .9s .85s cubic-bezier(.2,.8,.2,1) both; }
+  .sign .dash { letter-spacing:0; }
+  .sign-link { display:inline-flex; align-items:center; gap:.4rem; min-height:44px; padding:.15rem .45rem;
+    color:inherit; text-decoration:none; border-radius:8px; letter-spacing:inherit; }
+  .sign-link img { display:block; inline-size:18px; block-size:18px; border-radius:5px; opacity:.78;
+    transition: opacity .2s ease, transform .2s ease; }
+  .sign-link:hover img { opacity:1; transform:translateY(-1px); }
+  .sign-link:hover span[data-ny] { text-decoration:underline; text-decoration-color:rgba(255,210,122,.55); text-underline-offset:3px; }
+  .sign-link:focus-visible { outline:2px solid var(--gold); outline-offset:3px; }
+  .sr-only { position:absolute; inline-size:1px; block-size:1px; margin:-1px; padding:0; overflow:hidden;
+    clip:rect(0 0 0 0); white-space:nowrap; border:0; }
+  @keyframes rise { from { opacity:0; transform:translateY(18px); filter:blur(6px); } to { opacity:1; transform:none; filter:blur(0); } }
+  @media (min-width:760px){ .wish { max-width:34ch; line-height:1.95; } .kolam { opacity:.4; } }
+  @media (max-height: 560px) {
+    main { padding: 2.2rem 1.4rem 1.8rem; gap: .45rem; min-height: auto; }
+    h1 { font-size: clamp(1.6rem, 7.2vh, 2.9rem); line-height: 1.1; }
+    html[lang='ta'] h1 { font-size: clamp(1.45rem, 6.6vh, 2.5rem); line-height: 1.24; }
+    .orn { display: none; }
+    .wish { font-size: clamp(.92rem, 3.6vh, 1.1rem); line-height: 1.55; }
+    .sign { font-size: .92rem; }
+    .hills { height: 70px; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .stars span, .kolam, h1 { animation: none; }
+    .link,h1,.orn,.wish,.sign { animation:none; opacity:1; }
+    .fw { display:none; }
+  }

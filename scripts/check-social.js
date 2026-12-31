@@ -17,6 +17,9 @@
  *   - og:title / og:description match <title> / meta description
  *   - titles and descriptions are unique across the site
  *
+ * Pages with a text-only card (twitter:card="summary") are exempt from the
+ * image tags and the image checks, by design.
+ *
  * Usage:  node scripts/check-social.js
  * Exit code 1 on any problem.
  */
@@ -100,12 +103,16 @@ for (const file of pages) {
         'twitter:image': meta(html, 'name', 'twitter:image'),
     };
 
+    // A page that opts into a text-only card (twitter:card="summary") ships
+    // no preview image on purpose -- the link reads as title + description.
+    const textOnly = (tw['twitter:card'] || '').toLowerCase() === 'summary';
+
     // 1. Required tags present.
     for (const [k, v] of Object.entries(og)) {
-        if (!v) problems.push(`${rel}  ->  missing ${k}`);
+        if (!v && !(textOnly && k === 'og:image')) problems.push(`${rel}  ->  missing ${k}`);
     }
     for (const [k, v] of Object.entries(tw)) {
-        if (!v) problems.push(`${rel}  ->  missing ${k}`);
+        if (!v && !(textOnly && k === 'twitter:image')) problems.push(`${rel}  ->  missing ${k}`);
     }
 
     // 2. The image must be an ABSOLUTE url. Scrapers do not resolve

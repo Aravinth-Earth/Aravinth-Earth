@@ -75,7 +75,7 @@
             notes: [
                 'The language choice stays in this browser. Clearing your browser\'s site data returns the page to your browser language.',
                 'On a first visit the language follows the browser: Tamil when it starts with "ta", English otherwise. The EN / தமிழ் toggle on the page stores your choice.',
-                'The pageview counter runs on this site\'s own origin (/e.js, reporting to /e); no third-party company receives it.',
+                'The pageview counter runs on this site\'s own origin (/e.js, reporting to /e); no third-party company receives it. For this page the count also includes the time the site link was clicked and the time spent reading, in milliseconds, as anonymous numbers.',
             ],
         },
 

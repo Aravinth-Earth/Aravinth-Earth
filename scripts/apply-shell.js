@@ -40,7 +40,9 @@ const EXCLUDED_DIRS = new Set([
 // its own light/dark toggle in place of the theme picker, and a bilingual
 // About & Privacy dialog. 404.html DOES get the shell, so the error page
 // matches the site it is an error page for.
-const SKIP = new Set(['/']);
+// /new-year/ is a standalone poster page: its own palette, its own skip link
+// and a single text link — no theme picker, no about modal, no site scripts.
+const SKIP = new Set(['/', '/new-year/']);
 
 // The anti-flash snippet. Kept inline and tiny on purpose: it must run
 // before the stylesheets paint, and it must not depend on a network fetch.

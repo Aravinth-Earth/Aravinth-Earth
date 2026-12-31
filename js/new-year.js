@@ -34,8 +34,20 @@
       var loc = String(navigator.language || '').toLowerCase().split(/[-_]/)[0].replace(/[^a-z]/g, '').slice(0, 3);
       if (loc) window.insights('newyear:loc', loc);
       var go=document.querySelector('.sign-link');
-      if(go) go.addEventListener('click',function(){ window.insights('newyear:visit-site'); });
+      if(go) go.addEventListener('click',function(){ window.insights('newyear:visit-site', String(Date.now())); });
     });
+
+    // Exact time on the page, sent once when the visitor leaves, so the
+    // report can plot a real duration × visits histogram (the tracker's own
+    // dwell channel stays bucketed).
+    var opened=Date.now(), left=false;
+    function reportDwell(){
+      if(left) return;
+      left=true;
+      if(window.insights) window.insights('newyear:dwell', String(Math.max(0, Math.round(Date.now()-opened))));
+    }
+    window.addEventListener('pagehide', reportDwell);
+    document.addEventListener('visibilitychange', function(){ if(document.visibilityState==='hidden') reportDwell(); });
 
     var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 

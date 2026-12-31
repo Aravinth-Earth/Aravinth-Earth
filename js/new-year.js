@@ -27,10 +27,10 @@
     document.addEventListener('DOMContentLoaded',function(){
       if(!window.insights) return;
       window.insights('newyear:lang', document.documentElement.lang);
-      // Coarse environment bands for design planning: viewport width in 7
-      // bands (never pixels) and the primary browser language (2-3 letters).
-      var w = window.innerWidth || 0;
-      window.insights('newyear:vp', w < 360 ? 'lt360' : w < 400 ? 'w360-399' : w < 430 ? 'w400-429' : w < 500 ? 'w430-499' : w < 768 ? 'w500-767' : w < 1024 ? 'w768-1023' : 'w1024p');
+      // When the wish link was opened (epoch ms, to the millisecond).
+      window.insights('newyear:open', String(Date.now()));
+      // Exact viewport the wish was opened on: width x height in CSS pixels.
+      window.insights('newyear:vp', (window.innerWidth || 0) + 'x' + (window.innerHeight || 0));
       var loc = String(navigator.language || '').toLowerCase().split(/[-_]/)[0].replace(/[^a-z]/g, '').slice(0, 3);
       if (loc) window.insights('newyear:loc', loc);
       var go=document.querySelector('.sign-link');

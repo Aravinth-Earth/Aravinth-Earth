@@ -75,7 +75,7 @@
             notes: [
                 'The language choice stays in this browser. Clearing your browser\'s site data returns the page to your browser language.',
                 'On a first visit the language follows the browser: Tamil when it starts with "ta", English otherwise. The EN / தமிழ் toggle on the page stores your choice.',
-                'The pageview counter runs on this site\'s own origin (/e.js, reporting to /e); no third-party company receives it. For this page the count also includes the time the site link was clicked and the time spent reading, in milliseconds, as anonymous numbers.',
+                'The pageview counter runs on this site\'s own origin (/e.js, reporting to /e); no third-party company receives it. For this page the count also includes the open time and the site-link click time (in milliseconds), the time spent reading (milliseconds) and the viewport width × height, as anonymous numbers.',
             ],
         },
 
@@ -108,7 +108,7 @@
             sends: [
                 {
                     to: 'this site',
-                    what: 'an anonymous count of this visit (the page path, the language shown, a coarse viewport width band, the primary browser language and the time) to this site\'s own counter, /e.js.',
+                    what: 'an anonymous count of this visit (the page path, the language shown, the viewport size, the primary browser language, the open time and the time spent reading) to this site\'s own counter, /e.js.',
                     why: 'so the owner can see how many people opened the wish and on which screens and languages, to design the next one — no cookie, no identifier, and no record tied to you; the request stays on this site\'s own server',
                     own: true,
                 },
